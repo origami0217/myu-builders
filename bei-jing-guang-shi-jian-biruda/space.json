@@ -1,0 +1,8 @@
+{
+  "entry": "index.html",
+  "managedCronJobs": [],
+  "name": "背景・光・時間ビルダー",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "bei-jing-guang-shi-jian-biruda"
+}

@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>背景・光・時間ビルダー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem;}
+* { box-sizing: border-box;}
+:root{
+--bg:#fdf3f6;
+--bg-soft:#fbe4ee;
+--card:#ffffff;
+--card-border:#f3c3d8;
+--ink:#3d2432;
+--ink-soft:#7a5a6b;
+--accent:#d6337f;
+--accent-strong:#b81e66;
+--accent-soft:#fbd9e9;
+--chip:#fdeef5;
+--code-bg:#fff7fa;
+--code-border:#f0bcd4;
+--shadow:0 4px 14px rgba(214,51,127,.12);
+--tab-inactive:#ffffff;
+--danger:#c22e4d;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#1d1219;
+--bg-soft:#2a1822;
+--card:#2b1a25;
+--card-border:#5a3049;
+--ink:#f7e3ee;
+--ink-soft:#c9a3b8;
+--accent:#f06ba8;
+--accent-strong:#f78fbe;
+--accent-soft:#4a2438;
+--chip:#3a2030;
+--code-bg:#241119;
+--code-border:#63344e;
+--shadow:0 4px 14px rgba(0,0,0,.35);
+--tab-inactive:#2b1a25;
+--danger:#ff8fa5;
+}
+}
+html{ -webkit-text-size-adjust:100%;}
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font-family:"Zen Kaku Gothic New", sans-serif;
+line-height:1.55;
+}
+.wrap{ max-width:880px; margin:0 auto; padding:14px 14px 120px;}
+
+/* ハブへ戻るバー（常時表示）：他ビルダーと共通の作り */
+.hub-bar{
+position:sticky; top:0; z-index:30;
+display:flex; align-items:center; justify-content:space-between; gap:10px;
+background:var(--bg); padding:8px 0;
+border-bottom:1.5px solid var(--card-border);
+margin-bottom:10px;
+}
+.hub-back{
+display:inline-flex; align-items:center; gap:7px;
+background:var(--accent); color:#fff;
+font-family:"M PLUS Rounded 1c", sans-serif; font-size:.85rem; font-weight:800; text-decoration:none;
+border-radius:999px; padding:8px 16px; min-height:40px;
+box-shadow:var(--shadow); white-space:nowrap;
+}
+.hub-back:hover{ background:var(--accent-strong);}
+.hub-back:active{ opacity:.85;}
+.hub-back svg{ width:15px; height:15px; flex:none;}
+.hub-bar .hub-label{
+font-size:.72rem; font-weight:700; color:var(--ink-soft);
+text-align:right; line-height:1.45;
+}
+@media (max-width:560px){ .hub-bar .hub-label{ display:none;}}
+.hub-foot{ text-align:center; margin-top:26px;}
+.hub-foot .hub-note{ margin:10px 0 0; font-size:.78rem; color:var(--ink-soft);}
+
+.draft-note{
+font-size:.78rem; color:var(--ink-soft);
+margin:2px 2px 10px;
+}
+.draft-note.badge{
+display:inline-block; background:var(--accent-soft); color:var(--accent-strong);
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700;
+border-radius:999px; padding:1px 10px; margin-right:6px; font-size:.75rem;
+}
+.anima-badge{
+display:inline-block; background:var(--accent-soft); color:var(--accent-strong);
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700;
+border-radius:999px; padding:1px 10px; margin-right:6px; font-size:.75rem;
+}
+.anima-note{ font-size:.75rem; color:var(--ink-soft); margin:6px 0 0;}
+
+/* グループ切替タブ */
+.tabs{
+display:flex; gap:8px; position:sticky; top:57px; z-index:20;
+background:var(--bg); padding:8px 0 10px;
+}
+.tab{
+flex:1; min-height:48px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1rem;
+border:2px solid var(--card-border); border-radius:999px;
+background:var(--tab-inactive); color:var(--ink-soft);
+cursor:pointer; padding:8px 4px;
+}
+.tab[aria-selected="true"]{
+background:var(--accent); border-color:var(--accent); color:#fff;
+box-shadow:var(--shadow);
+}
+.tab.count{ display:block; font-size:.68rem; font-weight:700; opacity:.85;}
+
+/* カテゴリ */
+.cat{ margin-top:22px;}
+.cat h2{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1.05rem;
+margin:0 0 10px; padding-left:10px;
+border-left:6px solid var(--accent);
+display:flex; align-items:baseline; gap:8px;
+}
+.cat h2.n{ font-size:.75rem; color:var(--ink-soft); font-weight:700;}
+.major{ margin-top:34px;}
+.major-head{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1.28rem;
+margin:0; padding:9px 14px;
+background:var(--accent); color:#fff; border-radius:12px;
+display:flex; align-items:baseline; gap:8px;
+box-shadow:var(--shadow);
+}
+.major-head .n{ font-size:.78rem; font-weight:700; opacity:.85;}
+.cat h2.subcat-head{ font-size:.95rem; border-left:4px solid var(--card-border); padding-left:8px;}
+.cat-add{
+margin-left:auto; min-height:32px; padding:2px 14px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.8rem;
+background:var(--card); color:var(--accent-strong);
+border:1.5px solid var(--card-border); border-radius:999px; cursor:pointer;
+align-self:center;
+}
+
+/* 検索バー */
+.search-bar{
+display:flex; gap:8px; align-items:center; margin-top:4px;
+}
+.search-bar input{
+flex:1; min-width:0; min-height:44px;
+font-family:inherit; font-size:.95rem; color:var(--ink);
+background:var(--card); border:2px solid var(--card-border);
+border-radius:999px; padding:8px 16px;
+}
+.search-bar input::placeholder{ color:var(--ink-soft);}
+.search-clear{
+flex:none; min-height:40px; padding:4px 14px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.82rem;
+background:var(--card); color:var(--ink-soft);
+border:1.5px solid var(--card-border); border-radius:999px; cursor:pointer;
+}
+.search-info{
+font-size:.8rem; color:var(--ink-soft); margin:6px 2px 0; min-height:0;
+}
+.search-info:not(:empty){ min-height:1.2em;}
+.search-empty{
+font-size:.9rem; color:var(--ink-soft); text-align:center; padding:28px 10px;
+background:var(--card); border:1.5px dashed var(--card-border); border-radius:14px; margin-top:16px;
+}
+
+/* ===== 3階層アコーディオン（大項目＞中項目＞小項目カード） ===== */
+.acc-major{ margin-top:12px;}
+.acc-major-head{
+display:flex; align-items:stretch; gap:8px;
+}
+.acc-major-toggle{
+flex:1; min-width:0; min-height:48px;
+display:flex; align-items:center; gap:9px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1.18rem;
+margin:0; padding:7px 14px;
+background:var(--accent); color:#fff; border:none; border-radius:12px;
+cursor:pointer; text-align:left;
+box-shadow:var(--shadow);
+}
+.acc-major-toggle .n{ font-size:.78rem; font-weight:700; opacity:.85; white-space:nowrap;}
+.acc-mid-toggle .n{ font-size:.75rem; font-weight:700; color:var(--ink-soft); white-space:nowrap;}
+.acc-chev{
+flex:none; width:22px; height:22px;
+display:inline-flex; align-items:center; justify-content:center;
+transition:transform .18s ease;
+}
+.acc-chev svg{ width:16px; height:16px; display:block;}
+.acc-toggle-open .acc-chev{ transform:rotate(180deg);}
+.acc-sel-badge{
+flex:none; white-space:nowrap;
+background:#fff; color:var(--accent-strong);
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.72rem;
+border-radius:999px; padding:2px 10px; line-height:1.6;
+}
+.acc-mid-toggle .acc-sel-badge{
+background:var(--accent); color:#fff;
+}
+.acc-major-panel{ padding-top:4px;}
+.acc-major-panel[hidden], .acc-mid-panel[hidden]{ display:none;}
+.acc-mid{
+margin-top:14px;
+background:var(--card); border:1.5px solid var(--card-border); border-radius:14px;
+padding:10px 10px 12px;
+}
+.acc-mid-head{
+display:flex; align-items:center; gap:8px;
+}
+.acc-mid-toggle{
+flex:1; min-width:0; min-height:44px;
+display:flex; align-items:center; gap:8px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.98rem;
+color:var(--ink);
+margin:0; padding:6px 8px 6px 10px;
+background:transparent; border:none; border-left:5px solid var(--accent); border-radius:6px;
+cursor:pointer; text-align:left;
+}
+.acc-mid .cat-add{ margin-left:0; flex:none;}
+.acc-mid-panel{ padding-top:10px;}
+@media (prefers-reduced-motion: reduce){
+.acc-chev{ transition:none;}
+}
+
+/* カードのグリッド：ハブのキャラクターと同じ（スマホ2列／PC4列）
+   横幅がそろわない主因は列の最小幅：素の 1fr は minmax(auto,1fr) で、
+   改行禁止の長い英語タグが列の最小幅を押し広げ、行・カテゴリごとに
+   列幅が変わってしまう。minmax(0,1fr) で最小幅を0に固定し、全列を
+   コンテナ幅の均等割り（＝全カード同じ横幅）にする。
+   高さも中身任せにせず固定pxで全カテゴリ共通にし、枠自体を大きめにする */
+.grid{
+display:grid; gap:12px;
+grid-template-columns:repeat(2, minmax(0, 1fr));
+grid-auto-rows:264px;
+}
+@media (min-width:560px){.grid{ grid-template-columns:repeat(4, minmax(0, 1fr));}}
+
+/* カード：ハブのキャラクターカードと同じ書き方（横長サムネ＋名前＋タグ） */
+.card{
+position:relative;
+background:var(--card); border:2px solid var(--card-border);
+border-radius:14px; padding:12px;
+display:flex; flex-direction:column; align-items:stretch; gap:0;
+cursor:pointer; text-align:left; width:100%; height:100%;
+min-width:0; overflow:hidden;
+font-family:inherit; color:var(--ink);
+box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.card.selected{
+background:var(--accent-soft); border-color:var(--accent);
+box-shadow:var(--shadow);
+}
+.card .check{
+position:absolute; top:18px; right:18px; z-index:2;
+border-radius:999px; padding:2px 9px;
+background:var(--accent); color:#fff;
+font-size:.68rem; font-weight:800; line-height:1.6; text-align:center;
+display:none;
+}
+.card.selected .check{ display:block;}
+.card .edit-mini{
+position:absolute; top:18px; left:18px; z-index:2;
+width:26px; height:26px; min-height:26px; border-radius:50%;
+background:var(--card); color:var(--ink-soft);
+border:1px solid var(--card-border);
+font-size:.72rem; line-height:1; cursor:pointer; padding:0;
+}
+.multi-note{
+font-size:.8rem; color:var(--ink-soft); margin:-2px 2px 10px;
+}
+
+/* 選択中のプロンプト（常設パネル） */
+.sel-box{
+background:var(--card); border:1.5px solid var(--card-border);
+border-radius:18px; padding:14px; margin-top:30px; box-shadow:var(--shadow);
+}
+.sel-box h2{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1.05rem;
+margin:0; display:flex; align-items:baseline; gap:8px;
+}
+.sel-box h2.n{ font-size:.75rem; color:var(--ink-soft); font-weight:700;}
+.sel-group-lbl{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.8rem;
+color:var(--ink-soft); margin:12px 0 0;
+}
+.sel-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+.sel-chip{
+min-height:32px; padding:4px 12px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.82rem;
+background:var(--accent-soft); color:var(--accent-strong);
+border:1.5px solid var(--accent); border-radius:999px; cursor:pointer;
+}
+.sel-empty{ font-size:.85rem; color:var(--ink-soft); margin:10px 0 0;}
+.sel-clear{
+margin-top:12px; min-height:36px; padding:4px 16px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.85rem;
+background:var(--card); color:var(--ink-soft);
+border:1.5px solid var(--card-border); border-radius:999px; cursor:pointer;
+}
+.copy-btn:disabled{ opacity:.45; cursor:default;}
+.card:active{ transform:scale(.97);}
+.card .thumb{
+width:100%; height:118px; min-height:118px; border-radius:10px;
+background:var(--chip);
+display:flex; align-items:center; justify-content:center;
+font-size:3rem; overflow:hidden; flex:none;
+}
+.card .thumb img{ width:100%; height:100%; object-fit:cover; display:block;}
+/* 名前欄・英語タグ欄はどちらも2行ちょうどの固定高さにする。
+   名前は最大2行、英語タグ（プロンプト）も2行まで折り返して表示し、
+   3行目以降は省略する。どちらも height 固定＋min-width:0 で、
+   1行しかない項目でも、長い項目でも、実寸が一切変わらないようにする */
+.card .name{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800;
+font-size:1rem; line-height:1.35; word-break:break-word; margin-top:10px;
+display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+overflow:hidden; height:2.7em; flex:none; width:100%; min-width:0;
+}
+.card.selected .name{ color:var(--accent-strong);}
+.card .sub{
+display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+font-size:.72rem; color:var(--ink-soft); line-height:1.45;
+white-space:normal; word-break:break-word; overflow-wrap:anywhere;
+overflow:hidden; margin-top:4px;
+height:2.9em; flex:none; width:100%; min-width:0;
+}
+/* 詳細リンクは常にカード下端にそろえる */
+.card .detail-link{
+display:block; text-align:right; margin-top:auto; padding-top:8px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.75rem;
+line-height:1.4;
+color:var(--accent-strong); cursor:pointer;
+}
+
+/* できあがりバー（下部固定）：押すとプロンプト一覧へ飛ぶ */
+.done-bar{
+position:fixed; left:50%; transform:translateX(-50%); bottom:12px; z-index:40;
+width:min(880px, calc(100% - 20px));
+display:flex; align-items:center; gap:10px;
+background:var(--card); border:2px solid var(--card-border); border-radius:999px;
+box-shadow:var(--shadow); padding:8px 8px 8px 18px;
+}
+.done-count{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.88rem;
+color:var(--ink-soft); white-space:nowrap;
+}
+.done-btn{
+flex:1; min-height:48px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1rem;
+background:var(--accent); color:#fff; border:none; border-radius:999px; cursor:pointer;
+}
+.done-btn:active{ opacity:.85;}
+#selPanel{ scroll-margin-top:140px;}
+
+/* 詳細画面 */
+.detail{
+position:fixed; inset:0; z-index:50; overflow-y:auto;
+background:var(--bg); display:none;
+}
+.detail.open{ display:block;}
+.detail-inner{ max-width:680px; margin:0 auto; padding:14px 14px 48px;}
+.back-btn{
+min-height:44px; padding:8px 18px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.95rem;
+background:var(--card); color:var(--accent-strong);
+border:2px solid var(--card-border); border-radius:999px; cursor:pointer;
+}
+.detail-head{ text-align:center; margin:18px 0 6px;}
+.detail-thumb{
+width:100%; max-width:440px; height:190px; margin:0 auto 10px; border-radius:14px;
+background:var(--chip); border:2px solid var(--card-border);
+display:flex; align-items:center; justify-content:center;
+font-size:4rem; overflow:hidden;
+}
+.detail-thumb img{ width:100%; height:100%; object-fit:cover; display:block;}
+.detail-head h2{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800;
+font-size:1.45rem; margin:0;
+}
+.detail-cat{ color:var(--ink-soft); font-size:.85rem; margin-top:2px;}
+.detail-sel.off{ background:var(--chip); color:var(--ink-soft);}
+.detail-sel{
+display:inline-block; margin-top:8px;
+background:var(--accent-soft); color:var(--accent-strong);
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.8rem;
+border-radius:999px; padding:2px 12px;
+}
+.box{
+background:var(--card); border:1.5px solid var(--card-border);
+border-radius:18px; padding:14px; margin-top:16px; box-shadow:var(--shadow);
+}
+.box-head{
+display:flex; align-items:center; justify-content:space-between; gap:8px;
+margin-bottom:8px;
+}
+.box-head.lbl{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.95rem;
+}
+.box-head.chars{ font-size:.78rem; color:var(--ink-soft);}
+.code{
+background:var(--code-bg); border:1.5px dashed var(--code-border);
+border-radius:12px; padding:10px 12px;
+font-size:.95rem; word-break:break-word; white-space:pre-wrap;
+}
+.code.jp{ font-family:"Zen Kaku Gothic New", sans-serif;}
+.code.en{ font-family:ui-monospace, "SF Mono", Menlo, monospace; font-size:.88rem;}
+.copy-btn{
+margin-top:10px; width:100%; min-height:48px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1rem;
+background:var(--accent); color:#fff; border:none; border-radius:999px; cursor:pointer;
+}
+.copy-btn.copied{ background:#3d9e6e;}
+.copy-btn.all{ background:var(--accent-strong);}
+.hint{ font-size:.78rem; color:var(--ink-soft); margin-top:14px; text-align:center;}
+.detail-actions{ display:flex; gap:10px; margin-top:18px;}
+.btn-sub{
+flex:1; min-height:44px; padding:6px 10px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.92rem;
+background:var(--card); color:var(--accent-strong);
+border:2px solid var(--card-border); border-radius:999px; cursor:pointer;
+}
+.btn-sub.danger{ color:var(--danger);}
+.btn-sub.danger.armed{ background:var(--danger); border-color:var(--danger); color:#fff;}
+
+/* 追加・編集フォーム */
+.modal-overlay{
+position:fixed; inset:0; z-index:60;
+background:rgba(30,10,20,.45);
+display:flex; align-items:flex-end; justify-content:center;
+}
+.modal-overlay[hidden]{ display:none;}
+.modal-card{
+background:var(--card); color:var(--ink);
+width:100%; max-width:560px; max-height:92vh; overflow-y:auto;
+border-radius:22px 22px 0 0; padding:18px 16px 26px;
+box-shadow:var(--shadow);
+}
+@media (min-width:560px){
+.modal-overlay{ align-items:center;}
+.modal-card{ border-radius:22px;}
+}
+.modal-card h3{
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:1.1rem;
+margin:0 0 2px;
+}
+.form-cat{ font-size:.82rem; color:var(--ink-soft); margin:0 0 12px;}
+.modal-card label{
+display:block; font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700;
+font-size:.85rem; margin-top:12px;
+}
+.modal-card input,.modal-card textarea{
+display:block; width:100%; margin-top:4px;
+font-family:inherit; font-size:.95rem; color:var(--ink);
+background:var(--code-bg); border:1.5px solid var(--code-border);
+border-radius:10px; padding:9px 10px;
+}
+.modal-actions{ display:flex; gap:10px; margin-top:20px;}
+.btn-ghost{
+flex:1; min-height:48px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.95rem;
+background:var(--card); color:var(--ink-soft);
+border:2px solid var(--card-border); border-radius:999px; cursor:pointer;
+}
+.btn-primary{
+flex:2; min-height:48px;
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:800; font-size:.95rem;
+background:var(--accent); color:#fff; border:none; border-radius:999px; cursor:pointer;
+}
+
+.toast{
+position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(16px);
+background:var(--ink); color:var(--bg);
+font-family:"M PLUS Rounded 1c", sans-serif; font-weight:700; font-size:.88rem;
+border-radius:999px; padding:9px 20px; opacity:0; pointer-events:none;
+transition:opacity.2s, transform.2s; z-index:80; max-width:88vw; text-align:center;
+}
+.toast.show{ opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="wrap" id="listView">
+<!-- ======= ハブへ戻るバー（スクロールしても常時表示） ======= -->
+<div class="hub-bar">
+<a class="hub-back" href="../comfyuipuronputobiruda/">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+ハブに戻る
+</a>
+<span class="hub-label">ComfyUIプロンプトビルダー（最終調整・出力）へ</span>
+</div>
+<p class="draft-note"><span class="badge">背景・光・時間</span><span class="anima-badge">Anima形式で出力中</span>背景・光・時間・天気をここで選びます。大項目・中項目をタップで開閉し、カードをタップで選択（背景・光・時間は1つ、天気は複数OK）、選んだら下の「できあがり」ボタンでプロンプト一覧へ飛べます。</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="search-bar">
+<input type="search" id="searchInput" placeholder="名前・英語タグ・日本語で検索…" aria-label="項目を検索" autocomplete="off" />
+<button class="search-clear" type="button" id="searchClear" hidden>クリア</button>
+</div>
+<p class="search-info" id="searchInfo"></p>
+<main id="content"></main>
+
+<!-- 選択中のプロンプト（常設パネル：ハブ自動集約の保険） -->
+<section class="sel-box" id="selPanel" aria-label="選択中のプロンプト">
+<h2>選択中のプロンプト一覧 <span class="n" id="selCount">0件</span></h2>
+<p class="anima-note">Anima形式で出力中：英語タグには品質接頭辞を付け、アンダースコアはスペースに変換します。ネガティブにはAnima標準の初期値が入ります。</p>
+<p class="sel-empty" id="selEmpty">まだ選ばれていません。上のカードをタップすると選択できます（背景・光・時間は1つ、天気は複数OK）。</p>
+<div id="selBody" hidden>
+<div id="selChips"></div>
+
+<div class="box-head" style="margin-top:16px">
+<span class="lbl">英語タグ</span>
+<span class="chars" id="selEnChars"></span>
+</div>
+<div class="code en" id="selEn"></div>
+<button class="copy-btn" type="button" data-selcopy="en">英語タグをコピー</button>
+
+<div class="box-head" style="margin-top:16px">
+<span class="lbl">日本語プロンプト</span>
+<span class="chars" id="selJpChars"></span>
+</div>
+<div class="code jp" id="selJp"></div>
+<button class="copy-btn" type="button" data-selcopy="ja">日本語をコピー</button>
+
+<div class="box-head" style="margin-top:16px">
+<span class="lbl">ネガティブ</span>
+<span class="chars" id="selNegChars"></span>
+</div>
+<div class="code en" id="selNeg"></div>
+<button class="copy-btn" type="button" data-selcopy="neg" id="selNegBtn">ネガティブをコピー</button>
+
+<button class="copy-btn all" type="button" id="selCopyAll">全部コピー</button>
+<button class="sel-clear" type="button" id="selClear">選択をすべて解除</button>
+</div>
+</section>
+<div class="hub-foot">
+<a class="hub-back" href="../comfyuipuronputobiruda/">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+ハブに戻る（ComfyUIプロンプトビルダー）
+</a>
+<p class="hub-note">選んだ背景・光・時間・天気はハブに戻ると自動で読み直されます。</p>
+</div>
+<!-- できあがりバー：選択したらここを押してプロンプト一覧へ -->
+<div class="done-bar" id="doneBar">
+<span class="done-count" id="doneCount">選択中 0件</span>
+<button class="done-btn" type="button" id="doneBtn">できあがりを見る ↓</button>
+</div>
+</div>
+
+<div class="detail" id="detailView" role="dialog" aria-modal="true">
+<div class="detail-inner">
+<div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+<button class="back-btn" id="backBtn" type="button">← 一覧に戻る</button>
+<a class="hub-back" href="../comfyuipuronputobiruda/">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+ハブに戻る
+</a>
+</div>
+<div class="detail-head">
+<div class="detail-thumb" id="dThumb"></div>
+<h2 id="dName"></h2>
+<div class="detail-cat" id="dCat"></div>
+<div><span class="detail-sel" id="dSelNote">選択中</span></div>
+</div>
+
+<section class="box">
+<div class="box-head">
+<span class="lbl">英語タグ（ComfyUI用・Anima形式）</span>
+<span class="chars" id="enChars"></span>
+</div>
+<div class="code en" id="dEn"></div>
+<button class="copy-btn" id="copyEn" type="button">英語タグをコピー</button>
+</section>
+
+<section class="box">
+<div class="box-head">
+<span class="lbl">日本語プロンプト（ChatGPT用）</span>
+<span class="chars" id="jpChars"></span>
+</div>
+<div class="code jp" id="dJp"></div>
+<button class="copy-btn" id="copyJp" type="button">日本語をコピー</button>
+</section>
+
+<section class="box" id="negBox" hidden>
+<div class="box-head">
+<span class="lbl">ネガティブ</span>
+<span class="chars" id="negChars"></span>
+</div>
+<div class="code en" id="dNeg"></div>
+<button class="copy-btn" id="copyNeg" type="button">ネガティブをコピー</button>
+</section>
+
+<div class="detail-actions" style="margin-top:16px; flex-direction:column;">
+<button class="copy-btn" id="dToggleBtn" type="button" style="margin-top:0;">この項目を選択する</button>
+<button class="copy-btn all" id="dDoneBtn" type="button">できあがり（プロンプト一覧）を見る ↓</button>
+</div>
+
+<div class="detail-actions">
+<button class="btn-sub" id="editBtn" type="button">✎ 編集</button>
+<button class="btn-sub danger" id="deleteBtn" type="button">この項目を削除</button>
+</div>
+
+<p class="hint">カードのタップでも選択できます。コピーした内容は、ハブの「まとめて貼る」にもそのまま貼れます。</p>
+</div>
+</div>
+
+<!-- 追加・編集フォーム -->
+<div class="modal-overlay" id="formModal" hidden>
+<div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+<h3 id="formTitle">項目を追加</h3>
+<p class="form-cat" id="formCat"></p>
+<label>名称（必須）
+<input type="text" id="fName" autocomplete="off" />
+</label>
+<label>絵文字
+<input type="text" id="fEmoji" autocomplete="off" maxlength="8" placeholder="✨" />
+</label>
+<label>英語タグ（必須）
+<input type="text" id="fEn" autocomplete="off" placeholder="english tags, comma separated" />
+</label>
+<label>日本語プロンプト
+<textarea id="fJp" rows="2"></textarea>
+</label>
+<label>ネガティブ（任意・英語タグ）
+<input type="text" id="fNeg" autocomplete="off" />
+</label>
+<div class="modal-actions">
+<button class="btn-ghost" type="button" id="fCancel">キャンセル</button>
+<button class="btn-primary" type="button" id="fSave">保存</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============================================================
+ベースデータ定義
+1件 = [日本語ラベル, 絵文字, 英語タグ, 日本語プロンプト, 画像パス(任意)]
+背景はシチュエーションビルダーから移設した全件＋追加分を含む。
+============================================================ */
+var BASE = {
+light: {
+label: "光",
+cats: [
+{ name: "照明", items: [
+["スポットライト","🔦","spotlight, stage lighting","スポットライト、暗い舞台に一点だけ落ちる強い白い光、人物だけが浮かび上がる","assets/light-spotlight.jpg"],
+["ネオン","🌈","neon lights, neon glow, colorful signs","ネオンの光、ピンクや青の色鮮やかな光が人物や壁に反射して色づく","assets/light-neon.jpg"],
+["スタジオ照明","📸","studio lighting, softbox, even light","スタジオ照明、影の少ない均一で明るい白い光が人物全体にまんべんなく当たる","assets/light-studio.jpg"],
+["蛍光灯","💡","fluorescent light, white light","蛍光灯の明かり、少し青白い平坦な光が部屋全体を均等に照らす","assets/light-fluorescent.jpg"],
+["暖色の間接照明","✨","warm indirect lighting, cozy glow","暖色の間接照明、壁や天井に反射した柔らかいオレンジ色の光が部屋をほんのり包む","assets/light-indirect.jpg"],
+["シャンデリア","💎","chandelier light, sparkling","シャンデリアの光、きらめく暖かい光が上から降り注ぎ、細かな輝きを散らす","assets/light-chandelier.jpg"],
+["街灯","🔆","street lamp light, pool of light","街灯の明かり、暗い通りにぽつんと灯るオレンジ色の光の輪、下に立つ人物を照らす","assets/light-streetlamp.jpg"],
+["クラブ照明","🪩","club lighting, colorful beams, haze","クラブの照明、色とりどりのビームが煙の中を走り、人物をカラフルに染める","assets/light-club.jpg"],
+["イルミネーション","🎄","illumination, string lights, bokeh","イルミネーション、無数の小さな光が玉ボケになって背景にきらめく暖かい光","assets/light-illumination.jpg"],
+["画面の光","🖥️","screen glow, monitor light, dark room","モニターの光、暗い部屋で画面の青白い光だけが顔を弱く照らす","assets/light-screen.jpg"],
+["色付き照明","🎨","colored lighting, tinted gel light, magenta and cyan ambient glow","色付き照明、マゼンタとシアンの色ジェルを通した光が人物と壁を鮮やかに染め分ける","assets/light-colored.jpg"]
+]},
+{ name: "太陽光", items: [
+["快晴の直射日光","☀️","direct sunlight, cloudless sky, strong shadows","快晴の直射日光、雲ひとつない青空から降り注ぐ強い白い光、くっきりした影が落ちる","assets/light-direct-sun.jpg"],
+["木漏れ日","🍃","dappled sunlight through leaves","木漏れ日、葉の隙間から差すまだらな光が人物や地面に揺れる光の模様を作る","assets/light-komorebi.jpg"],
+["窓辺の日差し","🪟","sunlight through a window, light shaft","窓辺の日差し、窓から斜めに差し込む明るい光の帯が室内と人物を照らす","assets/light-window-sun.jpg"],
+["春の柔らかな日差し","🌱","soft spring sunlight, gentle warmth","春の柔らかな日差し、淡く暖かい光が全体をふんわり包み、影も柔らかい","assets/light-spring-sun.jpg"],
+["夏の強い日差し","🌞","strong summer sunlight, intense brightness","夏の強い日差し、眩しいほどの強い白い光が真上から当たり、濃く短い影が落ちる","assets/light-summer-sun.jpg"],
+["秋の澄んだ日差し","🍂","crisp autumn sunlight, clear air","秋の澄んだ日差し、澄んだ空気の中をまっすぐ届く清々しい光、輪郭がくっきりする","assets/light-autumn-sun.jpg"],
+["冬の低い日差し","⛄","low winter sunlight, elongated shadows","冬の低い日差し、低い角度から差す淡い光が長い影を引き、空気は冷たく澄んでいる","assets/light-winter-sun.jpg"],
+["夕日の光","🌇","golden hour, sunset glow, warm orange light","夕日の光、オレンジ色に染まる暖かく強い光が低い角度から人物を包み、長い影が伸びる","assets/light-sunset.jpg"],
+["薄曇りの拡散光","☁️","diffused light, overcast, soft shadows","薄曇りの拡散光、雲に拡散された柔らかい光が全体に均一に当たり、影はほとんど出ない","assets/light-overcast.jpg"],
+["水中の光（カースティクス）","💧","underwater caustics, rippling light patterns, sunlight through water","水中の光、水面を透けた日光がカースティクスの波打つ光の模様を水中と肌に映す","assets/light-caustics.jpg"]
+]},
+{ name: "月明かり", items: [
+["満月の月明かり","🌕","full moon, bright moonlight","満月の月明かり、青白く澄んだ光が静かに降り注ぎ、夜の景色を明るく照らす","assets/light-fullmoon.jpg"],
+["三日月の光","🌙","crescent moon, faint moonlight","三日月の光、細い月から届くかすかな青い光、周囲は静かな闇に沈む","assets/light-crescent.jpg"],
+["星空と月明かり","⭐","moonlight, starry night sky, milky way","星空と月明かり、満天の星と月の青白い光が夜空と人物をほのかに照らす","assets/light-starry-moon.jpg"],
+["窓からの月明かり","🌠","moonlight through a window, blue glow","窓からの月明かり、窓を通して差す青い光の帯が暗い部屋と人物を静かに照らす","assets/light-moon-window.jpg"],
+["半月の光","🌓","half moon, quarter moon, moderate moonlight","半月の光、半分だけ輝く月から届くほどよい明るさの青白い光、星も一緒に見える","assets/light-halfmoon.jpg"],
+["皆既月食（赤い月）","🔴","total lunar eclipse, blood moon, deep red moon","皆既月食の赤い月、影に沈んで深い赤銅色に染まった月が夜空に浮かび、不思議な赤い光を落とす","assets/light-bloodmoon.jpg"]
+]},
+{ name: "灯かり", items: [
+["ランプの灯り","🪔","lamp light, warm glow, lampshade","ランプの灯り、シェード越しの暖かいオレンジ色の光が周囲をほんのり照らす","assets/light-lamp.jpg"],
+["ろうそくの灯り","🕯️","candlelight, flickering flame","ろうそくの灯り、小さく揺れる炎の暖かい光が顔の近くを弱く照らし、周囲は闇に沈む","assets/light-candle.jpg"],
+["たいまつの灯り","🔥","torchlight, fire flame, smoke","たいまつの灯り、燃え上がる炎の強いオレンジ色の光が煙と共に人物を荒く照らす","assets/light-torch.jpg"],
+["焚き火の明かり","🏕️","campfire, bonfire light, sparks","焚き火の明かり、揺れる炎と火の粉の暖かい光が周囲の人物を下から照らす","assets/light-campfire.jpg"],
+["暖炉の炎","🪵","fireplace glow, burning logs","暖炉の炎、薪の燃える穏やかなオレンジ色の光が部屋と人物を暖かく包む","assets/light-fireplace.jpg"],
+["花火の光","🎆","fireworks in the sky, colorful bursts","花火の光、夜空に開く色とりどりの光が一瞬ごとに人物や景色を染めては消える","assets/light-fireworks.jpg"],
+["遠くの炎の明かり","🌋","distant fire glow, flickering flames","遠くの炎の明かり、遠くで揺れる炎の赤い光が夜の景色をかすかに染める","assets/light-distant-fire.jpg"]
+]},
+{ name: "光の向き・質", items: [
+["逆光","🔆","backlight, backlit, light behind subject, glowing rim on hair","逆光、人物の後ろから差す強い暖かい光、髪や輪郭が光って顔側は柔らかい影になる","assets/light-backlight.jpg"],
+["リムライト","💫","rim light, edge light, glowing outline, dark background","リムライト、暗い背景の中で人物の輪郭だけが細い光の線で縁取られ、立体感が出る","assets/light-rimlight.jpg"],
+["サイドライト","◐","side lighting, light from the side, half of the face in shadow, chiaroscuro","サイドライト、真横から当たる光で顔の半分が明るく、もう半分が深い影に沈む","assets/light-sidelight.jpg"],
+["シルエット","👤","silhouette, pure black silhouette, figure against bright light","シルエット、明るい光を背にして人物全体が真っ黒な影絵になり、形だけで見せる","assets/light-silhouette.jpg"],
+["レンズフレア","🔅","lens flare, flare streaks, ghosting, sun in frame","レンズフレア、光源が画面に入って光の輪や筋が重なり、眩しさと透明感が出る","assets/light-lensflare.jpg"],
+["ゴッドレイ／光の筋","🌟","god rays, crepuscular rays, light shafts through mist, volumetric light","ゴッドレイ、霧や煙の中を光の筋が斜めに走り、光の通り道が見える","assets/light-godrays.jpg"],
+["ローキー","🌑","low key lighting, mostly dark, deep shadows, moody","ローキー、画面全体が暗く沈み、弱い光が一部だけを照らす重厚で静かな明暗","assets/light-lowkey.jpg"],
+["ハイキー","🤍","high key lighting, bright and airy, minimal shadows, white tones","ハイキー、明るい光で全体が白く飛び気味になり、影がほとんどない軽やかな明るさ","assets/light-highkey.jpg"],
+["硬い光","🔸","hard light, sharp shadows, crisp edges, strong contrast","硬い光、小さな光源からの直射で影の縁がくっきりし、明暗の差がはっきり出る","assets/light-hardlight.jpg"],
+["柔らかい光","🌼","soft light, diffused lighting, gentle gradation, no harsh shadows","柔らかい光、拡散された光がふんわり包み、影の縁がぼけて穏やかに馴染む","assets/light-softlight.jpg"]
+]}
+]
+},
+background: {
+label: "背景",
+cats: [
+{ name: "自宅屋内", subs: [
+{ name: "玄関まわり", items: [
+["玄関", "🚪", "entranceway, genkan, shoe box", "玄関", "assets/bg-home-in-genkan.jpg"],
+["玄関ホール", "🏠", "entrance hall, front door interior, umbrella stand", "玄関ホール", "assets/bg-home-in-genkanhall.jpg"],
+["和風建築の横開き戸の玄関（内側）", "🏯", "traditional japanese house genkan, sliding wooden door seen from inside, earthen doma floor, stone step", "和風建築の玄関の内側、木製の横開き戸と土間、上がり框の石段がある落ち着いた玄関", "assets/bg-home-in-genkan-wa.jpg"],
+["マンションの玄関", "🏢", "condominium entrance interior, modern front door, built-in shoe cabinet, intercom panel", "マンションの玄関、作り付けの下駄箱とインターホンのある、一般的で整った玄関", "assets/bg-home-in-genkan-mansion.jpg"],
+["アパートの玄関", "🚪", "small apartment genkan, narrow entryway, compact shoe rack, umbrella stand by the door", "アパートの玄関、狭いスペースに小さな靴棚と傘立てが置かれた、コンパクトな玄関", "assets/bg-home-in-genkan-apartment.jpg"],
+["集合住宅の玄関", "📬", "housing complex entrance foyer, rows of mailboxes, notice board, automatic doors", "集合住宅の玄関、郵便受けが並び掲示板のある、共用エントランスの入口まわり", "assets/bg-home-in-genkan-complex.jpg"],
+["洋風一戸建ての玄関", "🏡", "western detached house foyer, paneled front door from inside, wooden floor, coat hooks", "洋風一戸建ての玄関、パネル扉と木の床、コート掛けのある明るい玄関まわり", "assets/bg-home-in-genkan-western.jpg"],
+["土間玄関", "🏠", "doma entrance, earthen floor genkan, traditional japanese entryway", "土間玄関、土間のある昔ながらの玄関、上がり框と木戸のある落ち着いた出入り口", "assets/bg-home-in-doma.jpg"]
+]},
+{ name: "リビング・ダイニング", items: [
+["リビング", "🛋️", "living room, couch, tv stand", "リビング", "assets/bg-home-in-living.jpg"],
+["ソファ", "🛋️", "sofa, couch close-up, cushions", "ソファ", "assets/bg-home-in-sofa.jpg"],
+["ダイニング", "🍽️", "dining room, dining table, chairs", "ダイニング", "assets/bg-home-in-dining.jpg"],
+["こたつのある居間", "🍊", "kotatsu room, kotatsu table with blanket, japanese winter living room", "こたつのある居間、こたつ布団のある冬のくつろぎ空間", "assets/bg-home-in-kotatsu.jpg"],
+["和風の居間", "🎍", "japanese-style living room, tatami floor, low table, zabuton cushions", "和風の居間、畳にちゃぶ台と座布団のある和室のリビング", "assets/bg-home-in-waliving.jpg"]
+]},
+{ name: "寝室・個室", items: [
+["寝室", "🛏️", "bedroom, bed frame, pillows", "寝室", "assets/bg-home-in-bedroom.jpg"],
+["ベッド", "🛏️", "bed, bed linens, headboard", "ベッド", "assets/bg-home-in-bed.jpg"],
+["ベッドメイキング崩れ", "🛌", "messy bed, rumpled sheets, unmade bed", "ベッドメイキング崩れ", "assets/bg-home-in-messybed.jpg"],
+["シチュエーション：寝起き", "🌤️", "waking up in bed, rumpled pillows, morning bedroom", "シチュエーション：寝起き", "assets/bg-home-in-wakeup.jpg"],
+["アパート", "🏢", "apartment room, small studio apartment", "アパート", "assets/bg-home-in-apartment.jpg"],
+["女の子の部屋", "🎀", "her pretty room, pastel tones, tidy space, cute decor, plush toys", "女の子の部屋、パステルカラーで可愛く整えられた女子っぽい空間、ぬいぐるみや可愛い小物が並ぶ", "assets/bg-home-in-girlroom.jpg"],
+["男の子の部屋", "🎮", "his cool room, minimalist black and white setup, gaming desk", "男の子の部屋、白黒モノトーンでシンプルにまとまった男子っぽい空間、ゲーム用のデスクがある", "assets/bg-home-in-boyroom.jpg"],
+["散らかった部屋", "👕", "messy room, clothes on the floor, unmade bed, school uniform", "散らかった部屋、床に服が散らばりベッドも整っていない生活感のある空間、制服が放り出されている", "assets/bg-home-in-messyroom.jpg"],
+["雑貨の多い部屋", "🧸", "cluttered room, books and trinkets everywhere, organized chaos", "雑貨の多い部屋、本や小物が所狭しと並ぶけれど、好きなものに囲まれた心地よいごちゃつきのある空間", "assets/bg-home-in-clutteredroom.jpg"],
+["ミニマルな部屋", "⬜", "modern room, minimalist furniture, black and white color scheme", "ミニマルな部屋、白と黒で統一されたシンプルな家具とPCデスクだけの、すっきりしたモダンな空間", "assets/bg-home-in-minimalroom.jpg"],
+["ゲーム部屋", "🕹️", "dark gaming room, LED lights, gaming chair, multiple monitors", "ゲーム部屋、薄暗い室内にLEDの光が走り、ゲーミングチェアと複数のモニターが並ぶ没入感のある空間", "assets/bg-home-in-gamingroom.jpg"],
+["和風寝室", "🌙", "japanese bedroom, tatami floor, futon bedding, shoji screens", "和風寝室、畳に布団を敷いた和室の寝室、障子から柔らかい光が入る", "assets/bg-home-in-wabedroom.jpg"],
+["洋風寝室", "🛏️", "western bedroom, wooden floor, double bed, curtains, bedside lamp", "洋風寝室、フローリングにダブルベッドとカーテン、ベッドサイドランプのある寝室", "assets/bg-home-in-westbedroom.jpg"],
+["子ども部屋", "🧒", "kids room, study desk, toy shelves, colorful interior", "子ども部屋、学習机とおもちゃ棚のある明るくカラフルな部屋", "assets/bg-home-in-kidsroom.jpg"],
+["ワンルーム", "🏠", "studio apartment room, combined living and sleeping space, compact kitchenette", "ワンルーム、寝る場所とくつろぐ場所がひと続きのコンパクトな一人暮らしの部屋", "assets/bg-home-in-oneroom.jpg"],
+["ロフトのある部屋", "🪜", "room with a loft bed, ladder to the loft, high ceiling", "ロフトのある部屋、はしごで上がるロフトベッドと高い天井のある部屋", "assets/bg-home-in-loft.jpg"]
+]},
+{ name: "キッチン・台所", items: [
+["キッチン", "🍳", "kitchen, kitchen island, cabinets", "キッチン", "assets/bg-home-in-kitchen.jpg"],
+["台所", "🍲", "kitchen counter, stove, kitchen sink, cooking space", "台所", "assets/bg-home-in-daidokoro.jpg"],
+["ダイニングキッチン", "🍳", "dining kitchen, combined cooking and dining space, family dining table", "ダイニングキッチン、調理スペースと食卓がひとつになった家族の空間", "assets/bg-home-in-dk.jpg"]
+]},
+{ name: "水まわり", items: [
+["バスルーム", "🛁", "bathroom, bathtub, shower head", "バスルーム", "assets/bg-home-in-bathroom.jpg"],
+["浴室", "🧼", "japanese bathroom, tiled walls, washing area", "浴室", "assets/bg-home-in-yokushitsu.jpg"],
+["木の湯船の風呂", "♨️", "japanese bath, wooden soaking tub, ofuro", "木の湯船の風呂", "assets/bg-home-in-ofuro.jpg"],
+["お風呂の床", "🫧", "bathroom floor, wet tiles, bath stool", "お風呂の床", "assets/bg-home-in-bathfloor.jpg"],
+["シャワールーム", "🚿", "shower room, glass shower booth", "シャワールーム", "assets/bg-home-in-shower.jpg"],
+["洗面所", "🪥", "washroom, sink, mirror, vanity", "洗面所", "assets/bg-home-in-washroom.jpg"],
+["家庭用トイレ", "🚽", "home toilet, residential restroom, compact toilet room", "家庭用トイレ、一般家庭のコンパクトなトイレの個室", "assets/bg-home-in-toilet.jpg"],
+["洗濯スペース", "🧺", "laundry space, washing machine, laundry sink, clothes drying rack", "洗濯スペース、洗濯機と物干しのある家事コーナー", "assets/bg-home-in-laundry.jpg"]
+]},
+{ name: "和室・書斎・その他", items: [
+["畳の部屋", "🎋", "tatami room, japanese-style room, shoji screens", "畳の部屋", "assets/bg-home-in-tatami.jpg"],
+["書斎", "📚", "study room, desk, bookshelf", "書斎", "assets/bg-home-in-study.jpg"],
+["クローゼット", "👗", "walk-in closet, clothes rack, wardrobe", "クローゼット", "assets/bg-home-in-closet.jpg"],
+["家の中の階段", "🪜", "indoor stairs, handrail, staircase at home", "家の中の階段", "assets/bg-home-in-stairs.jpg"],
+["納戸・物置部屋", "📦", "storage room, cardboard boxes, shelves with household items", "納戸・物置部屋、段ボールや棚に家財が収納された部屋", "assets/bg-home-in-storage.jpg"],
+["屋根裏部屋", "🏚️", "attic room, slanted ceiling, small window, stored boxes", "屋根裏部屋、傾斜天井と小さな窓のある秘密基地のような部屋", "assets/bg-home-in-attic.jpg"]
+]},
+]},
+{ name: "自宅外観", subs: [
+{ name: "玄関・門まわり", items: [
+["門扉前", "🏡", "front gate, fence, nameplate", "門扉前", "assets/bg-home-out-gate.jpg"],
+["玄関の外", "🚶", "front door exterior, doorstep, porch", "玄関の外", "assets/bg-home-out-frontdoor.jpg"],
+["和風住宅の門", "🎋", "japanese house gate, wooden gate door, stone wall, pine tree by the gate", "和風住宅の門、木の門扉と石垣、松の木のある和風住宅の門まわり", "assets/bg-home-out-wagate.jpg"]
+]},
+{ name: "庭・敷地", items: [
+["庭", "🌿", "home garden, lawn, flower beds", "庭", "assets/bg-home-out-garden.jpg"],
+["家の駐車場", "🚗", "home parking space, carport, driveway", "家の駐車場", "assets/bg-home-out-parking.jpg"],
+["ウッドデッキ", "🌤️", "wooden deck terrace, outdoor chairs, garden view from the deck", "ウッドデッキ、庭に面した木のテラスとアウトドアチェア", "assets/bg-home-out-deck.jpg"],
+["家庭菜園", "🥬", "home vegetable garden, vegetable plots, gardening tools", "家庭菜園、野菜の畝と農具のある家の畑", "assets/bg-home-out-veggarden.jpg"],
+["自転車置き場", "🚲", "bicycle parking at home, bicycles under a small shelter", "自転車置き場、家の脇の小さな屋根の下に自転車が並ぶ場所", "assets/bg-home-out-bicycle.jpg"],
+["ガレージ", "🚗", "home garage interior, parked car, tool shelves, garage door", "ガレージ、車と工具棚のある家の車庫の中", "assets/bg-home-out-garage.jpg"]
+]},
+{ name: "建物の外観", items: [
+["和風一戸建ての外観", "🏯", "japanese detached house exterior, tiled roof, wooden walls", "和風一戸建ての外観、瓦屋根と木の外壁の和風住宅", "assets/bg-home-out-wahouse.jpg"],
+["洋風一戸建ての外観", "🏡", "western-style detached house exterior, pitched roof, brick facade", "洋風一戸建ての外観、三角屋根とレンガ調の外壁の洋風住宅", "assets/bg-home-out-westhouse.jpg"],
+["田舎の一軒家", "🌾", "rural japanese farmhouse exterior, fields and mountains around", "田舎の一軒家、田畑と山に囲まれた農家の外観", "assets/bg-home-out-farmhouse.jpg"],
+["マンションの外観", "🏢", "condominium building exterior, rows of balconies", "マンションの外観、ベランダが整然と並ぶ集合住宅の建物", "assets/bg-home-out-mansionext.jpg"],
+["アパートの外観", "🏘️", "two-story apartment building exterior, exterior staircase", "アパートの外観、外階段のある2階建ての集合住宅", "assets/bg-home-out-apartext.jpg"]
+]},
+{ name: "共用部・ベランダ", items: [
+["ベランダ", "🧺", "balcony, railing, laundry poles", "ベランダ", "assets/bg-home-out-balcony.jpg"],
+["マンション共用廊下", "🏢", "apartment corridor, doors in a row", "マンション共用廊下", "assets/bg-home-out-corridor.jpg"],
+["マンション階段", "🪜", "apartment stairwell, concrete stairs", "マンション階段", "assets/bg-home-out-stairwell.jpg"],
+["マンション屋上", "🌤️", "apartment rooftop, rooftop railing, open sky", "マンション屋上", "assets/bg-home-out-rooftop.jpg"]
+]},
+]},
+{ name: "公共屋外", subs: [
+{ name: "大都市の主要拠点", desc: "東京駅・名古屋駅級：利用者が多く、行政の力も入った大規模エリア", items: [
+["駅", "🚉", "train station building, station entrance, ticket gates", "駅", "assets/bg-pub-out-station.jpg"],
+["駅前広場", "🏙️", "station plaza, rotary, people walking", "駅前広場", "assets/bg-pub-out-plaza.jpg"],
+["繁華街", "🏙️", "downtown shopping district, signs, crowd", "繁華街", "assets/bg-pub-out-downtown.jpg"],
+["夜の繁華街", "🌆", "night downtown, neon signs, nightlife street", "夜の繁華街", "assets/bg-pub-out-nightdowntown.jpg"],
+["都会の夜景", "🌃", "cityscape at night, night view, skyscrapers", "都会の夜景", "assets/bg-pub-out-citynight.jpg"],
+["スクランブル交差点", "🚦", "scramble crossing, crosswalks, city buildings", "スクランブル交差点", "assets/bg-pub-out-scramble.jpg"],
+["ビルの屋上", "🏢", "building rooftop, guard rail, city skyline", "ビルの屋上", "assets/bg-pub-out-rooftop.jpg"],
+["屋上テラス", "🌇", "rooftop terrace, benches, planters", "屋上テラス", "assets/bg-pub-out-terrace.jpg"],
+["展望台", "🔭", "observation deck, panoramic city view, viewing platform", "展望台", "assets/bg-pub-out-observatory.jpg"],
+["大規模ターミナル駅前", "🚉", "major terminal station front, huge station building, bus terminal, crowds of people", "大規模ターミナル駅前、巨大な駅ビルとバスターミナル、行き交う大勢の人", "assets/bg-pub-out-terminal.jpg"],
+["高層ビル街", "🏙️", "skyscraper district, office towers, wide avenue", "高層ビル街、オフィスビルが立ち並ぶ大通りのある都心", "assets/bg-pub-out-skyscraper.jpg"],
+["オフィス街", "🏢", "business district street, glass office buildings, office workers walking", "オフィス街、ガラス張りのビルと行き交うビジネスパーソンの通り", "assets/bg-pub-out-business.jpg"]
+]},
+{ name: "ベッドタウンの駅前", desc: "駅前に大きな商業施設が一つある程度の「とかいなか」級：通勤・通学の利用者が多いエリア", items: [
+["駅のホーム", "🚃", "train station platform, waiting area, signboard", "駅のホーム", "assets/bg-pub-out-platform.jpg"],
+["商店街", "🏮", "shopping street, arcade roof, storefronts", "商店街", "assets/bg-pub-out-shotengai.jpg"],
+["横断歩道", "🚸", "crosswalk, zebra crossing, traffic light", "横断歩道", "assets/bg-pub-out-crosswalk.jpg"],
+["駐車場", "🅿️", "parking lot, parked cars, marked spaces", "駐車場", "assets/bg-pub-out-parkinglot.jpg"],
+["公園", "🌳", "public park, bench, trees, green grass", "公園", "assets/bg-pub-out-park.jpg"],
+["公園の遊歩道", "🚶", "park promenade, tree-lined path", "公園の遊歩道", "assets/bg-pub-out-promenade.jpg"],
+["市場", "🧺", "outdoor market, stalls, fresh produce", "市場", "assets/bg-pub-out-market.jpg"],
+["ベッドタウンの駅前ロータリー", "🔄", "bedtown station rotary, commuter buses, one mid-size shopping building", "ベッドタウンの駅前ロータリー、通勤バスと中規模の商業ビルが一つの、ほどよく栄えた駅前", "assets/bg-pub-out-rotary.jpg"],
+["郊外のロードサイド", "🛣️", "suburban roadside, chain stores, drive-through, wide road with cars", "郊外のロードサイド、チェーン店とドライブスルーが並ぶ広い幹線道路沿い", "assets/bg-pub-out-roadside.jpg"]
+]},
+{ name: "地方の小駅・閑散エリア", desc: "新守山駅・熱田駅級：利用者が少なく、少し寂れた静かな公共空間", items: [
+["田舎道", "🌾", "countryside road, rural landscape, fields", "田舎道", "assets/bg-pub-out-countryroad.jpg"],
+["路地", "🛤️", "alley, narrow lane between houses", "路地", "assets/bg-pub-out-alley.jpg"],
+["路地裏", "🧱", "back alley, narrow street, pipes, utility poles", "路地裏", "assets/bg-pub-out-backalley.jpg"],
+["橋の上", "🌉", "on a bridge, river below, city view", "橋の上", "assets/bg-pub-out-bridge.jpg"],
+["廃墟", "🏚️", "abandoned building, ruins, overgrown walls", "廃墟", "assets/bg-pub-out-ruins.jpg"],
+["地方の小さな駅", "🚃", "small rural train station, quiet platform, few people", "地方の小さな駅、利用者の少ない静かなホームと小さな駅舎", "assets/bg-pub-out-smallstation.jpg"],
+["無人駅", "🌾", "unmanned train station, empty platform, countryside", "無人駅、誰もいないホームと田園風景の中の小さな駅", "assets/bg-pub-out-unmanned.jpg"],
+["田舎のバス停", "🚏", "rural bus stop, simple shelter and sign, country road", "田舎のバス停、簡素な待合小屋と標識だけの田舎道のバス停", "assets/bg-pub-out-ruralbusstop.jpg"],
+["踏切", "🚧", "railroad crossing, crossing gates, tracks in a quiet area", "踏切、遮断機と警報機のある静かな線路の踏切", "assets/bg-pub-out-crossing.jpg"]
+]},
+]},
+{ name: "公共屋内", subs: [
+{ name: "大都市の商業空間", desc: "利用者が多く華やかな、大規模施設の屋内空間", items: [
+["ショッピングモール", "🛍️", "shopping mall interior, atrium, stores", "ショッピングモール", "assets/bg-pub-in-mall.jpg"],
+["地下街", "🚇", "underground shopping mall, passages, shop fronts", "地下街", "assets/bg-pub-in-underground.jpg"],
+["バー", "🍸", "bar counter, cocktail bar, bottles on shelves", "バー", "assets/bg-pub-in-bar.jpg"],
+["デパートの売り場", "💄", "department store interior, cosmetics counters, elegant product displays", "デパートの売り場、化粧品カウンターと華やかな商品ディスプレイのある階", "assets/bg-pub-in-deptstore.jpg"],
+["フードコート", "🍔", "food court, many food stalls, shared seating, busy crowd", "フードコート、多くの飲食店と共用席でにぎわう大型商業施設の飲食エリア", "assets/bg-pub-in-foodcourt.jpg"],
+["高層ビルのロビー", "🏢", "office tower lobby, high ceiling, marble floor, reception desk", "高層ビルのロビー、吹き抜けの高い天井と大理石の床、受付のあるエントランス", "assets/bg-pub-in-towerlobby.jpg"]
+]},
+{ name: "ベッドタウンの店舗・施設", desc: "日常使いの店舗や施設が集まる中規模エリア", items: [
+["コンビニ", "🏪", "convenience store interior, shelves", "コンビニ", "assets/bg-pub-in-conveni.jpg"],
+["本屋", "📖", "bookstore, bookshelves, reading corner", "本屋", "assets/bg-pub-in-bookstore.jpg"],
+["カフェ", "☕", "cafe interior, cafe counter, tables", "カフェ", "assets/bg-pub-in-cafe.jpg"],
+["カフェの席", "🪟", "cafe window seat, coffee cup on table", "カフェの席", "assets/bg-pub-in-cafeseat.jpg"],
+["レストラン", "🍴", "restaurant interior, table setting, dining area", "レストラン", "assets/bg-pub-in-restaurant.jpg"],
+["居酒屋", "🏮", "izakaya interior, counter, lanterns", "居酒屋", "assets/bg-pub-in-izakaya.jpg"],
+["会議室", "🗂️", "meeting room, conference table, whiteboard", "会議室", "assets/bg-pub-in-meeting.jpg"],
+["オフィス", "💼", "office interior, desks, computers", "オフィス", "assets/bg-pub-in-office.jpg"],
+["ネイルサロン", "💅", "nail salon interior, manicure table", "ネイルサロン", "assets/bg-pub-in-nailsalon.jpg"],
+["ファミリーレストラン", "🍽️", "family restaurant interior, booth seats, drink bar", "ファミリーレストラン、ボックス席とドリンクバーのある郊外型レストラン", "assets/bg-pub-in-famires.jpg"],
+["回転寿司", "🍣", "conveyor belt sushi restaurant, sushi lane, counter and booth seats", "回転寿司、寿司が流れるレーンとカウンター席のある店内", "assets/bg-pub-in-sushi.jpg"],
+["ゲームセンター", "🕹️", "arcade game center, claw machines, bright game machines", "ゲームセンター、クレーンゲームや明るいゲーム機が並ぶ店内", "assets/bg-pub-in-arcade.jpg"],
+["カラオケボックス", "🎤", "karaoke room, karaoke machine, sofa and table, disco lights", "カラオケボックス、カラオケ機材とソファ、ミラーボールの光る個室", "assets/bg-pub-in-karaoke.jpg"]
+]},
+{ name: "小規模・素朴な共用部", desc: "利用者が少なく、素朴で静かな共用スペース", items: [
+["更衣室", "🚪", "changing room, locker room, lockers", "更衣室", "assets/bg-pub-in-locker.jpg"],
+["階段", "🪜", "stairs, staircase, indoor steps", "階段", "assets/bg-pub-in-stairs.jpg"],
+["エレベーター", "🛗", "elevator interior, metal doors", "エレベーター", "assets/bg-pub-in-elevator.jpg"],
+["脱衣所", "🧺", "dressing room, bath changing area, baskets", "脱衣所", "assets/bg-pub-in-dressing.jpg"],
+["町の小さな食堂", "🍚", "small local diner, counter seats, handwritten menu on the wall", "町の小さな食堂、カウンター席と壁の手書きメニューがある素朴な食堂", "assets/bg-pub-in-diner.jpg"],
+["寂れた商店街の店内", "🕰️", "old-fashioned local shop interior, retro goods, quiet and nearly empty", "寂れた商店街の店内、昔ながらの商品が並び利用者の少ない静かな店", "assets/bg-pub-in-oldshop.jpg"]
+]},
+]},
+{ name: "施設", subs: [
+{ name: "学校", items: [
+["教室", "🎓", "classroom, school desks, blackboard", "教室", "assets/bg-facility-classroom.jpg"],
+["部室", "🎒", "school clubroom, table, folding chairs, club lockers", "部室", "assets/bg-facility-clubroom.jpg"],
+["保健室", "🩺", "school infirmary, bed with curtain", "保健室", "assets/bg-facility-infirmary.jpg"],
+["体育館", "🏀", "school gymnasium, wooden floor, stage, basketball hoops", "体育館、木の床とステージ、バスケットゴールのある学校の体育館", "assets/bg-facility-gym.jpg"],
+["昇降口", "👟", "school entrance hall, shoe lockers, getabako shelves", "昇降口、下駄箱が並ぶ学校の出入り口", "assets/bg-facility-shoelocker.jpg"],
+["校門", "🏫", "school gate, school sign, entrance to the school grounds", "校門、校名板のある学校の正門", "assets/bg-facility-schoolgate.jpg"],
+["校庭", "🏃", "schoolyard, dirt ground, playground equipment, school building behind", "校庭、土のグラウンドと遊具、校舎を望む運動場", "assets/bg-facility-schoolyard.jpg"]
+]},
+{ name: "医療", items: [
+["病院・待合室", "🏥", "hospital waiting room, chairs in a row", "病院・待合室", "assets/bg-facility-hospitalwait.jpg"],
+["病院・病室", "🛏️", "hospital room, hospital bed, window", "病院・病室", "assets/bg-facility-hospitalroom.jpg"],
+["病院の玄関前", "🚑", "hospital entrance, drop-off area, ambulance bay", "病院の玄関前", "assets/bg-facility-hospitalfront.jpg"],
+["診察室", "🩺", "medical examination room, exam bed, doctor desk, medical equipment", "診察室、診察台と医師の机、医療機器のある部屋", "assets/bg-facility-examroom.jpg"],
+["薬局", "💊", "pharmacy interior, medicine shelves, dispensing counter", "薬局、薬の棚と調剤カウンターのある店内", "assets/bg-facility-pharmacy.jpg"],
+["歯科医院", "🦷", "dental clinic interior, dental chairs, bright clean room", "歯科医院、診療チェアが並ぶ明るく清潔な院内", "assets/bg-facility-dental.jpg"]
+]},
+{ name: "司法・行政", items: [
+["警察署", "👮", "police station interior, reception counter", "警察署", "assets/bg-facility-police.jpg"],
+["警察署前", "🚓", "in front of a police station, street, police sign", "警察署前", "assets/bg-facility-policefront.jpg"],
+["交番", "👮", "police box, koban, small police post on a street corner", "交番、街角にある小さな警察の詰所", "assets/bg-facility-koban.jpg"],
+["市役所", "🏛️", "city hall lobby, service counters, information signs", "市役所、窓口カウンターと案内表示のあるロビー", "assets/bg-facility-cityhall.jpg"],
+["法廷", "⚖️", "courtroom, judge bench, wooden benches, solemn atmosphere", "法廷、裁判官席と木製の傍聴席のある厳かな法廷", "assets/bg-facility-courtroom.jpg"],
+["消防署", "🚒", "fire station, fire trucks parked in the garage", "消防署、消防車が並ぶ車庫のある消防署", "assets/bg-facility-firestation.jpg"]
+]},
+{ name: "宗教", items: [
+["神社", "⛩️", "shinto shrine hall, worship hall, offering box", "神社", "assets/bg-facility-shrine.jpg"],
+["神社境内", "⛩️", "shinto shrine grounds, torii, stone lanterns", "神社境内", "assets/bg-facility-shrinegrounds.jpg"],
+["お寺", "🛕", "temple grounds, pagoda, temple hall", "お寺", "assets/bg-facility-temple.jpg"],
+["教会", "⛪", "church interior, wooden pews, stained glass windows, altar", "教会、木の長椅子とステンドグラス、祭壇のある礼拝堂", "assets/bg-facility-church.jpg"],
+["霊園", "🌿", "cemetery, rows of gravestones, quiet green grounds", "霊園、墓石が並ぶ静かで緑の多い墓地", "assets/bg-facility-cemetery.jpg"]
+]},
+{ name: "アミューズメント・文化", items: [
+["遊園地", "🎡", "amusement park, ferris wheel, attractions", "遊園地", "assets/bg-facility-amusement.jpg"],
+["水族館", "🐠", "aquarium, large tank, tropical fish", "水族館", "assets/bg-facility-aquarium.jpg"],
+["映画館", "🎬", "movie theater, cinema seats, big screen", "映画館", "assets/bg-facility-cinema.jpg"],
+["図書館", "📚", "library interior, tall bookshelves, reading tables", "図書館", "assets/bg-facility-library.jpg"],
+["プール", "🏊", "swimming pool, poolside, lane lines", "プール", "assets/bg-facility-pool.jpg"],
+["温泉", "♨️", "hot spring, onsen, outdoor bath", "温泉", "assets/bg-facility-onsen.jpg"],
+["動物園", "🦁", "zoo, animal enclosures, walking paths for visitors", "動物園、動物の飼育スペースと見学路のある園内", "assets/bg-facility-zoo.jpg"],
+["博物館", "🏺", "museum interior, exhibition rooms, display cases", "博物館、展示ケースと展示物のある静かな展示室", "assets/bg-facility-museum.jpg"],
+["スーパー銭湯", "🧖", "large public bath house, communal baths, sauna, rest area", "スーパー銭湯、広い大浴場とサウナ、休憩スペースのある温浴施設", "assets/bg-facility-sento.jpg"]
+]},
+{ name: "宿泊", items: [
+["ホテル・ロビー", "🛎️", "hotel lobby, chandelier, sofas", "ホテル・ロビー", "assets/bg-pub-in-hotellobby.jpg"],
+["ホテルのエントランス", "🌴", "hotel entrance, canopy, porte-cochere", "ホテルのエントランス", "assets/bg-pub-in-hotelentrance.jpg"],
+["旅館・ロビー", "🪵", "ryokan lobby, wooden interior, lobby lounge", "旅館・ロビー", "assets/bg-pub-in-ryokanlobby.jpg"],
+["旅館の玄関", "🚪", "ryokan entrance, noren curtain, wooden entryway", "旅館の玄関", "assets/bg-home-in-ryokan-entrance.jpg"],
+["ホテル・客室", "🛏️", "hotel room, double bed, nightstand", "ホテル・客室", "assets/bg-pub-in-hotelroom2.jpg"],
+["ホテルの一室", "🛎️", "hotel single room, single bed, writing desk", "ホテルの一室", "assets/bg-pub-in-hotelroom1.jpg"],
+["ホテルの寝室", "🛌", "hotel bedroom, king bed, bedside lamps", "ホテルの寝室", "assets/bg-pub-in-hotelbedroom.jpg"],
+["ホテルのスイートルーム", "👑", "hotel suite, luxury suite room, living area", "ホテルのスイートルーム", "assets/bg-pub-in-suite.jpg"],
+["旅館・和室", "🎍", "japanese inn room, tatami, futon, low table", "旅館・和室", "assets/bg-pub-in-ryokanroom.jpg"],
+["ラブホテル・客室", "💜", "love hotel room, king-size bed, dim mood lighting, windowless room, karaoke and game console", "ラブホテルの客室、普通のホテルにはないキングサイズベッドが置かれ、大きな窓はなくムード照明で薄暗く保たれた部屋"],
+["ラブホテルの外観", "💒", "love hotel exterior, neon-lit facade, heart-shaped sign, private parking entrance", "ラブホテルの外観、ネオンに光る派手なファサードとハート型の看板、目立たない入口と駐車スペース", "assets/bg-facility-lovehotel-exterior.jpg"],
+["ラブホテルのエントランスホール", "✨", "love hotel entrance hall, room selection panel, glowing price board, carpeted lobby", "ラブホテルのエントランスホール、部屋写真のパネルと料金表示が光る、絨毯敷きのロビー空間", "assets/bg-facility-lovehotel-hall.jpg"],
+["ラブホテルの一室", "💜", "love hotel bedroom interior, king-size bed, dim colored mood lighting, windowless room, themed decor", "ラブホテルの一室、キングサイズベッドと色付きのムード照明、大きな窓のない非日常感のあるテーマ装飾の部屋"],
+["ラブホテルの浴室", "🛁", "love hotel bathroom, glass-walled bathtub, jacuzzi tub, steamy mirror", "ラブホテルの浴室、ガラス越しに見える広いバスタブとジャグジー、湯気で曇る鏡のある浴室", "assets/bg-facility-lovehotel-bath.jpg"],
+["ラブホテルの脱衣所", "👗", "love hotel changing area, vanity counter, folded towels, slippers by the bath door", "ラブホテルの脱衣所、ドレッサーとタオルが置かれた、浴室に続く脱衣スペース", "assets/bg-facility-lovehotel-dressing.jpg"],
+["高級ホテルの客室", "✨", "luxury hotel room, floor-to-ceiling window, panoramic night view, king bed", "高級ホテルの客室、床から天井までの大きな窓と一面の夜景、キングベッドのある上質な部屋", "assets/bg-facility-luxuryhotel.jpg"],
+["ビジネスホテルの客室", "💼", "business hotel room, semi-double bed, standard window with street view, writing desk, unit bath", "ビジネスホテルの客室、セミダブルベッドと標準サイズの窓（通りの眺め）、デスクとユニットバスのある実用的な部屋", "assets/bg-facility-bizhotel.jpg"],
+["素泊まりの安ホテルの一室", "🛏️", "budget hotel room, small window facing a plain wall, single bed, minimal furniture", "素泊まりの安ホテルの一室、小さな窓の外は隣の建物の壁、シングルベッドと最小限の家具だけの質素な部屋", "assets/bg-facility-budgethotel.jpg"],
+["カプセルホテル", "🛌", "capsule hotel, rows of sleeping pods, compact capsules", "カプセルホテル、睡眠ポッドが整然と並ぶコンパクトな宿泊スペース", "assets/bg-facility-capsule.jpg"]
+]},
+{ name: "交通・サービス", items: [
+["空港", "✈️", "airport terminal, departure lobby, check-in counters", "空港", "assets/bg-facility-airport.jpg"],
+["エレベーターの中", "🛗", "inside an elevator cabin, mirrored walls, floor indicator panel, handrail", "エレベーターの中、鏡張りの壁と階数表示パネル、手すりのある閉じたかご内", "assets/bg-facility-elevator-inside.jpg"],
+["個室のマッサージルーム", "💆", "private massage room, massage bed, dim lighting", "個室のマッサージルーム", "assets/bg-facility-massage.jpg"],
+["バスターミナル", "🚌", "bus terminal, bus bays, waiting benches, departure board", "バスターミナル、バス乗り場と待合ベンチ、発車案内板のあるターミナル", "assets/bg-facility-busterminal.jpg"]
+]},
+]},
+{ name: "自然・屋外", subs: [
+{ name: "山系", items: [
+["山の登山道", "🥾", "mountain trail, forest path, hiking route", "山の登山道", "assets/bg-nature-trail.jpg"],
+["山頂", "🏔️", "mountain summit, panoramic view, rocky peak", "山頂", "assets/bg-nature-summit.jpg"],
+["紅葉の山道", "🍁", "autumn mountain path, red maple leaves", "紅葉の山道", "assets/bg-nature-autumnpath.jpg"],
+["春の山道", "🌱", "spring mountain path, fresh green leaves, small wild flowers", "春の山道、新緑と小さな野花に囲まれた登山道", "assets/bg-nature-springtrail.jpg"],
+["夏の山道", "🌿", "summer mountain path, deep green forest, lush foliage", "夏の山道、深い緑に覆われた夏の登山道", "assets/bg-nature-summertrail.jpg"],
+["冬の山道", "❄️", "winter mountain path, snow-covered trail, bare trees", "冬の山道、雪に覆われた静かな冬の登山道", "assets/bg-nature-wintertrail.jpg"]
+]},
+{ name: "森・緑地", items: [
+["森", "🌲", "forest, woods, forest clearing", "森", "assets/bg-nature-forest.jpg"],
+["森の中", "🌳", "deep forest, tall trees, moss", "森の中", "assets/bg-nature-deepforest.jpg"],
+["竹林", "🎋", "bamboo forest, bamboo grove path", "竹林", "assets/bg-nature-bamboo.jpg"],
+["桜並木", "🌸", "cherry blossom avenue, petals falling", "桜並木", "assets/bg-nature-sakura.jpg"],
+["茂みの中", "🌿", "inside bushes, dense foliage, hidden in greenery", "茂みの中", "assets/bg-nature-bush.jpg"],
+["苔の森", "🌲", "moss forest, moss-covered ground and rocks, damp greenery", "苔の森、地面も岩も苔に覆われた湿り気のある緑の森", "assets/bg-nature-mossforest.jpg"],
+["新緑の森", "🌳", "fresh green forest, young leaves, bright spring light", "新緑の森、若葉がまぶしい春の明るい森", "assets/bg-nature-freshforest.jpg"],
+["紅葉の森", "🍂", "autumn forest, red and orange foliage, fallen leaves on the ground", "紅葉の森、赤や橙に色づいた木々と落ち葉の森", "assets/bg-nature-autumnforest.jpg"]
+]},
+{ name: "水辺", items: [
+["海辺", "🌊", "seaside coast, ocean horizon, coastal promenade", "海辺", "assets/bg-nature-seaside.jpg"],
+["砂浜", "🏖️", "sandy beach, shoreline, waves", "砂浜", "assets/bg-nature-beach.jpg"],
+["川辺", "🏞️", "riverside, stream, stones", "川辺", "assets/bg-nature-riverside.jpg"],
+["河川敷", "🌉", "riverbed, grassy bank, bridge in distance", "河川敷", "assets/bg-nature-riverbed.jpg"],
+["湖畔", "🛶", "lakeside, calm water, mountains", "湖畔", "assets/bg-nature-lakeside.jpg"],
+["滝", "💦", "waterfall, rocks, water spray", "滝", "assets/bg-nature-waterfall.jpg"],
+["水の中", "🫧", "underwater, submerged, bubbles, water surface from below", "水の中", "assets/bg-nature-underwater.jpg"],
+["渓谷", "🏞️", "mountain valley gorge, clear stream, rocky cliffs", "渓谷、清流と岩壁に囲まれた山あいの谷", "assets/bg-nature-gorge.jpg"],
+["岬", "🔭", "cape promontory, cliff overlooking the ocean, lighthouse", "岬、海を見下ろす崖と灯台のある岬", "assets/bg-nature-cape.jpg"],
+["湿原", "🌾", "wetland marsh, boardwalk through reeds, shallow ponds", "湿原、葦原と木道、浅い池のある湿地帯", "assets/bg-nature-wetland.jpg"]
+]},
+{ name: "野原・田園", items: [
+["田園風景", "🌾", "countryside, rice fields, farmhouse", "田園風景", "assets/bg-nature-countryside.jpg"],
+["雪原", "❄️", "snowy field, white landscape, snow plain", "雪原", "assets/bg-nature-snowfield.jpg"],
+["草原", "🌿", "grassland meadow, wide green plain, gentle rolling hills", "草原、なだらかな丘に広がる一面の緑の草原", "assets/bg-nature-grassland.jpg"],
+["花畑", "🌸", "flower field, colorful flowers in full bloom", "花畑、色とりどりの花が一面に咲く畑", "assets/bg-nature-flowerfield.jpg"],
+["牧場", "🐄", "pasture ranch, grazing cows, wooden fence, grassland", "牧場、牛が草を食む柵のある放牧地", "assets/bg-nature-ranch.jpg"]
+]},
+{ name: "砂漠・岩場", items: [
+["砂漠", "🏜️", "desert, sand dunes, dry landscape", "砂漠", "assets/bg-nature-desert.jpg"],
+["洞窟", "🕳️", "cave interior, rock walls, stalactites", "洞窟", "assets/bg-nature-cave.jpg"],
+["砂漠のオアシス", "🌴", "desert oasis, palm trees around a water pond", "砂漠のオアシス、ヤシの木と水辺のある砂漠の憩いの場所", "assets/bg-nature-oasis.jpg"],
+["砂丘", "🏜️", "sand dunes, rippled sand surface, wind patterns on sand", "砂丘、風紋のついた砂の稜線が連なる砂丘", "assets/bg-nature-dune.jpg"],
+["砂漠の岩陰", "🪨", "shade of a large desert rock, shadowed resting spot, rocky outcrop", "砂漠の岩陰、大きな岩が作る日陰の休憩スポット", "assets/bg-nature-rockshade.jpg"],
+["崖の上", "⛰️", "cliff top, rocky precipice, sweeping view from the edge", "崖の上、岩の断崖から景色を見渡す場所", "assets/bg-nature-cliff.jpg"]
+]},
+]},
+{ name: "乗り物", subs: [
+{ name: "車内・前席", items: [
+["車内", "🚗", "car interior, car seats, dashboard", "車内", "assets/bg-vehicle-car.jpg"],
+["運転席", "🚗", "driver's seat view, steering wheel, dashboard, windshield", "運転席、ハンドルとダッシュボード、フロントガラス越しの景色", "assets/bg-vehicle-driver.jpg"],
+["助手席", "💺", "passenger seat, front passenger seat interior, view from the passenger seat", "助手席、前の助手席から見た車内と窓の外の景色", "assets/bg-vehicle-passenger.jpg"],
+["ダッシュボード越しの景色", "🛣️", "view through the windshield, road ahead, dashboard in the foreground", "ダッシュボード越しの景色、フロントガラスの向こうに続く道路", "assets/bg-vehicle-windshield.jpg"]
+]},
+{ name: "車内・後部座席", items: [
+["後部座席", "🛋️", "back seat of a car, rear seats, view from the rear seat", "後部座席、後ろの席から見た車内", "assets/bg-vehicle-backseat.jpg"],
+["後部座席の足元", "👟", "rear seat footwell, car floor mat, legroom in the back seat", "後部座席の足元、フロアマットと足元のスペースが見える後部座席の下まわり", "assets/bg-vehicle-footwell.jpg"],
+["トランクの中", "🧳", "inside a car trunk, luggage and bags in the cargo space", "トランクの中、荷物が積まれた車の荷室の内側", "assets/bg-vehicle-trunk.jpg"],
+["タクシーの後部座席", "🚕", "taxi back seat, taxi interior, fare display, driver seen from behind", "タクシーの後部座席、料金表示と運転手の背中が見えるタクシーの後部座席", "assets/bg-vehicle-taxi.jpg"]
+]},
+{ name: "車外", items: [
+["車の影", "🌗", "in the shadow of a parked car, shaded side of a car, strong sunlight contrast", "車の影、駐車した車が作る日陰、強い日差しとのコントラスト", "assets/bg-vehicle-carshadow.jpg"],
+["ボンネット越しの景色", "🚙", "view over the hood of a car, bonnet in the foreground, scenery ahead", "ボンネット越しの景色、車のボンネット越しに見える前方の景色", "assets/bg-vehicle-hood.jpg"]
+]},
+{ name: "電車・バス", items: [
+["電車内", "🚃", "train interior, seats, hanging straps", "電車内", "assets/bg-vehicle-train.jpg"],
+["電車の窓際の席", "🪟", "train window seat, scenery passing outside the train window", "電車の窓際の席、流れる車窓の景色が見える窓際の座席", "assets/bg-vehicle-trainwindow.jpg"],
+["電車のつり革", "🚃", "train hand straps, row of hanging straps, standing view inside a train", "電車のつり革、吊り革が並ぶ立ったままの車内の眺め", "assets/bg-vehicle-straps.jpg"],
+["新幹線の車内", "🚄", "shinkansen interior, bullet train seats in rows, clean cabin", "新幹線の車内、整然と座席が並ぶ清潔な車内", "assets/bg-vehicle-shinkansen.jpg"],
+["バスの車内", "🚌", "bus interior, rows of bus seats, fare box near the driver", "バスの車内、座席が並び運賃箱のあるバスの車内", "assets/bg-vehicle-bus.jpg"],
+["夜行バスの車内", "🌙", "night bus interior, reclining seats, dark quiet cabin, small reading lights", "夜行バスの車内、リクライニング席と小さな読書灯のある暗く静かな車内", "assets/bg-vehicle-nightbus.jpg"]
+]},
+{ name: "その他の乗り物", items: [
+["飛行機の機内", "✈️", "airplane cabin interior, rows of passenger seats, oval windows", "飛行機の機内、座席が並び楕円の窓のある客室", "assets/bg-vehicle-airplane.jpg"],
+["飛行機の窓からの景色", "☁️", "view from an airplane window, wing above the clouds", "飛行機の窓からの景色、雲海の上に翼が見える空の眺め", "assets/bg-vehicle-airwindow.jpg"],
+["船のデッキ", "🚢", "ferry deck, ship railing, ocean view from the deck", "船のデッキ、手すり越しに海が広がるフェリーのデッキ", "assets/bg-vehicle-deck.jpg"],
+["観覧車のゴンドラ", "🎡", "inside a ferris wheel gondola, view from high above the ground", "観覧車のゴンドラ、高い場所から景色を見下ろすゴンドラの中", "assets/bg-vehicle-ferris.jpg"],
+["ケーブルカーの車内", "🚠", "cable car cabin interior, mountain view through large windows", "ケーブルカーの車内、大きな窓から山の景色が見えるゴンドラ", "assets/bg-vehicle-cablecar.jpg"]
+]},
+]},
+]
+},
+time: {
+label: "時間・天気",
+cats: [
+{ name: "時間", items: [
+["明朝","🌅","early morning, dawn, pale sky","明朝、夜明け前後の薄明かり","assets/time-early-morning.jpg"],
+["朝","🌄","morning, fresh sunlight","朝","assets/time-morning.jpg"],
+["昼","🌞","midday, bright daytime","昼","assets/time-midday.jpg"],
+["夕方","🌇","late afternoon, long shadows","夕方","assets/time-late-afternoon.jpg"],
+["黄昏時","🌆","dusk, twilight, golden hour glow, gradient sky","黄昏時、マジックアワー","assets/time-dusk.jpg"],
+["ブルアワー","🌌","blue hour, deep blue sky after sunset, early city lights","ブルアワー、日没直後の深い青に染まる空と灯り始めた街明かり","assets/time-blue-hour.jpg"],
+["夜","🌃","night, dark sky, city lights","夜","assets/time-night.jpg"],
+["深夜","🌌","midnight, late night, quiet darkness","深夜","assets/time-midnight.jpg"]
+]},
+{ name: "天気：晴れ・空模様", multi: true, items: [
+["快晴","☀️","clear sky, no clouds, vivid blue sky","快晴、雲ひとつない青空","assets/weather-clear-sky.jpg"],
+["晴れ（雲少し）","🌤️","sunny with a few clouds, blue sky","晴れ、少し雲のある空","assets/weather-sunny-clouds.jpg"],
+["曇り空","☁️","overcast sky, gray clouds","曇り空","assets/weather-overcast.jpg"],
+["夕焼け","🌇","sunset sky, orange and pink clouds","夕焼け空","assets/weather-sunset-sky.jpg"],
+["黄昏","🌆","twilight sky, purple-orange sky, fading daylight","黄昏時の空","assets/weather-twilight.jpg"],
+["夜明け","🌅","dawn sky, sunrise glow, horizon light","夜明けの空","assets/weather-dawn.jpg"],
+["マジックタイム","✨","magic hour, golden-pink sky","マジックタイムの空","assets/weather-magic-hour.jpg"],
+["入道雲","☁️","cumulonimbus, towering thunderhead, summer storm cloud","入道雲、夏空に高くそびえる積乱雲","assets/weather-cumulonimbus.jpg"],
+["雲海","🌁","sea of clouds, clouds below a mountain viewpoint","雲海、見下ろす一面の雲の海","assets/weather-cloud-sea.jpg"]
+]},
+{ name: "天気：雨", multi: true, items: [
+["雨","🌧️","rain, raindrops, wet ground","雨","assets/weather-rain.jpg"],
+["小雨","🌦️","light rain, drizzle, fine raindrops","小雨","assets/weather-drizzle.jpg"],
+["土砂降り","⛈️","heavy rain, downpour, splashes","土砂降り","assets/weather-downpour.jpg"],
+["狐の嫁入り","🦊","sunshower, rain falling under a sunny sky","狐の嫁入り、晴れているのに雨が降っている","assets/weather-sunshower.jpg"],
+["雷雨","⚡","thunderstorm, lightning, dark storm clouds","雷雨","assets/weather-thunderstorm.jpg"],
+["虹","🌈","rainbow in the sky, after rain","虹","assets/weather-rainbow.jpg"],
+["雹","🧊","hail, hailstones falling, icy pellets","雹、氷の粒が降り注ぐ","assets/weather-hail.jpg"]
+]},
+{ name: "天気：雪", multi: true, items: [
+["雪","❄️","snowfall, falling snowflakes","雪が降っている","assets/weather-snowfall.jpg"],
+["吹雪","🌬️","blizzard, blowing snow","吹雪","assets/weather-blizzard.jpg"],
+["氷雨","🧊","sleet, cold icy rain","氷雨","assets/weather-sleet.jpg"],
+["霜","🌿","frost, frost-covered ground and leaves","霜、地面や葉を白く覆う霜景色","assets/weather-frost.jpg"]
+]},
+{ name: "天気：霧・湿気", multi: true, items: [
+["霧","🌫️","fog, mist, low visibility","霧","assets/weather-fog.jpg"],
+["朝もや","🌁","morning mist, hazy air","朝もや","assets/weather-morning-mist.jpg"],
+["湿度感","💧","humid air, hazy summer atmosphere","湿度の高い空気感、夏の蒸し暑さ","assets/weather-humid.jpg"]
+]},
+{ name: "天気：風", multi: true, items: [
+["風","🍃","wind, breeze, swaying trees","風が吹いている","assets/weather-breeze.jpg"],
+["強風","💨","strong wind, hair and clothes fluttering","強風","assets/weather-strong-wind.jpg"],
+["優しい風","🌿","gentle breeze, soft wind, calm air","優しい風","assets/weather-gentle-breeze.jpg"],
+["砂嵐","🏜️","sandstorm, blowing sand, dusty sky","砂嵐、砂塵で視界が霞む","assets/weather-sandstorm.jpg"],
+["竜巻","🌪️","tornado, funnel cloud touching ground","竜巻、漏斗雲が地面に達する","assets/weather-tornado.jpg"]
+]},
+{ name: "天気：空の現象", multi: true, items: [
+["陽炎","🌡️","heat haze, shimmering air above the ground","陽炎","assets/weather-heat-haze.jpg"],
+["星空","⭐","starry sky, clear night sky","星空","assets/weather-starry-sky.jpg"],
+["流れ星","🌠","shooting star in the night sky","流れ星","assets/weather-shooting-star.jpg"],
+["流星群","☄️","meteor shower, many shooting stars","流星群","assets/weather-meteor-shower.jpg"],
+["オーロラ","🌌","aurora in the night sky, green curtains of light","オーロラ","assets/weather-aurora.jpg"],
+["日暈・月暈（ハロ）","⭕","solar halo, lunar halo, ring around the sun or moon","日暈・月暈、太陽や月のまわりに浮かぶ光の輪","assets/weather-halo.jpg"],
+["天使のはしご","🪜","jacob's ladder, sunbeams fanning through cloud gaps, rays across the sky","天使のはしご、雲の切れ間から放射状に広がる光の柱","assets/weather-jacobs-ladder.jpg"]
+]}
+]
+}
+};
+
+var GROUP_KEYS = ["background", "light", "time"];
+var SOURCE = "bei-jing-guang-shi-jian-biruda";
+
+/* ---------- 統一ストア（全ビルダー共通） ---------- */
+var UD_KEY = "myu_builder_userdata_v1";
+var SEL_KEY = "myu_builder_selection_v1";
+var UD_PAGE = "light_time";
+
+function loadStore(key){
+try { var v = JSON.parse(localStorage.getItem(key)); return (v && typeof v === "object")? v: {};}
+catch (e) { return {};}
+}
+function saveStore(key, obj){
+try { localStorage.setItem(key, JSON.stringify(obj)); return true;}
+catch (e) { return false;}
+}
+function loadDiff(){
+var ud = loadStore(UD_KEY);
+var d = (ud[UD_PAGE] && typeof ud[UD_PAGE] === "object")? ud[UD_PAGE]: {};
+if (!Array.isArray(d.added)) d.added = [];
+if (!d.edited || typeof d.edited!== "object") d.edited = {};
+if (!Array.isArray(d.deleted)) d.deleted = [];
+return d;
+}
+function saveDiff(d){
+var ud = loadStore(UD_KEY);
+ud[UD_PAGE] = d;
+return saveStore(UD_KEY, ud);
+}
+function isUserId(id){ return typeof id === "string" && id.indexOf("user-") === 0;}
+
+/* ---------- ベース＋差分 → 実効データ ---------- */
+var DATA = {};
+function itemObj(id, group, catName, multi, raw, neg, major){
+return {
+id: id, group: group, cat: catName, multi:!!multi, major: major || "",
+name: raw[0], emoji: raw[1] || "✨", en: raw[2] || "", jp: raw[3] || "",
+img: raw[4] || "", neg: neg || ""
+};
+}
+function rebuildData(){
+var d = loadDiff();
+DATA = {};
+GROUP_KEYS.forEach(function(gk){
+var cats = [];
+function pushCat(catName, multi, rawItems, major, desc, idPrefix){
+var items = [];
+rawItems.forEach(function(raw, ii){
+var id = idPrefix + "-" + ii;
+if (d.deleted.indexOf(id)!== -1) return;
+var it = itemObj(id, gk, catName, multi, raw, "", major);
+var patch = d.edited[id];
+if (patch){
+if (typeof patch.name === "string") it.name = patch.name;
+if (typeof patch.emoji === "string") it.emoji = patch.emoji;
+if (typeof patch.en === "string") it.en = patch.en;
+if (typeof patch.jp === "string") it.jp = patch.jp;
+if (typeof patch.neg === "string") it.neg = patch.neg;
+}
+items.push(it);
+});
+cats.push({ name: catName, multi:!!multi, major: major || "", desc: desc || "", items: items});
+}
+BASE[gk].cats.forEach(function(cat, ci){
+if (cat.subs){
+cat.subs.forEach(function(sub, si){
+pushCat(sub.name, cat.multi, sub.items, cat.name, sub.desc, gk + "-m" + ci + "s" + si);
+});
+} else {
+pushCat(cat.name, cat.multi, cat.items, "", "", gk + "-" + ci);
+}
+});
+/* 追加分：同じグループ・同名カテゴリの末尾へ */
+d.added.forEach(function(a){
+if (!a || a.group!== gk) return;
+var target = null;
+cats.forEach(function(c){ if (c.name === a.cat && (!a.major || c.major === a.major)) target = c;});
+if (!target) cats.forEach(function(c){ if (!target && c.major && c.major === a.cat) target = c;});
+if (!target) target = cats[0];
+if (!target) return;
+target.items.push(itemObj(a.id, gk, target.name, target.multi,
+[a.name, a.emoji, a.en, a.jp], a.neg || "", target.major));
+});
+DATA[gk] = { label: BASE[gk].label, cats: cats};
+});
+pruneSelection();
+}
+function findItem(id){
+var found = null;
+GROUP_KEYS.forEach(function(gk){
+if (found ||!DATA[gk]) return;
+DATA[gk].cats.forEach(function(cat){
+cat.items.forEach(function(it){ if (it.id === id) found = it;});
+});
+});
+return found;
+}
+function allItems(){
+var out = [];
+GROUP_KEYS.forEach(function(gk){
+DATA[gk].cats.forEach(function(cat){ out = out.concat(cat.items);});
+});
+return out;
+}
+
+/* ---------- アコーディオン開閉状態（初期状態は全て閉） ---------- */
+var openMajors = {}; /* key: group::major → true */
+var openMids = {};   /* key: group::major::cat → true */
+var searchQuery = "";
+function majorKey(group, major){ return group + "::" + major;}
+function midKey(group, major, cat){ return group + "::" + major + "::" + cat;}
+function itemMatchesQuery(item, q){
+if (!q) return true;
+var hay = (item.name + " " + item.en + " " + animaText(item.en) + " " + item.jp + " " + item.cat + " " + (item.major || "")).toLowerCase();
+return hay.indexOf(q) !== -1;
+}
+function catHasSelected(cat){
+return cat.items.some(function(it){ return isSelected(it);});
+}
+
+/* ---------- 選択状態 ---------- */
+var currentGroup = "background";
+var currentItem = null;
+var selBackgroundId = null; /* 背景：単一選択 */
+var selLightId = null; /* 光：単一選択 */
+var selTimeId = null; /* 時間：単一選択 */
+var selWeatherIds = []; /* 天気：複数選択（選んだ順） */
+
+function selCatOf(item){
+if (item.group === "background") return "background";
+if (item.group === "light") return "light";
+return item.multi? "weather": "time";
+}
+function isSelected(item){
+var c = selCatOf(item);
+if (c === "background") return selBackgroundId === item.id;
+if (c === "light") return selLightId === item.id;
+if (c === "time") return selTimeId === item.id;
+return selWeatherIds.indexOf(item.id)!== -1;
+}
+function pruneSelection(){
+if (selBackgroundId &&!findItemRaw(selBackgroundId)) selBackgroundId = null;
+if (selLightId &&!findItemRaw(selLightId)) selLightId = null;
+if (selTimeId &&!findItemRaw(selTimeId)) selTimeId = null;
+selWeatherIds = selWeatherIds.filter(function(id){ return!!findItemRaw(id);});
+}
+/* rebuildData 中は DATA が未完成なことがあるため、存在チェックは素通し用に分離 */
+function findItemRaw(id){
+if (!DATA) return null;
+var found = null;
+GROUP_KEYS.forEach(function(gk){
+if (found ||!DATA[gk] ||!DATA[gk].cats) return;
+DATA[gk].cats.forEach(function(cat){
+(cat.items || []).forEach(function(it){ if (it.id === id) found = it;});
+});
+});
+return found;
+}
+function selectedItems(catKey){
+if (catKey === "background") return selBackgroundId? [findItem(selBackgroundId)].filter(Boolean): [];
+if (catKey === "light") return selLightId? [findItem(selLightId)].filter(Boolean): [];
+if (catKey === "time") return selTimeId? [findItem(selTimeId)].filter(Boolean): [];
+return selWeatherIds.map(function(id){ return findItem(id);}).filter(Boolean);
+}
+function allSelectedItems(){
+return selectedItems("background").concat(selectedItems("light"), selectedItems("time"), selectedItems("weather"));
+}
+
+/* ---------- Anima形式への変換（表示・コピー出力の段階だけ） ----------
+   共有キー（myu_builder_selection_v1）への書き込みと保存データは従来通り
+   変換せず、画面表示とコピー用テキストを作る時にだけここを通す。
+   ・アンダースコアはスペースへ（例：soft_light → soft light）
+   ・score_7 などスコアタグのアンダースコアは維持
+   ・(tag:1.2) の重み表記はそのまま維持（タグ名部分だけ変換）
+   ・日本語の文章形プロンプトは自然言語のまま（この関数は通さない） */
+var ANIMA_PREFIX = "masterpiece, best quality, score_7, safe, anime screencap, anime coloring";
+var ANIMA_NEG_DEFAULT = "score_1, score_2, score_3, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, deformed, text, watermark";
+function animaText(s){
+return String(s || "").replace(/[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+/g, function(m){
+return /^score_\d+$/i.test(m)? m: m.replace(/_/g, " ");
+});
+}
+
+/* ---------- 共有キーへ書き込み（従来形式のまま・変換しない） ---------- */
+function splitTags(s){
+return String(s || "").split(",").map(function(x){ return x.trim();}).filter(function(x){ return x;});
+}
+function entryFor(items){
+var en = [], neg = [], labels = [], ids = [], jaParts = [];
+items.forEach(function(it){
+en = en.concat(splitTags(it.en));
+neg = neg.concat(splitTags(it.neg));
+labels.push(it.name);
+ids.push(it.id);
+if (it.jp) jaParts.push(it.jp);
+});
+return {
+en: en,
+ja: jaParts.join("、"),
+neg: neg,
+labels: labels,
+ids: ids,
+source: SOURCE,
+updatedAt: new Date().toISOString()
+};
+}
+function writeSelection(){
+var all = loadStore(SEL_KEY);
+all.background = entryFor(selectedItems("background"));
+all.light = entryFor(selectedItems("light"));
+all.time = entryFor(selectedItems("time"));
+all.weather = entryFor(selectedItems("weather"));
+saveStore(SEL_KEY, all);
+renderPanel();
+}
+/* 起動時：共有キーから選択を復元（ids優先、なければラベル照合） */
+function restoreSelection(){
+var all = loadStore(SEL_KEY);
+function pick(catKey, single){
+var e = all[catKey];
+if (!e || typeof e!== "object") return single? null: [];
+var pool = allItems().filter(function(it){ return selCatOf(it) === catKey;});
+var ids = [];
+if (Array.isArray(e.ids) && e.ids.length){
+e.ids.forEach(function(id){
+if (pool.some(function(it){ return it.id === id;})) ids.push(id);
+});
+}
+if (!ids.length && Array.isArray(e.labels)){
+e.labels.forEach(function(lb){
+var m = pool.filter(function(it){ return it.name === lb;})[0];
+if (m && ids.indexOf(m.id) === -1) ids.push(m.id);
+});
+}
+return single? (ids[0] || null): ids;
+}
+selBackgroundId = pick("background", true);
+selLightId = pick("light", true);
+selTimeId = pick("time", true);
+selWeatherIds = pick("weather", false);
+}
+
+function toggleWeather(item){
+var i = selWeatherIds.indexOf(item.id);
+if (i === -1) selWeatherIds.push(item.id);
+else selWeatherIds.splice(i, 1);
+writeSelection();
+renderContent();
+}
+/* 背景・光・時間：単一選択（タップで選択、もう一度タップで解除） */
+function toggleSingle(item){
+var c = selCatOf(item);
+if (c === "background") selBackgroundId = (selBackgroundId === item.id)? null: item.id;
+else if (c === "light") selLightId = (selLightId === item.id)? null: item.id;
+else if (c === "time") selTimeId = (selTimeId === item.id)? null: item.id;
+writeSelection();
+renderContent();
+}
+/* 全カテゴリ共通の選択トグル（部屋ごとの仕様を統一） */
+function toggleItem(item){
+if (item.multi) toggleWeather(item);
+else toggleSingle(item);
+}
+/* できあがり：プロンプト一覧（選択中のプロンプト）へ飛ぶ */
+function scrollToPanel(){
+var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+el("selPanel").scrollIntoView({ behavior: reduce? "auto": "smooth", block: "start"});
+}
+function clearOne(item){
+var c = selCatOf(item);
+if (c === "background" && selBackgroundId === item.id) selBackgroundId = null;
+if (c === "light" && selLightId === item.id) selLightId = null;
+if (c === "time" && selTimeId === item.id) selTimeId = null;
+if (c === "weather"){
+var i = selWeatherIds.indexOf(item.id);
+if (i!== -1) selWeatherIds.splice(i, 1);
+}
+writeSelection();
+renderContent();
+}
+
+/* ---------- 表示 ---------- */
+var el = function(id){ return document.getElementById(id);};
+var toastTimer = null;
+function showToast(msg){
+var t = el("toast");
+t.textContent = msg;
+t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 1800);
+}
+
+function groupCount(key){
+var n = 0;
+DATA[key].cats.forEach(function(c){ n += c.items.length;});
+return n;
+}
+function thumbHTML(item){
+if (item.img) return '<img src="' + item.img + '" alt="" width="480" height="270" loading="lazy" />';
+return item.emoji;
+}
+
+function renderTabs(){
+var tabs = el("tabs");
+tabs.innerHTML = "";
+GROUP_KEYS.forEach(function(key){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "tab";
+b.setAttribute("role", "tab");
+b.setAttribute("aria-selected", key === currentGroup? "true": "false");
+b.innerHTML = DATA[key].label + '<span class="count">' + groupCount(key) + '件</span>';
+b.addEventListener("click", function(){
+currentGroup = key;
+renderTabs();
+renderContent();
+window.scrollTo(0, 0);
+});
+tabs.appendChild(b);
+});
+}
+
+function chevSVG(){
+return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+}
+function makeCard(item){
+var card = document.createElement("button");
+card.type = "button";
+card.className = "card";
+var editBtn = document.createElement("span");
+editBtn.className = "edit-mini";
+editBtn.textContent = "✎";
+editBtn.title = "編集";
+editBtn.addEventListener("click", function(ev){
+ev.stopPropagation();
+openForm("edit", item, item.group, item.cat, item.major);
+});
+card.appendChild(editBtn);
+var thumb = document.createElement("span");
+thumb.className = "thumb";
+thumb.innerHTML = thumbHTML(item);
+var nm = document.createElement("span");
+nm.className = "name";
+nm.textContent = item.name;
+var sub = document.createElement("span");
+sub.className = "sub";
+sub.textContent = animaText(item.en);
+sub.title = animaText(item.en);
+var dlink = document.createElement("span");
+dlink.className = "detail-link";
+dlink.textContent = "タグを見る ›";
+dlink.title = "タグの詳細を開く";
+dlink.addEventListener("click", function(ev){
+ev.stopPropagation();
+openDetail(item);
+});
+card.appendChild(thumb);
+card.appendChild(nm);
+card.appendChild(sub);
+card.appendChild(dlink);
+var chk = document.createElement("span");
+chk.className = "check";
+chk.textContent = "✓ 選択中";
+card.appendChild(chk);
+if (isSelected(item)){
+card.classList.add("selected");
+card.setAttribute("aria-pressed", "true");
+} else {
+card.setAttribute("aria-pressed", "false");
+}
+/* 全カテゴリ共通：カードのタップで選択／解除（ハブのキャラと同じ） */
+card.addEventListener("click", function(){ toggleItem(item);});
+return card;
+}
+/* 大項目ごとに中項目をまとめる（背景は既存の major、光／時間・天気はグループ名が大項目） */
+function groupedCats(){
+var order = [];
+var map = {};
+DATA[currentGroup].cats.forEach(function(cat){
+var major = cat.major || DATA[currentGroup].label;
+if (!map[major]){ map[major] = []; order.push(major);}
+map[major].push(cat);
+});
+return order.map(function(major){ return { major: major, cats: map[major]};});
+}
+function renderContent(){
+var content = el("content");
+content.innerHTML = "";
+var q = searchQuery.trim().toLowerCase();
+var searching = !!q;
+var totalHits = 0;
+groupedCats().forEach(function(grp){
+/* 検索時：ヒットを含む中項目だけ残す */
+var catViews = grp.cats.map(function(cat){
+var items = searching? cat.items.filter(function(it){ return itemMatchesQuery(it, q);}): cat.items;
+return { cat: cat, items: items};
+}).filter(function(cv){ return cv.items.length > 0;});
+if (!catViews.length) return;
+var majorCount = 0, majorSelected = false;
+catViews.forEach(function(cv){
+majorCount += cv.items.length;
+if (catHasSelected(cv.cat)) majorSelected = true;
+});
+totalHits += majorCount;
+var mKey = majorKey(currentGroup, grp.major);
+var majorOpen = searching? true: !!openMajors[mKey];
+var msec = document.createElement("section");
+msec.className = "acc-major";
+var mHead = document.createElement("div");
+mHead.className = "acc-major-head";
+var mBtn = document.createElement("button");
+mBtn.type = "button";
+mBtn.className = "acc-major-toggle" + (majorOpen? " acc-toggle-open": "");
+mBtn.setAttribute("aria-expanded", majorOpen? "true": "false");
+var mTitle = document.createElement("span");
+mTitle.textContent = grp.major;
+mBtn.appendChild(mTitle);
+if (majorSelected){
+var mb = document.createElement("span");
+mb.className = "acc-sel-badge";
+mb.textContent = "✓ 選択中あり";
+mBtn.appendChild(mb);
+}
+var mn = document.createElement("span");
+mn.className = "n";
+mn.textContent = majorCount + "件";
+mBtn.appendChild(mn);
+var mChev = document.createElement("span");
+mChev.className = "acc-chev";
+mChev.innerHTML = chevSVG();
+mBtn.appendChild(mChev);
+mHead.appendChild(mBtn);
+msec.appendChild(mHead);
+var mPanel = document.createElement("div");
+mPanel.className = "acc-major-panel";
+mPanel.hidden = !majorOpen;
+mBtn.addEventListener("click", function(){
+var nowOpen = mPanel.hidden;
+mPanel.hidden = !nowOpen;
+mBtn.setAttribute("aria-expanded", nowOpen? "true": "false");
+mBtn.classList.toggle("acc-toggle-open", nowOpen);
+if (!searching) openMajors[mKey] = nowOpen;
+});
+msec.appendChild(mPanel);
+catViews.forEach(function(cv){
+var cat = cv.cat;
+var cKey = midKey(currentGroup, grp.major, cat.name);
+var midOpen = searching? true: !!openMids[cKey];
+var csec = document.createElement("section");
+csec.className = "acc-mid";
+var cHead = document.createElement("div");
+cHead.className = "acc-mid-head";
+var cBtn = document.createElement("button");
+cBtn.type = "button";
+cBtn.className = "acc-mid-toggle" + (midOpen? " acc-toggle-open": "");
+cBtn.setAttribute("aria-expanded", midOpen? "true": "false");
+var cTitle = document.createElement("span");
+cTitle.textContent = cat.name;
+cBtn.appendChild(cTitle);
+if (catHasSelected(cat)){
+var cb = document.createElement("span");
+cb.className = "acc-sel-badge";
+cb.textContent = "✓ 選択中";
+cBtn.appendChild(cb);
+}
+var cn = document.createElement("span");
+cn.className = "n";
+cn.textContent = cv.items.length + "件";
+cBtn.appendChild(cn);
+var cChev = document.createElement("span");
+cChev.className = "acc-chev";
+cChev.innerHTML = chevSVG();
+cBtn.appendChild(cChev);
+cHead.appendChild(cBtn);
+var addBtn = document.createElement("button");
+addBtn.type = "button";
+addBtn.className = "cat-add";
+addBtn.textContent = "＋ 追加";
+addBtn.addEventListener("click", function(){ openForm("add", null, currentGroup, cat.name, cat.major);});
+cHead.appendChild(addBtn);
+csec.appendChild(cHead);
+var cPanel = document.createElement("div");
+cPanel.className = "acc-mid-panel";
+cPanel.hidden = !midOpen;
+cBtn.addEventListener("click", function(){
+var nowOpen = cPanel.hidden;
+cPanel.hidden = !nowOpen;
+cBtn.setAttribute("aria-expanded", nowOpen? "true": "false");
+cBtn.classList.toggle("acc-toggle-open", nowOpen);
+if (!searching) openMids[cKey] = nowOpen;
+});
+if (cat.desc){
+var dnote = document.createElement("p");
+dnote.className = "multi-note";
+dnote.textContent = cat.desc;
+cPanel.appendChild(dnote);
+}
+if (cat.multi){
+var note = document.createElement("p");
+note.className = "multi-note";
+note.textContent = "天気は2つ以上組み合わせられます。カードをタップで選択／解除、選んだら下の「できあがり」ボタンでプロンプト一覧へ。";
+cPanel.appendChild(note);
+}
+var grid = document.createElement("div");
+grid.className = "grid";
+cv.items.forEach(function(item){ grid.appendChild(makeCard(item));});
+cPanel.appendChild(grid);
+csec.appendChild(cPanel);
+mPanel.appendChild(csec);
+});
+content.appendChild(msec);
+});
+var info = el("searchInfo");
+var clearBtn = el("searchClear");
+if (searching){
+info.textContent = "「" + searchQuery.trim() + "」の検索結果：" + totalHits + "件（ヒットした階層だけ開いています）";
+clearBtn.hidden = false;
+if (!totalHits){
+var empty = document.createElement("p");
+empty.className = "search-empty";
+empty.textContent = "見つかりませんでした。別の言葉で試してみてね。";
+content.appendChild(empty);
+}
+} else {
+info.textContent = "";
+clearBtn.hidden = true;
+}
+}
+
+/* ---------- 選択中のプロンプト（常設パネル） ---------- */
+function combinedText(){
+var items = allSelectedItems();
+var en = [], negExtra = [], jaParts = [];
+items.forEach(function(it){
+en = en.concat(splitTags(it.en).map(function(t){ return animaText(t);}));
+negExtra = negExtra.concat(splitTags(it.neg).map(function(t){ return animaText(t);}));
+if (it.jp) jaParts.push(it.jp);
+});
+/* Anima形式：品質接頭辞＋変換済みタグ。ネガティブはAnima標準の初期値に項目固有分を追加（重複は除く） */
+var neg = splitTags(ANIMA_NEG_DEFAULT);
+negExtra.forEach(function(t){
+var dup = neg.some(function(x){ return x.toLowerCase() === t.toLowerCase();});
+if (!dup) neg.push(t);
+});
+return {
+en: ANIMA_PREFIX + (en.length? ", " + en.join(", "): ""),
+ja: jaParts.join("、"),
+neg: neg.join(", "),
+count: items.length
+};
+}
+function renderPanel(){
+var items = allSelectedItems();
+var has = items.length > 0;
+el("selCount").textContent = items.length + "件";
+el("doneCount").textContent = "選択中 " + items.length + "件";
+el("selEmpty").hidden = has;
+el("selBody").hidden =!has;
+if (!has) return;
+var chipsBox = el("selChips");
+chipsBox.innerHTML = "";
+[["background", "背景"], ["light", "光"], ["time", "時間"], ["weather", "天気"]].forEach(function(pair){
+var list = selectedItems(pair[0]);
+if (!list.length) return;
+var lbl = document.createElement("p");
+lbl.className = "sel-group-lbl";
+lbl.textContent = pair[1];
+chipsBox.appendChild(lbl);
+var row = document.createElement("div");
+row.className = "sel-chips";
+list.forEach(function(item){
+var chip = document.createElement("button");
+chip.type = "button";
+chip.className = "sel-chip";
+chip.textContent = item.name + " ✕";
+chip.title = "タップで解除";
+chip.addEventListener("click", function(){ clearOne(item);});
+row.appendChild(chip);
+});
+chipsBox.appendChild(row);
+});
+var c = combinedText();
+el("selEn").textContent = c.en;
+el("selJp").textContent = c.ja;
+el("selNeg").textContent = c.neg || "（なし）";
+el("selEnChars").textContent = c.en.length + "文字";
+el("selJpChars").textContent = c.ja.length + "文字";
+el("selNegChars").textContent = (c.neg? c.neg.length: 0) + "文字";
+el("selNegBtn").disabled =!c.neg;
+el("selCopyAll").disabled = false;
+}
+
+/* ---------- 詳細画面 ---------- */
+function updateDetailSelUI(){
+if (!currentItem) return;
+var sel = isSelected(currentItem);
+var note = el("dSelNote");
+note.textContent = sel? "選択中": "未選択";
+note.classList.toggle("off",!sel);
+el("dToggleBtn").textContent = sel? "選択を外す": "この項目を選択する";
+}
+function openDetail(item){
+currentItem = item;
+/* 選択はカードのタップで行う（詳細はタグ確認・コピー・編集用） */
+disarmDelete();
+el("dThumb").innerHTML = thumbHTML(item);
+el("dName").textContent = item.name;
+el("dCat").textContent = DATA[item.group].label + (item.major? " ＞ " + item.major: "") + " ＞ " + item.cat;
+var dEnText = animaText(item.en);
+el("dEn").textContent = dEnText;
+el("dJp").textContent = item.jp;
+el("enChars").textContent = dEnText.length + "文字";
+el("jpChars").textContent = item.jp.length + "文字";
+el("negBox").hidden =!item.neg;
+if (item.neg){
+var dNegText = animaText(item.neg);
+el("dNeg").textContent = dNegText;
+el("negChars").textContent = dNegText.length + "文字";
+}
+resetCopyBtn("copyEn", "英語タグをコピー");
+resetCopyBtn("copyJp", "日本語をコピー");
+resetCopyBtn("copyNeg", "ネガティブをコピー");
+updateDetailSelUI();
+var dv = el("detailView");
+dv.classList.add("open");
+dv.scrollTop = 0;
+document.body.style.overflow = "hidden";
+}
+function closeDetail(){
+el("detailView").classList.remove("open");
+document.body.style.overflow = "";
+currentItem = null;
+}
+function refreshDetailIfOpen(){
+if (currentItem && el("detailView").classList.contains("open")){
+var it = findItem(currentItem.id);
+if (it) openDetail(it);
+else closeDetail();
+}
+}
+
+/* ---------- コピー ---------- */
+function resetCopyBtn(id, label){
+var b = el(id);
+if (!b) return;
+b.textContent = label;
+b.classList.remove("copied");
+}
+function copyWithFeedback(text, btn, label){
+function done(){
+btn.textContent = "コピーしたよ ✓";
+btn.classList.add("copied");
+setTimeout(function(){
+btn.textContent = label;
+btn.classList.remove("copied");
+}, 1600);
+}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text;
+ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand("copy");} catch(e) {}
+document.body.removeChild(ta);
+done();
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else { fallback();}
+}
+function copyById(text, btnId, label){
+copyWithFeedback(text, el(btnId), label);
+}
+
+/* ---------- 追加・編集・削除（差分保存） ---------- */
+var formMode = "add";
+var formItemId = null;
+var formGroup = "light";
+var formCat = "";
+var formMajor = "";
+
+function openForm(mode, item, group, catName, major){
+formMode = mode;
+formItemId = item? item.id: null;
+formGroup = group;
+formCat = catName;
+formMajor = major || (item? (item.major || ""): "");
+el("formTitle").textContent = mode === "edit"? "項目を編集": "項目を追加";
+el("formCat").textContent = DATA[group].label + (formMajor? " ＞ " + formMajor: "") + " ＞ " + catName + " に" + (mode === "edit"? "ある項目": "追加");
+el("fName").value = item? item.name: "";
+el("fEmoji").value = item? item.emoji: "";
+el("fEn").value = item? item.en: "";
+el("fJp").value = item? item.jp: "";
+el("fNeg").value = item? (item.neg || ""): "";
+el("formModal").hidden = false;
+el("fName").focus();
+}
+function closeForm(){
+el("formModal").hidden = true;
+}
+el("fCancel").addEventListener("click", closeForm);
+el("formModal").addEventListener("click", function(e){
+if (e.target === el("formModal")) closeForm();
+});
+el("fSave").addEventListener("click", function(){
+var name = el("fName").value.trim();
+var en = el("fEn").value.trim();
+if (!name ||!en){
+showToast("名称と英語タグは入れてね");
+return;
+}
+var data = {
+name: name,
+emoji: el("fEmoji").value.trim() || "✨",
+en: en,
+jp: el("fJp").value.trim() || name,
+neg: el("fNeg").value.trim()
+};
+var d = loadDiff();
+var savedId = formItemId;
+if (formMode === "add"){
+savedId = "user-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+d.added.push({
+id: savedId, group: formGroup, cat: formCat, major: formMajor,
+name: data.name, emoji: data.emoji, en: data.en, jp: data.jp, neg: data.neg
+});
+} else if (isUserId(formItemId)){
+d.added.forEach(function(a){
+if (a.id === formItemId){
+a.name = data.name; a.emoji = data.emoji; a.en = data.en; a.jp = data.jp; a.neg = data.neg;
+}
+});
+} else {
+d.edited[formItemId] = data;
+}
+if (!saveDiff(d)){
+showToast("保存できなかった…");
+return;
+}
+rebuildData();
+/* 編集した項目が選択中なら、共有キーの内容も新しいタグで書き直す */
+writeSelection();
+renderTabs();
+renderContent();
+closeForm();
+refreshDetailIfOpen();
+showToast("保存したよ");
+});
+
+/* 削除は2回押しで確定（確認ダイアログの代わり） */
+var deleteArmed = false, deleteTimer = null;
+function disarmDelete(){
+deleteArmed = false;
+clearTimeout(deleteTimer);
+var b = el("deleteBtn");
+b.classList.remove("armed");
+b.textContent = "この項目を削除";
+}
+el("deleteBtn").addEventListener("click", function(){
+if (!currentItem) return;
+if (!deleteArmed){
+deleteArmed = true;
+var b = el("deleteBtn");
+b.classList.add("armed");
+b.textContent = "もう一度押すと削除する";
+clearTimeout(deleteTimer);
+deleteTimer = setTimeout(disarmDelete, 3200);
+return;
+}
+var it = currentItem;
+var d = loadDiff();
+if (isUserId(it.id)){
+d.added = d.added.filter(function(a){ return a.id!== it.id;});
+} else {
+if (d.deleted.indexOf(it.id) === -1) d.deleted.push(it.id);
+delete d.edited[it.id];
+}
+if (!saveDiff(d)){
+showToast("削除を保存できなかった…");
+return;
+}
+disarmDelete();
+rebuildData();
+writeSelection();
+renderTabs();
+renderContent();
+closeDetail();
+showToast("「" + it.name + "」を削除したよ");
+});
+el("editBtn").addEventListener("click", function(){
+if (currentItem) openForm("edit", currentItem, currentItem.group, currentItem.cat, currentItem.major);
+});
+
+/* ---------- パネルのボタン ---------- */
+document.querySelectorAll("[data-selcopy]").forEach(function(btn){
+btn.addEventListener("click", function(){
+var c = combinedText();
+var kind = btn.getAttribute("data-selcopy");
+var label = btn.textContent;
+if (kind === "en") copyWithFeedback(c.en, btn, "英語タグをコピー");
+else if (kind === "ja") copyWithFeedback(c.ja, btn, "日本語をコピー");
+else if (c.neg) copyWithFeedback(c.neg, btn, "ネガティブをコピー");
+});
+});
+el("selCopyAll").addEventListener("click", function(){
+var c = combinedText();
+if (!c.count) return;
+var text = "\n" + c.en + "\n\n\n" + c.ja + "\n\n\n" + c.neg;
+copyWithFeedback(text, el("selCopyAll"), "全部コピー");
+});
+el("selClear").addEventListener("click", function(){
+selBackgroundId = null;
+selLightId = null;
+selTimeId = null;
+selWeatherIds = [];
+writeSelection();
+renderContent();
+showToast("選択をすべて解除したよ");
+});
+
+/* ---------- 詳細画面のボタン ---------- */
+el("backBtn").addEventListener("click", closeDetail);
+el("doneBtn").addEventListener("click", scrollToPanel);
+el("dToggleBtn").addEventListener("click", function(){
+if (!currentItem) return;
+toggleItem(currentItem);
+updateDetailSelUI();
+});
+el("dDoneBtn").addEventListener("click", function(){
+closeDetail();
+scrollToPanel();
+});
+el("copyEn").addEventListener("click", function(){
+if (currentItem) copyById(animaText(currentItem.en), "copyEn", "英語タグをコピー");
+});
+el("copyJp").addEventListener("click", function(){
+if (currentItem) copyById(currentItem.jp, "copyJp", "日本語をコピー");
+});
+el("copyNeg").addEventListener("click", function(){
+if (currentItem) copyById(animaText(currentItem.neg), "copyNeg", "ネガティブをコピー");
+});
+document.addEventListener("keydown", function(e){
+if (e.key === "Escape"){
+if (!el("formModal").hidden) closeForm();
+else if (el("detailView").classList.contains("open")) closeDetail();
+}
+});
+
+/* ---------- 検索 ---------- */
+el("searchInput").addEventListener("input", function(){
+searchQuery = el("searchInput").value;
+renderContent();
+});
+el("searchClear").addEventListener("click", function(){
+searchQuery = "";
+el("searchInput").value = "";
+renderContent();
+el("searchInput").focus();
+});
+
+/* ---------- 初期化 ---------- */
+rebuildData();
+restoreSelection();
+renderTabs();
+renderContent();
+renderPanel();
+</script>
+</body>
+</html>

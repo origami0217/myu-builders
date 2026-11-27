@@ -335,6 +335,52 @@
         .big-copy:hover, .char-btn:hover, .major-btn:hover, .mid-btn:hover { border-color: var(--accent); }
         .big-copy:hover { background: var(--accent-ink); }
       }
+
+      /* ---------- user editing (追加・修正・削除) ---------- */
+      .edit-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .card-tools { position: absolute; top: 8px; left: 8px; z-index: 3; display: none; gap: 6px; }
+      body.editing .card-tools { display: flex; }
+      .tool-btn {
+        font-family: inherit; font-size: 11.5px; font-weight: 900; line-height: 1;
+        padding: 7px 11px; border-radius: 999px; cursor: pointer; min-height: 30px;
+        background: var(--surface); color: var(--accent-ink); border: 1.5px solid var(--accent);
+        box-shadow: var(--shadow);
+      }
+      .tool-btn.del { color: var(--ink-2); border-color: var(--line); }
+      .add-item-btn {
+        display: none; width: 100%; margin-top: 14px;
+        font-family: inherit; font-size: 13.5px; font-weight: 900;
+        color: var(--accent-ink); background: var(--accent-soft);
+        border: 1.5px dashed var(--accent); border-radius: 12px;
+        padding: 12px; cursor: pointer; min-height: 46px;
+      }
+      body.editing .add-item-btn { display: block; }
+      .sel-panel { margin-top: 36px; }
+      /* ---------- editor modal ---------- */
+      /* hidden属性は display 指定より優先させる（これがないとモーダルが常時表示され閉じられなくなる） */
+      [hidden] { display: none !important; }
+      .modal-overlay {
+        position: fixed; inset: 0; z-index: 80;
+        background: rgba(20, 8, 14, .5);
+        display: grid; place-items: center; padding: 16px;
+      }
+      .modal-card {
+        background: var(--surface); color: var(--ink);
+        border-radius: 16px; padding: 22px 20px; width: min(520px, 100%);
+        max-height: 88vh; overflow-y: auto; box-shadow: var(--shadow);
+      }
+      .modal-card h3 { font-size: 18px; font-weight: 900; margin: 0 0 14px; font-family: "M PLUS Rounded 1c", "Zen Kaku Gothic New", sans-serif; }
+      .ef-field { display: block; font-size: 12.5px; font-weight: 900; color: var(--ink-2); margin-bottom: 12px; }
+      .ef-field input, .ef-field textarea, .ef-field select {
+        display: block; width: 100%; margin-top: 5px;
+        font-family: inherit; font-size: 14.5px; font-weight: 500; color: var(--ink);
+        background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px;
+      }
+      .ef-field textarea { resize: vertical; line-height: 1.6; }
+      .modal-actions { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+      .modal-actions .clear-btn { min-height: 48px; padding: 10px 16px; }
+      .big-copy.danger { background: #b3261e; }
+      .modal-danger { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; text-align: right; }
     </style>
   </head>
   <body>
@@ -373,6 +419,10 @@
           <a href="../miyuuzhao-seti-ebiruda/" rel="noopener">衣装：着せ替えビルダー（私服）</a>
           <span aria-current="page">カメラ：アングル早見表（このページ）</span>
         </nav>
+        <div class="edit-bar">
+          <button class="clear-btn" id="edit-toggle" type="button">項目を編集する</button>
+          <span class="mini-note" id="edit-note" hidden>編集モード中：各カードの「編集」「削除」と、各セクションの「＋追加」が使えます。変更は自動で保存され、再読み込みしても残ります。</span>
+        </div>
       </header>
 
 
@@ -399,20 +449,7 @@
         <div class="grid">
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="ローアングルの模式図：低い位置のカメラが人物を見上げている">
-                <line class="ground" x1="8" y1="102" x2="192" y2="102" />
-                <line class="sight" x1="52" y1="86" x2="146" y2="24" />
-                <line class="sight" x1="52" y1="94" x2="146" y2="102" />
-                <g class="person"><path d="M148 44 V74 M148 54 L136 66 M148 54 L160 62 M148 74 L140 102 M148 74 L157 102" /></g>
-                <circle class="person-h" cx="148" cy="35" r="8" />
-                <g transform="translate(38,90) rotate(-26)">
-                  <rect class="cam" x="-14" y="-10" width="28" height="20" rx="4" />
-                  <rect class="cam" x="-5" y="-15" width="11" height="6" rx="2" />
-                  <circle class="lens" cx="3" cy="0" r="5.5" />
-                </g>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/frombelow.jpg" alt="ローアングル（あおり）の見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>ローアングル（あおり）<span class="en">Low angle / from below</span></h3>
               <p class="fx">下から見上げる。迫力が出て、脚が長く見える。かっこいい系の基本形。</p>
@@ -434,22 +471,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="ワームズアイの模式図：地面すれすれのカメラが空を背景に人物を見上げている">
-                <circle class="sun" cx="172" cy="20" r="9" />
-                <path d="M14 22 q8 -7 16 0 M34 16 q7 -6 14 0" stroke="var(--ink-3)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7" />
-                <line class="ground" x1="8" y1="104" x2="192" y2="104" />
-                <line class="sight" x1="42" y1="98" x2="118" y2="12" />
-                <line class="sight" x1="42" y1="102" x2="118" y2="104" />
-                <g class="person"><path d="M120 30 V68 M120 42 L104 56 M120 42 L137 52 M120 68 L110 104 M120 68 L132 104" /></g>
-                <circle class="person-h" cx="120" cy="19" r="10" />
-                <g transform="translate(30,100) rotate(-38)">
-                  <rect class="cam" x="-12" y="-8" width="24" height="16" rx="4" />
-                  <circle class="lens" cx="3" cy="0" r="4.5" />
-                </g>
-                <text class="fig-note" x="192" y="112" text-anchor="end">空が広く入る</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/wormseye.jpg" alt="ワームズアイの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>ワームズアイ<span class="en">Worm's-eye view</span></h3>
               <p class="fx">地面すれすれの超ローアングル。空が広く入って、いちばんダイナミックになる。</p>
@@ -471,20 +493,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="ハイアングルの模式図：高い位置のカメラが人物を見下ろしている">
-                <line class="ground" x1="8" y1="102" x2="192" y2="102" />
-                <line class="sight" x1="52" y1="26" x2="138" y2="52" />
-                <line class="sight" x1="52" y1="34" x2="140" y2="102" />
-                <g class="person"><path d="M140 66 V84 M140 72 L131 80 M140 72 L149 79 M140 84 L134 102 M140 84 L147 102" /></g>
-                <circle class="person-h" cx="140" cy="58" r="7" />
-                <g transform="translate(38,26) rotate(28)">
-                  <rect class="cam" x="-14" y="-10" width="28" height="20" rx="4" />
-                  <rect class="cam" x="-5" y="-15" width="11" height="6" rx="2" />
-                  <circle class="lens" cx="3" cy="0" r="5.5" />
-                </g>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/fromabove.jpg" alt="ハイアングル（ふかん）の見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>ハイアングル（ふかん）<span class="en">High angle / from above</span></h3>
               <p class="fx">上から見下ろす。小さく可愛く見えるし、自撮り風の画角にもなる。</p>
@@ -506,21 +515,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="バーズアイの模式図：真上のカメラが真下の人物を捉えている">
-                <ellipse cx="140" cy="102" rx="26" ry="5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4" opacity=".8" />
-                <line class="sight" x1="140" y1="30" x2="140" y2="66" />
-                <path d="M140 70 l-5 -8 h10 z" fill="var(--accent)" />
-                <g class="person"><path d="M140 84 V96 M140 88 L132 94 M140 88 L148 94 M140 96 L135 104 M140 96 L145 104" /></g>
-                <circle class="person-h" cx="140" cy="77" r="6.5" />
-                <g transform="translate(140,18)">
-                  <rect class="cam" x="-14" y="-10" width="28" height="20" rx="4" />
-                  <circle class="lens" cx="0" cy="2" r="5.5" />
-                </g>
-                <text class="fig-note" x="62" y="16" text-anchor="middle">カメラは真上</text>
-                <text class="fig-note" x="52" y="112" text-anchor="middle">寝転び・俯瞰に</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/birdseye.jpg" alt="バーズアイ／真上の見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>バーズアイ／真上<span class="en">Bird's-eye view / top-down</span></h3>
               <p class="fx">真上から見下ろす。寝転んだポーズや、机の上の小物の俯瞰に。</p>
@@ -542,19 +537,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="ダッチアングルの模式図：画面全体が斜めに傾いている">
-                <rect x="30" y="10" width="140" height="98" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6" />
-                <g transform="rotate(-14 100 59)">
-                  <rect x="22" y="4" width="156" height="110" fill="var(--fig-bg)" />
-                  <line class="ground" x1="26" y1="98" x2="174" y2="98" />
-                  <circle class="sun" cx="152" cy="26" r="8" />
-                  <g class="person"><path d="M104 42 V72 M104 52 L92 64 M104 52 L116 60 M104 72 L96 98 M104 72 L113 98" /></g>
-                  <circle class="person-h" cx="104" cy="33" r="8" />
-                </g>
-                <text class="fig-note" x="188" y="112" text-anchor="end">画面ごと傾ける</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/dutchangle.jpg" alt="ダッチアングルの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>ダッチアングル<span class="en">Dutch angle</span></h3>
               <p class="fx">画面を斜めに傾ける。スピード感・躍動感が出て、不安定な雰囲気も演出できる。</p>
@@ -576,22 +559,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="アイレベルの模式図：カメラが人物の目の高さにある">
-                <line class="ground" x1="8" y1="102" x2="192" y2="102" />
-                <line x1="52" y1="35" x2="138" y2="35" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="3 4" opacity=".7" />
-                <line class="sight" x1="52" y1="30" x2="140" y2="27" />
-                <line class="sight" x1="52" y1="42" x2="140" y2="102" />
-                <g class="person"><path d="M142 44 V74 M142 54 L130 66 M142 54 L154 62 M142 74 L134 102 M142 74 L151 102" /></g>
-                <circle class="person-h" cx="142" cy="35" r="8" />
-                <g transform="translate(38,35)">
-                  <rect class="cam" x="-14" y="-10" width="28" height="20" rx="4" />
-                  <rect class="cam" x="-5" y="-15" width="11" height="6" rx="2" />
-                  <circle class="lens" cx="3" cy="0" r="5.5" />
-                </g>
-                <text class="fig-note" x="56" y="26">目の高さ</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/eyelevel.jpg" alt="アイレベルの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>アイレベル<span class="en">Eye level</span></h3>
               <p class="fx">目の高さで撮る、いちばん自然な画角。親近感が出て、会話してるみたいな距離感に。</p>
@@ -613,24 +581,17 @@
           </article>
 
         </div>
+        <button class="add-item-btn" type="button" data-add="angle" data-section="height">＋ 高さ・角度編に画角を追加</button>
       </section>
 
       <!-- ============ 距離編 ============ -->
       <section id="distance">
         <div class="sec-head"><h2>距離編</h2><span class="count">どこまで写すか</span></div>
-        <p class="sec-note">図の破線の枠が「画面に入る範囲」。衣装を見せたい範囲に合わせて選ぶのがコツ。</p>
+        <p class="sec-note">見本写真が「画面に入る範囲」の目安になるよ。衣装を見せたい範囲に合わせて選ぶのがコツ。</p>
         <div class="grid">
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="クローズアップの模式図：顔だけが枠に入っている">
-                <line class="ground" x1="8" y1="108" x2="192" y2="108" />
-                <g class="person dim"><path d="M100 32 V64 M100 42 L86 56 M100 42 L114 54 M100 64 L94 84 L92 108 M100 64 L106 84 L108 108" /></g>
-                <circle class="person-h" cx="100" cy="24" r="8" />
-                <rect class="frame" x="76" y="6" width="48" height="42" rx="3" />
-                <text class="fig-note" x="130" y="30">顔だけ</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/closeup.jpg" alt="クローズアップの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>クローズアップ<span class="en">Close-up</span></h3>
               <p class="fx">顔のアップ。表情が主役の1枚に。メイクやピアスを見せたい時もこれ。</p>
@@ -652,16 +613,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="バストアップの模式図：胸から上が枠に入っている">
-                <line class="ground" x1="8" y1="108" x2="192" y2="108" />
-                <g class="person dim"><path d="M100 64 L94 84 L92 108 M100 64 L106 84 L108 108" /></g>
-                <g class="person"><path d="M100 32 V64 M100 42 L86 56 M100 42 L114 54" /></g>
-                <circle class="person-h" cx="100" cy="24" r="8" />
-                <rect class="frame" x="60" y="6" width="80" height="64" rx="3" />
-                <text class="fig-note" x="146" y="42">胸から上</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/upperbody.jpg" alt="バストアップの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>バストアップ<span class="en">Bust shot</span></h3>
               <p class="fx">胸から上。衣装の上半身と表情を両立できる、使い勝手のいい距離。</p>
@@ -683,16 +635,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="カウボーイショットの模式図：膝から上が枠に入っている">
-                <line class="ground" x1="8" y1="108" x2="192" y2="108" />
-                <g class="person dim"><path d="M94 84 L92 108 M106 84 L108 108" /></g>
-                <g class="person"><path d="M100 32 V64 M100 42 L86 56 M100 42 L114 54 M100 64 L94 84 M100 64 L106 84" /></g>
-                <circle class="person-h" cx="100" cy="24" r="8" />
-                <rect class="frame" x="56" y="6" width="88" height="84" rx="3" />
-                <text class="fig-note" x="150" y="52">膝から上</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/cowboyshot.jpg" alt="カウボーイショットの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>カウボーイショット<span class="en">Cowboy shot</span></h3>
               <p class="fx">膝から上（海外の言い方で太ももから上）。ポーズの躍動感と衣装を両方見せられる。</p>
@@ -714,15 +657,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="全身ショットの模式図：頭から足先まで枠に入っている">
-                <line class="ground" x1="8" y1="108" x2="192" y2="108" />
-                <g class="person"><path d="M100 32 V64 M100 42 L86 56 M100 42 L114 54 M100 64 L94 84 L92 108 M100 64 L106 84 L108 108" /></g>
-                <circle class="person-h" cx="100" cy="24" r="8" />
-                <rect class="frame" x="52" y="4" width="96" height="110" rx="3" />
-                <text class="fig-note" x="192" y="60" text-anchor="end">足先まで</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/fullbody.jpg" alt="全身の見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>全身<span class="en">Full body</span></h3>
               <p class="fx">頭から足先まで。衣装全体を見せたい時の鉄板。靴まで指定が届く。</p>
@@ -744,6 +679,7 @@
           </article>
 
         </div>
+        <button class="add-item-btn" type="button" data-add="angle" data-section="distance">＋ 距離編に画角を追加</button>
       </section>
 
       <!-- ============ 特殊編 ============ -->
@@ -753,17 +689,7 @@
         <div class="grid">
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="魚眼レンズの模式図：円形の画面で中心が膨らんで歪んでいる">
-                <circle cx="100" cy="59" r="52" fill="none" stroke="var(--accent)" stroke-width="2.5" />
-                <path d="M52 40 Q100 22 148 40 M48 59 Q100 44 152 59 M52 78 Q100 96 148 78 M74 12 Q60 59 74 106 M126 12 Q140 59 126 106" fill="none" stroke="var(--ink-3)" stroke-width="1.5" opacity=".55" />
-                <g class="person"><path d="M104 44 V68 M104 50 L94 58 M104 68 L98 88 M104 68 L111 88" /></g>
-                <circle class="person-h" cx="104" cy="37" r="6.5" />
-                <circle cx="66" cy="84" r="14" fill="var(--fig-bg)" stroke="var(--ink)" stroke-width="3" />
-                <path d="M56 74 l-4 -8 M64 71 l-1 -9 M73 73 l3 -8" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" />
-                <text class="fig-note" x="190" y="110" text-anchor="end">近い手が大きく</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/fisheye.jpg" alt="魚眼の見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>魚眼<span class="en">Fisheye</span></h3>
               <p class="fx">近い部分が大きく歪むレンズ効果。手や足をカメラに突き出すと効果が倍増する。</p>
@@ -785,20 +711,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="POVの模式図：相手がこちらに手を伸ばし、下端に自分の手が見えている">
-                <line class="ground" x1="8" y1="96" x2="192" y2="96" />
-                <g class="person"><path d="M100 38 V62 M100 46 L88 56 M100 62 L93 96 M100 62 L107 96" /></g>
-                <circle class="person-h" cx="100" cy="30" r="7.5" />
-                <line class="person" x1="100" y1="46" x2="100" y2="64" />
-                <circle cx="100" cy="73" r="9.5" fill="var(--fig-bg)" stroke="var(--ink)" stroke-width="3" />
-                <path d="M93 66 l-3 -7 M100 64 v-8 M107 66 l3 -7" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round" />
-                <circle class="sil" cx="24" cy="112" r="11" />
-                <circle class="sil" cx="176" cy="112" r="11" />
-                <text class="fig-note" x="27" y="86" text-anchor="middle">自分の手</text>
-                <text class="fig-note" x="192" y="20" text-anchor="end">相手が手を伸ばす</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/pov.jpg" alt="POV（一人称視点）の見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>POV（一人称視点）<span class="en">POV / first-person view</span></h3>
               <p class="fx">自分の目線で見る視点。相手がこちらに手を伸ばしてくる、みたいな没入感のある構図に。</p>
@@ -820,17 +733,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="オーバーショルダーの模式図：手前の人物の肩越しに向かいの人物を見ている">
-                <line class="ground" x1="8" y1="102" x2="192" y2="102" />
-                <line class="sight" x1="62" y1="76" x2="140" y2="38" />
-                <g class="person"><path d="M146 46 V74 M146 54 L135 65 M146 54 L157 62 M146 74 L139 102 M146 74 L154 102" /></g>
-                <circle class="person-h" cx="146" cy="37" r="8" />
-                <circle class="sil" cx="38" cy="84" r="19" />
-                <path class="sil" d="M0 118 L0 102 Q38 82 76 100 L82 118 Z" />
-                <text class="fig-note" x="96" y="112">肩越しに見る</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/ots.jpg" alt="オーバーショルダーの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>オーバーショルダー<span class="en">Over-the-shoulder</span></h3>
               <p class="fx">誰かの肩越しに見る構図。会話シーンや、誰かと向き合ってる空気感を出すのに最適。</p>
@@ -852,19 +755,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="鏡越しの模式図：スマホを持つ人物と、姿見に映る正面の姿">
-                <line class="ground" x1="8" y1="106" x2="192" y2="106" />
-                <g class="person"><path d="M56 40 V72 M56 50 L44 62 M56 72 L49 106 M56 72 L64 106" /></g>
-                <circle class="person-h" cx="56" cy="31" r="8.5" />
-                <line class="person" x1="56" y1="50" x2="72" y2="40" />
-                <g transform="rotate(8 76 34)"><rect x="71" y="26" width="10" height="16" rx="2.5" fill="var(--accent)" /></g>
-                <rect class="mirror" x="118" y="12" width="62" height="94" rx="6" />
-                <g class="person"><path d="M149 48 V74 M149 56 L139 66 M149 56 L159 64 M149 74 L143 100 M149 74 L156 100" /></g>
-                <circle class="person-h" cx="149" cy="39" r="8" />
-                <text class="fig-note" x="56" y="13" text-anchor="middle">後ろ姿＋スマホ</text>
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/mirrorselfie.jpg" alt="鏡越しの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>鏡越し<span class="en">Mirror selfie / reflection</span></h3>
               <p class="fx">姿見や窓ガラスへの映り込み。自撮り風の定番で、コーデ記録っぽい自然さが出る。</p>
@@ -886,16 +777,7 @@
           </article>
 
           <article class="card">
-            <div class="fig">
-              <svg viewBox="0 0 200 118" role="img" aria-label="逆光シルエットの模式図：夕日を背に人物が黒い輪郭だけになっている">
-                <circle class="sun" cx="100" cy="52" r="33" />
-                <path d="M100 6 v8 M54 20 l6 6 M146 20 l-6 6 M40 52 h9 M151 52 h9" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" />
-                <rect x="0" y="100" width="200" height="18" fill="var(--sil)" />
-                <circle cx="100" cy="36" r="9" fill="var(--sil)" />
-                <path d="M91 46 h18 l5 30 h-8 l-6 -20 l-6 20 h-8 z" fill="var(--sil)" />
-                <path d="M94 102 l6 -26 l6 26 z" fill="var(--sil)" />
-              </svg>
-            </div>
+            <div class="fig fig-photo"><img src="assets/backlight.jpg" alt="逆光シルエットの見本写真" loading="lazy"></div>
             <div class="card-body">
               <h3>逆光シルエット<span class="en">Backlit silhouette</span></h3>
               <p class="fx">夕日などを背にして、輪郭だけが浮かぶ。雰囲気抜群で、エモい1枚の鉄板。</p>
@@ -917,6 +799,7 @@
           </article>
 
         </div>
+        <button class="add-item-btn" type="button" data-add="angle" data-section="special">＋ 特殊編に画角を追加</button>
       </section>
 
       <!-- ============ ポーズ編（3階層） ============ -->
@@ -937,6 +820,7 @@
             <div class="leaf-grid" id="pose-leaf-grid"></div>
           </div>
         </div>
+        <button class="add-item-btn" type="button" data-add="pose">＋ ポーズを追加（大項目・中項目の中へ）</button>
         <div class="preview-box" id="pose-preview">ポーズ未選択 — 大項目から順に選んでね。例：しゃがむ・膝をつく ＞ 深くしゃがむ ＞ 膝を抱えてしゃがむ</div>
         <p style="margin:12px 0 0"><button class="clear-btn" id="clear-pose" type="button">ポーズの選択を解除</button></p>
       </section>
@@ -946,6 +830,7 @@
         <div class="sec-head"><h2>視線編</h2><span class="count">目の向き・全10種</span></div>
         <p class="sec-note">クレイの見本写真で視線の向きを確認してタップ。表情のニュアンスがガラッと変わる最後のひと押し。</p>
         <div class="grid" id="gaze-grid"></div>
+        <button class="add-item-btn" type="button" data-add="gaze">＋ 視線を追加</button>
       </section>
 
       <!-- ============ 表情編 ============ -->
@@ -1042,10 +927,106 @@
         <span aria-current="page">カメラ：アングル早見表</span>
       </nav>
 
+      <!-- ============ 選択中のプロンプト（常設パネル） ============ -->
+      <div class="builder sel-panel" id="sel-panel">
+        <h2>選択中のプロンプト</h2>
+        <p class="sub">このページで選んだ画角・ポーズ・視線・表情がここに出るよ。英語・日本語・ネガティブを個別に、または全部まとめてコピーできるよ。</p>
+        <div class="row">
+          <span class="label">英語タグ</span>
+          <div class="tags-line">
+            <div class="out-box en" id="panel-en" style="flex:1">（まだ選ばれていません）</div>
+            <button class="copy" id="panel-copy-en" type="button">コピー</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">日本語</span>
+          <div class="phrase-line">
+            <div class="out-box" id="panel-ja" style="flex:1">（まだ選ばれていません）</div>
+            <button class="copy" id="panel-copy-ja" type="button">コピー</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">ネガティブ</span>
+          <div class="tags-line">
+            <div class="out-box en" id="panel-neg" style="flex:1">—</div>
+            <button class="copy" id="panel-copy-neg" type="button">コピー</button>
+          </div>
+        </div>
+        <div style="margin-top:14px"><button class="big-copy" id="panel-copy-all" type="button">全部コピー（英語＋日本語＋ネガティブ）</button></div>
+      </div>
+
       <footer>使い方：キャラを選び、画角・ポーズ・視線のカードを足して、「一式コピー」をChatGPTへ。ComfyUIでは「COMFYUI用ポジティブ／ネガティブ」をそれぞれの欄に貼るだけ。直す時は「変えるのは◯◯だけ。他は維持」と1つずつ伝えるのが公式ガイドのコツだよ。（ミュウ プロンプトビルダー v2.5）</footer>
     </div>
 
+    <!-- ============ 項目エディタ（モーダル） ============ -->
+    <div class="modal-overlay" id="editor-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+        <h3 id="editor-title">項目を編集</h3>
+        <form id="editor-form">
+          <label class="ef-field" id="ef-cat-wrap">追加先
+            <select id="ef-cat"></select>
+          </label>
+          <label class="ef-field">名前
+            <input id="ef-n" type="text" autocomplete="off" />
+          </label>
+          <label class="ef-field" id="ef-en-wrap">英語ラベル
+            <input id="ef-en" type="text" autocomplete="off" />
+          </label>
+          <label class="ef-field">説明
+            <textarea id="ef-fx" rows="2"></textarea>
+          </label>
+          <label class="ef-field">日本語フレーズ（ChatGPT用）
+            <input id="ef-jp" type="text" autocomplete="off" />
+          </label>
+          <label class="ef-field">ComfyUIタグ（英語・カンマ区切り）
+            <input id="ef-tag" type="text" autocomplete="off" />
+          </label>
+          <label class="ef-field" id="ef-fix-wrap">固定のコツ（任意・完成プロンプトに自動付記）
+            <textarea id="ef-fix" rows="2"></textarea>
+          </label>
+          <div class="modal-actions">
+            <button class="big-copy" id="ef-save" type="submit" style="width:auto; flex:1">保存する</button>
+            <button class="clear-btn" id="ef-cancel" type="button">キャンセル</button>
+          </div>
+          <div class="modal-danger" id="ef-danger">
+            <button class="tool-btn del" id="ef-delete" type="button">この項目を削除する</button>
+          </div>
+        </form>
+        <div id="editor-confirm" hidden>
+          <p id="confirm-text" style="font-weight:700; margin:4px 0 16px"></p>
+          <div class="modal-actions">
+            <button class="big-copy danger" id="confirm-yes" type="button" style="width:auto; flex:1">本当に削除する</button>
+            <button class="clear-btn" id="confirm-no" type="button">やめる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
+      /* ---------- user data store (全ビルダー共通: myu_builder_userdata_v1 / 差分保存) ---------- */
+      var UD_KEY = 'myu_builder_userdata_v1';
+      var SEL_KEY = 'myu_builder_selection_v1';
+      function loadAllUD() { try { var v = JSON.parse(localStorage.getItem(UD_KEY)); return (v && typeof v === 'object') ? v : {}; } catch (e) { return {}; } }
+      var PAGE_UD = (function () {
+        var all = loadAllUD(); var c = all.camera;
+        if (!c || typeof c !== 'object') c = {};
+        if (!Array.isArray(c.added)) c.added = [];
+        if (!c.edited || typeof c.edited !== 'object') c.edited = {};
+        if (!Array.isArray(c.deleted)) c.deleted = [];
+        return c;
+      })();
+      function savePageUD() {
+        try { var all = loadAllUD(); all.camera = PAGE_UD; localStorage.setItem(UD_KEY, JSON.stringify(all)); } catch (e) {}
+      }
+      function udIsDeleted(uid) { return PAGE_UD.deleted.indexOf(uid) !== -1; }
+      function udApplyEdit(item) {
+        var ed = PAGE_UD.edited[item._uid];
+        if (ed) { ['n', 'en', 'fx', 'jp', 'tag', 'fix'].forEach(function (k) { if (typeof ed[k] === 'string') item[k] = ed[k]; }); }
+        return item;
+      }
+      function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      var ANGLE_PLACEHOLDER_SVG = '<svg viewBox="0 0 200 118" role="img" aria-label="追加した画角の図"><rect class="frame" x="34" y="16" width="132" height="86" rx="6"/><g transform="translate(100,59)"><rect class="cam" x="-17" y="-12" width="34" height="24" rx="4"/><rect class="cam" x="-6" y="-17" width="12" height="6" rx="2"/><circle class="lens" cx="0" cy="0" r="6.5"/></g></svg>';
+
       /* ---------- data: poses ---------- */
       var G = '<line class="ground" x1="8" y1="108" x2="192" y2="108"/>';
       function P(body, head) { return G + '<g class="person"><path d="' + body + '"/></g><circle class="person-h" cx="' + (head ? head[0] : 100) + '" cy="' + (head ? head[1] : 24) + '" r="8"/>'; }
@@ -1196,13 +1177,32 @@
         { n: '伏し目', en: 'Downcast eyes', fx: '目を伏せる、しっとりした表情。物思いや切ないシーンに。', jp: '伏し目がちに', img: 'assets/gaze-downcast.jpg', tag: 'downcast eyes', svg: FACE('<path d="M78 58 q8 7 16 1 M106 58 q8 7 16 1" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="eye" cx="86" cy="65" r="2.6"/><circle class="eye" cx="114" cy="65" r="2.6"/>') },
         { n: 'スマホを見つめる', en: 'Looking at smartphone', fx: '手元のスマホに視線を落とす。日常スナップやLINE風自撮りの空気感に。', jp: 'スマホを見つめて', img: 'assets/gaze-phone.jpg', tag: 'looking at smartphone', svg: FACE('<circle class="eye" cx="86" cy="65" r="3.4"/><circle class="eye" cx="114" cy="65" r="3.4"/>', '<g transform="rotate(-6 100 108)"><rect x="84" y="90" width="32" height="24" rx="4" fill="var(--accent)"/><rect x="89" y="95" width="22" height="12" rx="2" fill="var(--fig-bg)"/></g>') }
       ];
+      /* ---------- apply user diffs: poses + gaze (before first render) ---------- */
+      (function applyUDPosesGaze() {
+        var pc = 0;
+        POSE_TREE.forEach(function (m) { m.mids.forEach(function (md) {
+          md.leaves.forEach(function (leaf) { leaf._uid = 'pose:' + (pc++); udApplyEdit(leaf); });
+          md.leaves = md.leaves.filter(function (leaf) { return !udIsDeleted(leaf._uid); });
+        }); });
+        GAZE.forEach(function (g, i) { g._uid = 'gaze:' + i; udApplyEdit(g); });
+        GAZE = GAZE.filter(function (g) { return !udIsDeleted(g._uid); });
+        PAGE_UD.added.forEach(function (rec) {
+          if (rec.kind === 'gaze') {
+            GAZE.push({ _uid: rec.uid, _added: true, n: rec.n, en: rec.en, fx: rec.fx, jp: rec.jp, tag: rec.tag, svg: FACE(E_OPEN) });
+          } else if (rec.kind === 'pose') {
+            var mj = POSE_TREE[rec.mi], md2 = mj && mj.mids[rec.di];
+            if (md2) md2.leaves.push({ _uid: rec.uid, _added: true, n: rec.n, jp: rec.jp, tag: rec.tag, fx: rec.fx, fix: rec.fix || undefined, svg: SVG_STAND });
+          }
+        });
+      })();
+
       /* ---------- build dynamic cards ---------- */
       function figHTML(item) {
         if (item.img) return '<div class="fig fig-photo"><img src="' + item.img + '" alt="' + item.n + 'の見本写真" loading="lazy"></div>';
         return '<div class="fig"><svg viewBox="0 0 200 118" role="img" aria-label="' + item.n + 'の模式図">' + item.svg + '</svg></div>';
       }
       function cardHTML(item, label) {
-        return '<article class="card" tabindex="0" role="button" aria-pressed="false">' +
+        return '<article class="card" data-uid="' + (item._uid || '') + '" data-kind="gaze" tabindex="0" role="button" aria-pressed="false">' +
           '<span class="sel-badge">✓</span>' +
           figHTML(item) +
           '<div class="card-body"><h3>' + item.n + '<span class="en">' + item.en + '</span></h3>' +
@@ -1300,18 +1300,42 @@
             card.className = 'expr-card' + (selectedExpression === item ? ' selected' : '');
             card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button');
             card.setAttribute('aria-pressed', selectedExpression === item ? 'true' : 'false');
+            card.setAttribute('data-uid', item._uid || '');
             card.innerHTML = exprCardHTML(item);
+            attachTools(card, 'expression');
             function toggleExpr() {
               selectedExpression = (selectedExpression === item) ? null : item;
               renderExpressions(); updateExpressionPreview(); renderBuilder();
             }
-            card.addEventListener('click', function (e) { if (e.target.closest('.copy')) return; toggleExpr(); });
+            card.addEventListener('click', function (e) { if (e.target.closest('.copy') || e.target.closest('.card-tools')) return; toggleExpr(); });
             card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleExpr(); } });
             grid.appendChild(card);
           });
           expressionRoot.appendChild(grid);
+          var addBtn = document.createElement('button');
+          addBtn.type = 'button'; addBtn.className = 'add-item-btn';
+          addBtn.setAttribute('data-add', 'expression'); addBtn.setAttribute('data-cat', group.cat);
+          addBtn.textContent = '＋ 【' + group.cat + '】に表情を追加';
+          expressionRoot.appendChild(addBtn);
         });
       }
+      /* ---------- apply user diffs: expressions (before first render) ---------- */
+      (function applyUDExpressions() {
+        var ec = 0;
+        EXPRESSION_CATS.forEach(function (group) {
+          group.items.forEach(function (item) { item._uid = 'expr:' + (ec++); udApplyEdit(item); });
+          group.items = group.items.filter(function (item) { return !udIsDeleted(item._uid); });
+        });
+        PAGE_UD.added.forEach(function (rec) {
+          if (rec.kind !== 'expression') return;
+          for (var i = 0; i < EXPRESSION_CATS.length; i++) {
+            if (EXPRESSION_CATS[i].cat === rec.cat) {
+              EXPRESSION_CATS[i].items.push({ _uid: rec.uid, _added: true, n: rec.n, en: rec.en || rec.tag, fx: rec.fx, jp: rec.jp, tag: rec.tag, svg: FACE(EO, M_SMILE) });
+              break;
+            }
+          }
+        });
+      })();
       renderExpressions(); updateExpressionPreview();
       document.getElementById('clear-expression').addEventListener('click', function () { selectedExpression = null; renderExpressions(); updateExpressionPreview(); renderBuilder(); });
       document.getElementById('clear-sel').addEventListener('click', function () { selectedExpression = null; renderExpressions(); updateExpressionPreview(); });
@@ -1356,8 +1380,10 @@
         var leaves = POSE_TREE[poseMajorIdx].mids[poseMidIdx].leaves;
         leaves.forEach(function(leaf){
           var b=document.createElement('button'); b.type='button'; b.className='leaf-card' + (poseSelection && poseSelection.leaf===leaf ? ' selected':''); b.setAttribute('aria-pressed', (poseSelection && poseSelection.leaf===leaf)?'true':'false');
+          b.setAttribute('data-uid', leaf._uid || '');
           var fixHtml = leaf.fix ? '<div class="fix-note"><b>固定のコツ（自動付記）</b>' + leaf.fix + '</div>' : '';
           b.innerHTML = '<span class="pick-badge">✓</span><div class="fig"><svg viewBox="0 0 200 118" role="img" aria-label="'+leaf.n+'の棒人間図">'+leaf.svg+'</svg></div><div class="leaf-body"><h4>'+leaf.n+'<span class="en">'+leaf.tag+'</span></h4><p>'+leaf.fx+'</p><p><strong>精密文：</strong>'+leaf.jp+'</p>'+fixHtml+'</div>';
+          attachTools(b, 'pose');
           b.addEventListener('click', function(){
             if(poseSelection && poseSelection.leaf===leaf){ poseSelection=null; }
             else { poseSelection={ major: POSE_TREE[poseMajorIdx].major, mid: POSE_TREE[poseMajorIdx].mids[poseMidIdx].mid, leaf: leaf }; }
@@ -1372,7 +1398,7 @@
 
       /* ---------- prepare all cards (static + dynamic) ---------- */
       function cleanPhrase(t) { return t.replace(/[「」]/g, '').trim(); }
-      document.querySelectorAll('.card').forEach(function (card) {
+      function prepareCard(card) {
         var badge = document.createElement('span');
         badge.className = 'sel-badge'; badge.textContent = '✓';
         if (!card.querySelector('.sel-badge')) card.insertBefore(badge, card.firstChild);
@@ -1391,7 +1417,9 @@
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
         card.setAttribute('aria-pressed', 'false');
-      });
+      }
+      applyAngleUD();
+      document.querySelectorAll('.card').forEach(prepareCard);
 
       /* ---------- selection + builder ---------- */
       var selected = [];
@@ -1417,15 +1445,18 @@
         else { selected.push(card); card.classList.add('selected'); card.setAttribute('aria-pressed', 'true'); }
         renderBuilder();
       }
-      document.querySelectorAll('.card').forEach(function (card) {
+      function bindCard(card) {
+        if (card.dataset.bound) return;
+        card.dataset.bound = '1';
         card.addEventListener('click', function (e) {
-          if (e.target.closest('.copy')) return;
+          if (e.target.closest('.copy') || e.target.closest('.card-tools')) return;
           toggleCard(card);
         });
         card.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCard(card); }
         });
-      });
+      }
+      document.querySelectorAll('.card').forEach(bindCard);
       document.getElementById('clear-sel').addEventListener('click', function () {
         selected.slice().forEach(function (c) { c.classList.remove('selected'); c.setAttribute('aria-pressed', 'false'); });
         selected = []; clearPose(); renderBuilder();
@@ -1573,6 +1604,334 @@
       };
       document.getElementById('copy-full').addEventListener('click', function(){
         var t = outFull.textContent; if(t && t.indexOf('まだ何も')!==0) copyText(t, this);
+      });
+
+      /* ---------- angle cards: user diffs on static DOM ---------- */
+      var ANGLE_UIDS = {
+        height: ['frombelow', 'wormseye', 'fromabove', 'birdseye', 'dutchangle', 'eyelevel'],
+        distance: ['closeup', 'upperbody', 'cowboyshot', 'fullbody'],
+        special: ['fisheye', 'pov', 'ots', 'mirrorselfie', 'backlight']
+      };
+      function readAngleCard(card) {
+        var h3 = card.querySelector('h3');
+        var pt = card.querySelector('.phrase-text');
+        var code = card.querySelector('code');
+        var fx = card.querySelector('.fx');
+        return {
+          n: h3 && h3.childNodes[0] ? h3.childNodes[0].textContent.trim() : '',
+          en: h3 && h3.querySelector('.en') ? h3.querySelector('.en').textContent.trim() : '',
+          fx: fx ? fx.textContent.trim() : '',
+          jp: pt ? pt.textContent.replace(/[「」]/g, '').trim() : '',
+          tag: code ? code.textContent.trim() : ''
+        };
+      }
+      function rewriteAngleCard(card, f) {
+        var h3 = card.querySelector('h3');
+        if (h3) { if (h3.childNodes[0]) h3.childNodes[0].textContent = f.n; var enEl = h3.querySelector('.en'); if (enEl) enEl.textContent = f.en; }
+        var fx = card.querySelector('.fx'); if (fx) fx.textContent = f.fx;
+        var pt = card.querySelector('.phrase-text'); if (pt) pt.textContent = '「' + f.jp + '」';
+        var code = card.querySelector('code'); if (code) code.textContent = f.tag;
+        var cps = card.querySelectorAll('.copy');
+        if (cps[0]) cps[0].setAttribute('data-copy', f.jp);
+        if (cps[1]) cps[1].setAttribute('data-copy', f.tag);
+        card.dataset.jp = f.jp; card.dataset.en = f.tag; card.dataset.name = f.n;
+      }
+      function buildAngleCard(rec) {
+        var card = document.createElement('article');
+        card.className = 'card'; card.setAttribute('data-uid', rec.uid); card.setAttribute('data-kind', 'angle');
+        card.innerHTML = '<div class="fig">' + ANGLE_PLACEHOLDER_SVG + '</div>' +
+          '<div class="card-body"><h3>' + escHtml(rec.n) + '<span class="en">' + escHtml(rec.en) + '</span></h3>' +
+          '<p class="fx">' + escHtml(rec.fx) + '</p>' +
+          '<div class="row"><span class="label">CHATGPT フレーズ</span><div class="phrase-line"><p class="phrase-text">「' + escHtml(rec.jp) + '」</p><button class="copy" data-copy="' + escHtml(rec.jp) + '">コピー</button></div></div>' +
+          '<div class="row"><span class="label">COMFYUI タグ</span><div class="tags-line"><code>' + escHtml(rec.tag) + '</code><button class="copy" data-copy="' + escHtml(rec.tag) + '">コピー</button></div></div>' +
+          '</div>';
+        return card;
+      }
+      function applyAngleUD() {
+        Object.keys(ANGLE_UIDS).forEach(function (sec) {
+          var section = document.getElementById(sec); if (!section) return;
+          var grid = section.querySelector('.grid'); if (!grid) return;
+          Array.prototype.slice.call(grid.querySelectorAll('.card')).forEach(function (card, i) {
+            var uid = 'angle:' + (ANGLE_UIDS[sec][i] || ('x' + i));
+            card.setAttribute('data-uid', uid); card.setAttribute('data-kind', 'angle');
+            if (udIsDeleted(uid)) { card.remove(); return; }
+            var ed = PAGE_UD.edited[uid];
+            if (ed) {
+              var cur = readAngleCard(card);
+              ['n', 'en', 'fx', 'jp', 'tag'].forEach(function (k) { if (typeof ed[k] === 'string') cur[k] = ed[k]; });
+              rewriteAngleCard(card, cur);
+            }
+          });
+          PAGE_UD.added.forEach(function (rec) {
+            if (rec.kind === 'angle' && rec.section === sec) grid.appendChild(buildAngleCard(rec));
+          });
+        });
+      }
+
+      /* ---------- item lookup ---------- */
+      function findItem(kind, uid) {
+        var i, j, k;
+        if (kind === 'gaze') { for (i = 0; i < GAZE.length; i++) if (GAZE[i]._uid === uid) return GAZE[i]; }
+        if (kind === 'expression') { for (i = 0; i < EXPRESSION_CATS.length; i++) for (j = 0; j < EXPRESSION_CATS[i].items.length; j++) if (EXPRESSION_CATS[i].items[j]._uid === uid) return EXPRESSION_CATS[i].items[j]; }
+        if (kind === 'pose') { for (i = 0; i < POSE_TREE.length; i++) for (j = 0; j < POSE_TREE[i].mids.length; j++) { var lv = POSE_TREE[i].mids[j].leaves; for (k = 0; k < lv.length; k++) if (lv[k]._uid === uid) return lv[k]; } }
+        return null;
+      }
+      function itemName(kind, uid) {
+        if (kind === 'angle') { var c = document.querySelector('.card[data-uid="' + uid + '"]'); return c ? readAngleCard(c).n : ''; }
+        var it = findItem(kind, uid); return it ? it.n : '';
+      }
+
+      /* ---------- edit tools on cards ---------- */
+      function attachTools(el, kind) {
+        if (!el || el.querySelector('.card-tools')) return;
+        var tools = document.createElement('span');
+        tools.className = 'card-tools';
+        var bEdit = document.createElement('span'); bEdit.className = 'tool-btn'; bEdit.textContent = '編集'; bEdit.setAttribute('role', 'button');
+        var bDel = document.createElement('span'); bDel.className = 'tool-btn del'; bDel.textContent = '削除'; bDel.setAttribute('role', 'button');
+        bEdit.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); openEditor(kind, el.getAttribute('data-uid'), null); });
+        bDel.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); openDelete(kind, el.getAttribute('data-uid')); });
+        tools.appendChild(bEdit); tools.appendChild(bDel);
+        el.insertBefore(tools, el.firstChild);
+      }
+
+      /* ---------- gaze re-render (after add/edit/delete) ---------- */
+      function rerenderGaze() {
+        var grid = document.getElementById('gaze-grid'); if (!grid) return;
+        var keepUids = [];
+        selected = selected.filter(function (c) {
+          if (c.closest && c.closest('#gaze-grid')) { keepUids.push(c.getAttribute('data-uid')); return false; }
+          return true;
+        });
+        grid.innerHTML = GAZE.map(function (g) { return cardHTML(g); }).join('');
+        grid.querySelectorAll('.card').forEach(function (c) { prepareCard(c); bindCard(c); attachTools(c, 'gaze'); });
+        keepUids.forEach(function (uid) {
+          var c = grid.querySelector('.card[data-uid="' + uid + '"]');
+          if (c) { c.classList.add('selected'); c.setAttribute('aria-pressed', 'true'); selected.push(c); }
+        });
+      }
+
+      /* ---------- editor modal ---------- */
+      var editorState = null;
+      var modalEl = document.getElementById('editor-modal');
+      var formEl = document.getElementById('editor-form');
+      var confirmEl = document.getElementById('editor-confirm');
+      function showModal(view) { modalEl.hidden = false; formEl.hidden = view !== 'form'; confirmEl.hidden = view !== 'confirm'; }
+      function closeModal() { modalEl.hidden = true; editorState = null; }
+      function openEditor(kind, uid, ctx) {
+        editorState = { kind: kind, uid: uid || null, ctx: ctx || {} };
+        var st = editorState;
+        var isNew = !uid;
+        document.getElementById('editor-title').textContent = isNew ? '項目を追加' : '項目を編集';
+        var f = { n: '', en: '', fx: '', jp: '', tag: '', fix: '' };
+        if (!isNew) {
+          if (kind === 'angle') { var c = document.querySelector('.card[data-uid="' + uid + '"]'); if (c) f = readAngleCard(c); }
+          else { var it = findItem(kind, uid); if (it) { f.n = it.n || ''; f.en = it.en || ''; f.fx = it.fx || ''; f.jp = it.jp || ''; f.tag = it.tag || ''; f.fix = it.fix || ''; } }
+        }
+        document.getElementById('ef-n').value = f.n;
+        document.getElementById('ef-en').value = f.en;
+        document.getElementById('ef-fx').value = f.fx;
+        document.getElementById('ef-jp').value = f.jp;
+        document.getElementById('ef-tag').value = f.tag;
+        document.getElementById('ef-fix').value = f.fix;
+        document.getElementById('ef-en-wrap').style.display = kind === 'expression' ? 'none' : '';
+        document.getElementById('ef-fix-wrap').style.display = kind === 'pose' ? '' : 'none';
+        document.getElementById('ef-danger').style.display = isNew ? 'none' : '';
+        var catWrap = document.getElementById('ef-cat-wrap');
+        var sel = document.getElementById('ef-cat');
+        if (isNew && kind !== 'gaze') {
+          catWrap.style.display = '';
+          sel.innerHTML = '';
+          var opts = [];
+          if (kind === 'angle') opts = [{ v: 'height', t: '高さ・角度編' }, { v: 'distance', t: '距離編' }, { v: 'special', t: '特殊編' }];
+          if (kind === 'expression') opts = EXPRESSION_CATS.map(function (g) { return { v: g.cat, t: '【' + g.cat + '】' }; });
+          if (kind === 'pose') POSE_TREE.forEach(function (m, mi) { m.mids.forEach(function (md, di) { opts.push({ v: mi + ':' + di, t: m.major + ' ＞ ' + md.mid }); }); });
+          opts.forEach(function (o) { var op = document.createElement('option'); op.value = o.v; op.textContent = o.t; sel.appendChild(op); });
+          if (kind === 'angle' && st.ctx.section) sel.value = st.ctx.section;
+          if (kind === 'expression' && st.ctx.cat) sel.value = st.ctx.cat;
+          if (kind === 'pose' && poseMajorIdx >= 0 && poseMidIdx >= 0) sel.value = poseMajorIdx + ':' + poseMidIdx;
+        } else { catWrap.style.display = 'none'; }
+        showModal('form');
+      }
+      function openDelete(kind, uid) {
+        editorState = { kind: kind, uid: uid, fromTools: true };
+        document.getElementById('editor-title').textContent = '項目を削除';
+        document.getElementById('confirm-text').textContent = '「' + itemName(kind, uid) + '」を削除しますか？';
+        showModal('confirm');
+      }
+      function addItemLive(rec) {
+        if (rec.kind === 'angle') {
+          var sec = document.getElementById(rec.section); var grid = sec && sec.querySelector('.grid');
+          if (grid) { var card = buildAngleCard(rec); grid.appendChild(card); prepareCard(card); bindCard(card); attachTools(card, 'angle'); }
+        } else if (rec.kind === 'gaze') {
+          GAZE.push({ _uid: rec.uid, _added: true, n: rec.n, en: rec.en, fx: rec.fx, jp: rec.jp, tag: rec.tag, svg: FACE(E_OPEN) });
+          rerenderGaze();
+        } else if (rec.kind === 'expression') {
+          EXPRESSION_CATS.forEach(function (g) { if (g.cat === rec.cat) g.items.push({ _uid: rec.uid, _added: true, n: rec.n, en: rec.en, fx: rec.fx, jp: rec.jp, tag: rec.tag, svg: FACE(EO, M_SMILE) }); });
+          renderExpressions();
+        } else if (rec.kind === 'pose') {
+          var mj = POSE_TREE[rec.mi], md = mj && mj.mids[rec.di];
+          if (md) { md.leaves.push({ _uid: rec.uid, _added: true, n: rec.n, jp: rec.jp, tag: rec.tag, fx: rec.fx, fix: rec.fix || undefined, svg: SVG_STAND }); renderPoseLeaves(); }
+        }
+      }
+      function editItemLive(kind, uid, f) {
+        if (kind === 'angle') {
+          var c = document.querySelector('.card[data-uid="' + uid + '"]');
+          if (c) rewriteAngleCard(c, f);
+        } else if (kind === 'gaze') {
+          var g = findItem('gaze', uid); if (g) { g.n = f.n; g.en = f.en; g.fx = f.fx; g.jp = f.jp; g.tag = f.tag; }
+          rerenderGaze();
+        } else if (kind === 'expression') {
+          var x = findItem('expression', uid); if (x) { x.n = f.n; x.fx = f.fx; x.jp = f.jp; x.tag = f.tag; }
+          renderExpressions();
+        } else if (kind === 'pose') {
+          var lf = findItem('pose', uid); if (lf) { lf.n = f.n; lf.jp = f.jp; lf.tag = f.tag; lf.fx = f.fx; lf.fix = f.fix || undefined; }
+          renderPoseLeaves(); updatePosePreview();
+        }
+      }
+      function saveEditor() {
+        var st = editorState; if (!st) return;
+        var f = {
+          n: document.getElementById('ef-n').value.trim(),
+          en: document.getElementById('ef-en').value.trim(),
+          fx: document.getElementById('ef-fx').value.trim(),
+          jp: document.getElementById('ef-jp').value.trim(),
+          tag: document.getElementById('ef-tag').value.trim(),
+          fix: document.getElementById('ef-fix').value.trim()
+        };
+        if (!f.n) { document.getElementById('ef-n').focus(); return; }
+        if (!f.tag) f.tag = f.en;
+        if (!f.jp) f.jp = f.n;
+        var kind = st.kind;
+        if (!st.uid) {
+          var uid = 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000);
+          var rec = { uid: uid, kind: kind, n: f.n, en: f.en, fx: f.fx, jp: f.jp, tag: f.tag };
+          var catVal = document.getElementById('ef-cat').value;
+          if (kind === 'angle') rec.section = catVal;
+          if (kind === 'expression') { rec.cat = catVal; rec.en = f.tag; }
+          if (kind === 'pose') { var pr = catVal.split(':'); rec.mi = parseInt(pr[0], 10); rec.di = parseInt(pr[1], 10); rec.fix = f.fix; }
+          PAGE_UD.added.push(rec); savePageUD();
+          addItemLive(rec);
+        } else {
+          var recIdx = -1;
+          PAGE_UD.added.forEach(function (r, i) { if (r.uid === st.uid) recIdx = i; });
+          if (recIdx >= 0) {
+            var r2 = PAGE_UD.added[recIdx];
+            r2.n = f.n; r2.en = f.en; r2.fx = f.fx; r2.jp = f.jp; r2.tag = f.tag; if (kind === 'pose') r2.fix = f.fix;
+          } else {
+            var ed = PAGE_UD.edited[st.uid] || {};
+            ed.n = f.n; ed.en = f.en; ed.fx = f.fx; ed.jp = f.jp; ed.tag = f.tag; if (kind === 'pose') ed.fix = f.fix;
+            PAGE_UD.edited[st.uid] = ed;
+          }
+          savePageUD();
+          editItemLive(kind, st.uid, f);
+        }
+        closeModal();
+        renderBuilder();
+      }
+      function doDelete() {
+        var st = editorState; if (!st || !st.uid) return;
+        var kind = st.kind, uid = st.uid;
+        var idx = -1;
+        PAGE_UD.added.forEach(function (r, i) { if (r.uid === uid) idx = i; });
+        if (idx >= 0) PAGE_UD.added.splice(idx, 1);
+        else { if (PAGE_UD.deleted.indexOf(uid) === -1) PAGE_UD.deleted.push(uid); delete PAGE_UD.edited[uid]; }
+        savePageUD();
+        if (kind === 'angle') {
+          var c = document.querySelector('.card[data-uid="' + uid + '"]');
+          if (c) { var si = selected.indexOf(c); if (si >= 0) selected.splice(si, 1); c.remove(); }
+        } else if (kind === 'gaze') {
+          for (var i = 0; i < GAZE.length; i++) if (GAZE[i]._uid === uid) { GAZE.splice(i, 1); break; }
+          rerenderGaze();
+        } else if (kind === 'expression') {
+          EXPRESSION_CATS.forEach(function (g) { g.items = g.items.filter(function (it) { return it._uid !== uid; }); });
+          if (selectedExpression && selectedExpression._uid === uid) selectedExpression = null;
+          renderExpressions(); updateExpressionPreview();
+        } else if (kind === 'pose') {
+          POSE_TREE.forEach(function (m) { m.mids.forEach(function (md) { md.leaves = md.leaves.filter(function (lf) { return lf._uid !== uid; }); }); });
+          if (poseSelection && poseSelection.leaf._uid === uid) poseSelection = null;
+          renderPoseLeaves(); updatePosePreview();
+        }
+        closeModal();
+        renderBuilder();
+      }
+      formEl.addEventListener('submit', function (e) { e.preventDefault(); saveEditor(); });
+      document.getElementById('ef-cancel').addEventListener('click', closeModal);
+      document.getElementById('ef-delete').addEventListener('click', function () {
+        if (!editorState || !editorState.uid) return;
+        document.getElementById('editor-title').textContent = '項目を削除';
+        document.getElementById('confirm-text').textContent = '「' + itemName(editorState.kind, editorState.uid) + '」を削除しますか？';
+        editorState.fromForm = true;
+        showModal('confirm');
+      });
+      document.getElementById('confirm-yes').addEventListener('click', doDelete);
+      document.getElementById('confirm-no').addEventListener('click', function () {
+        if (editorState && editorState.fromForm) { editorState.fromForm = false; document.getElementById('editor-title').textContent = '項目を編集'; showModal('form'); }
+        else closeModal();
+      });
+      modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modalEl.hidden) closeModal(); });
+
+      /* ---------- edit mode toggle + add buttons ---------- */
+      var editToggle = document.getElementById('edit-toggle');
+      editToggle.addEventListener('click', function () {
+        var on = document.body.classList.toggle('editing');
+        editToggle.textContent = on ? '編集を終わる' : '項目を編集する';
+        document.getElementById('edit-note').hidden = !on;
+      });
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('.add-item-btn');
+        if (!b) return;
+        var kind = b.getAttribute('data-add');
+        var ctx = {};
+        if (kind === 'angle') ctx.section = b.getAttribute('data-section');
+        if (kind === 'expression') ctx.cat = b.getAttribute('data-cat');
+        openEditor(kind, null, ctx);
+      });
+      document.querySelectorAll('.card').forEach(function (c) { attachTools(c, c.getAttribute('data-kind') === 'gaze' ? 'gaze' : 'angle'); });
+
+      /* ---------- selection sync: 共有キー書き込み + 末尾パネル ---------- */
+      var panelEn = document.getElementById('panel-en');
+      var panelJa = document.getElementById('panel-ja');
+      var panelNeg = document.getElementById('panel-neg');
+      function cameraSelectionData() {
+        var en = [], labels = [];
+        function pushTags(str) { if (!str) return; str.split(',').forEach(function (x) { x = x.trim(); if (x) en.push(x); }); }
+        selected.forEach(function (c) { pushTags(c.dataset.en); if (c.dataset.name) labels.push(c.dataset.name); });
+        if (poseSelection) { pushTags(poseSelection.leaf.tag); labels.push(poseSelection.leaf.n); }
+        if (selectedExpression) { pushTags(selectedExpression.tag); labels.push(selectedExpression.n); }
+        var has = selected.length > 0 || !!poseSelection || !!selectedExpression;
+        return {
+          en: en,
+          ja: has ? outJp.textContent : '',
+          neg: COMFY_NEG_BASE.split(',').map(function (x) { return x.trim(); }).filter(Boolean),
+          labels: labels
+        };
+      }
+      function syncSelection() {
+        var d = cameraSelectionData();
+        panelEn.textContent = d.en.length ? d.en.join(', ') : '（まだ選ばれていません）';
+        panelJa.textContent = d.ja ? d.ja : '（まだ選ばれていません）';
+        panelNeg.textContent = d.neg.join(', ');
+        try {
+          var all = {};
+          try { all = JSON.parse(localStorage.getItem(SEL_KEY)) || {}; } catch (e) { all = {}; }
+          if (!all || typeof all !== 'object') all = {};
+          all.camera = { en: d.en, ja: d.ja, neg: d.neg, labels: d.labels, source: 'kameraanguruzao-jian-biao', updatedAt: new Date().toISOString() };
+          localStorage.setItem(SEL_KEY, JSON.stringify(all));
+        } catch (e) {}
+      }
+      var _rbSync = renderBuilder;
+      renderBuilder = function () { _rbSync(); syncSelection(); };
+      document.getElementById('panel-copy-en').addEventListener('click', function () { var d = cameraSelectionData(); if (d.en.length) copyText(d.en.join(', '), this); });
+      document.getElementById('panel-copy-ja').addEventListener('click', function () { var d = cameraSelectionData(); if (d.ja) copyText(d.ja, this); });
+      document.getElementById('panel-copy-neg').addEventListener('click', function () { copyText(COMFY_NEG_BASE, this); });
+      document.getElementById('panel-copy-all').addEventListener('click', function () {
+        var d = cameraSelectionData();
+        var parts = [];
+        if (d.en.length) parts.push('【英語タグ】\n' + d.en.join(', '));
+        if (d.ja) parts.push('【日本語】\n' + d.ja);
+        parts.push('【ネガティブ】\n' + d.neg.join(', '));
+        copyText(parts.join('\n\n'), this);
       });
 
       renderBuilder();
