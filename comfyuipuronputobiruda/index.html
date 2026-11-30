@@ -169,6 +169,22 @@ background:var(--panel);border:1.5px solid var(--line);border-radius:999px;paddi
 .float-nav button{padding:9px 15px}
 .float-nav button:focus-visible,.float-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:560px){.float-nav{left:12px;right:12px;justify-content:center}.float-nav a,.float-nav button{flex:1;text-align:center}}
+/* ---------- 竿役の空状態 ---------- */
+.partner-empty{grid-column:1/-1;margin:4px 2px 10px;font-size:12.5px;color:var(--sub);line-height:1.7;text-align:center;border:1.5px dashed var(--line);border-radius:12px;padding:12px;background:var(--panel)}
+/* ---------- ローラ・アコーディオン（大項目／作品名） ---------- */
+.acc{border:1.5px solid var(--line);border-radius:14px;background:var(--bg);margin-top:12px}
+.acc>summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;font-size:15px;
+font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;display:flex;align-items:center;gap:8px;user-select:none}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"▾";margin-left:auto;color:var(--sub);font-size:14px;transition:transform .15s}
+.acc:not([open])>summary::after{transform:rotate(-90deg)}
+.acc>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}
+.acc-count{font-size:11.5px;color:var(--sub);font-weight:700;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-family:"Zen Kaku Gothic New",sans-serif}
+.acc-body{padding:0 12px 4px}
+.acc-work{margin-top:0;margin-bottom:10px;background:var(--panel)}
+.acc-work>summary{font-size:14px;padding:10px 12px}
+.acc-work .chara-grid{padding:0 12px 12px;margin-bottom:0}
+.acc-lora{margin-bottom:4px}
 /* ---------- カスタムキャラクター（Ver3.7） ---------- */
 .chara-card .chara-initial{display:flex;align-items:center;justify-content:center;width:100%;height:100%;
 font-size:36px;font-weight:800;font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;color:var(--accent-strong);background:var(--panel2)}
@@ -243,21 +259,18 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 
 <div class="step-head"><span class="step-num">1</span><span class="step-title">キャラクターを選ぶ</span><span class="step-sub">誰を作るか決めます</span></div>
 <section id="charaSec">
-<h2>キャラクター</h2>
-<input type="text" id="charaSearch" placeholder="キャラ名・作品名で絞り込み（例：喜多川、海夢、着せ恋、BLEACH）" aria-label="女性キャラクターを絞り込み">
+<h2>人数<span class="note">構成（ソロ／ふたり等）を先に決めます</span></h2>
+<div class="opts" id="peopleOpts"></div>
+<h2 style="margin-top:18px">キャラクター</h2>
+<input type="text" id="charaSearch" placeholder="キャラ名・作品名で絞り込み（例：ミュウ、秋子、オリジナル）" aria-label="女性キャラクターを絞り込み">
 <p class="memo" id="charaCount" style="margin:6px 0 8px"></p>
-<div class="chara-grid" id="femaleCharaGrid" role="group" aria-label="作成するキャラクター">
+<div id="femaleCharaArea">
+<div class="chara-grid female-grid" id="topCharaGrid" role="group" aria-label="新規作成・なし・カスタムキャラクター">
 <label class="chara-card">
-<input type="checkbox" name="chara" value="myu" checked>
-<span class="chara-thumb"><img src="assets/nav-myu.jpg" alt="ミュウ" width="480" height="639" loading="lazy"></span>
-<span class="chara-name">ミュウ</span>
-<span class="chara-sub">専用プロンプトが自動で入ります</span>
-</label>
-<label class="chara-card">
-<input type="checkbox" name="chara" value="shiori">
-<span class="chara-thumb"><img src="assets/nav-shiori.jpg" alt="詩織" width="480" height="639" loading="lazy"></span>
-<span class="chara-name">詩織</span>
-<span class="chara-sub">専用プロンプトが自動で入ります</span>
+<input type="checkbox" name="chara" value="new">
+<span class="chara-thumb"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M9 42c2.5-8.5 8-13 15-13s12.5 4.5 15 13"/><path d="M24 12v8"/><path d="M20 16h8"/></svg></span>
+<span class="chara-name">新規作成</span>
+<span class="chara-sub">誰でもない、その場で作るオリジナルキャラ（ソロ前提・最小プロンプト）</span>
 </label>
 <label class="chara-card">
 <input type="checkbox" name="chara" value="none">
@@ -265,6 +278,37 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 <span class="chara-name">なし</span>
 <span class="chara-sub">自分でタグを書くとき</span>
 </label>
+</div>
+<details class="acc acc-lora" id="loraAccordion">
+<summary>ローラ<span class="acc-count">自作LoRAキャラ 7枠</span></summary>
+<div class="acc-body">
+<details class="acc acc-work" data-work="秋子さんといっしょ">
+<summary>秋子さんといっしょ</summary>
+<div class="chara-grid female-grid work-grid" data-work-grid="秋子さんといっしょ" role="group" aria-label="秋子さんといっしょのキャラクター"></div>
+</details>
+<details class="acc acc-work" data-work="オリジナル">
+<summary>オリジナル</summary>
+<div class="chara-grid female-grid work-grid" id="femaleCharaGrid" data-work-grid="オリジナル" role="group" aria-label="オリジナルのキャラクター">
+<label class="chara-card">
+<input type="checkbox" name="chara" value="myu" checked>
+<span class="chara-thumb"><img src="assets/nav-myu.jpg" alt="ミュウ" width="480" height="480" loading="lazy"></span>
+<span class="chara-name">ミュウ</span>
+<span class="chara-sub">専用プロンプトが自動で入ります</span>
+</label>
+<label class="chara-card">
+<input type="checkbox" name="chara" value="shiori">
+<span class="chara-thumb"><img src="assets/nav-shiori.jpg" alt="詩織" width="480" height="480" loading="lazy"></span>
+<span class="chara-name">詩織</span>
+<span class="chara-sub">専用プロンプトが自動で入ります</span>
+</label>
+</div>
+</details>
+<details class="acc acc-work" data-work="義父と同居">
+<summary>義父と同居</summary>
+<div class="chara-grid female-grid work-grid" data-work-grid="義父と同居" role="group" aria-label="義父と同居のキャラクター"></div>
+</details>
+</div>
+</details>
 </div>
 <p class="memo" id="charaHint" style="margin:8px 0 0"></p>
 <p class="memo" id="charaDesc" style="margin:4px 0 14px"></p>
@@ -326,8 +370,6 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 </div>
 <p class="memo" id="ccCount" style="margin:6px 0 0"></p>
 </div>
-<h2>人数</h2>
-<div class="opts" id="peopleOpts"></div>
 <div class="row" style="margin-top:14px">
 <span class="opt"><input type="checkbox" id="regionChk"><label for="regionChk" id="regionChkLabel">領域分離する（キャラごとに分けて出力）</label></span>
 <span class="copied" id="regionAutoStatus" aria-live="polite"></span>
@@ -335,40 +377,32 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 <p class="memo" style="margin:6px 0 0">タグを横に並べるだけだと、ミュウと詩織でも、女性と男性でも、特徴は混ざります（プロンプトのタグは画像全体に効くため）。ONにすると「できあがり」が <strong>全体（共通）＋キャラごとのブロック（左／右）</strong> に分かれて出るので、各ブロックをComfyUIのAttention Couple等の領域別プロンプトへ貼れば、領域ごとに別々のタグを効かせられます。<strong>キャラクターを2人以上選んだときは、特徴の混ざりを防ぐため自動でONになります</strong>（共通ブロックには品質・人数・シーンなどの共通要素だけが入り、各キャラのトリガーと髪・目・肌などの固定タグはそのキャラのブロックにだけ入ります）。1人だけのときは従来どおり単一出力です。</p>
 </section>
 
-<section id="partnerSec" aria-label="相手（男性・異種）">
-<h2>相手（男性・異種）<span class="note">女性キャラとは別の枠で選びます</span></h2>
-<p class="memo" style="margin:0 0 8px">相手のタグは女性の固定ブロックに混ぜず、独立したブロックとして持ちます。「二人（男）」「ソロ（男）」のときに有効です（ソロ／二人（女）では使いません）。「ソロ（男）」では女性キャラなしで、相手だけを出力します。領域分離モードでは、相手側のブロックに入ります。</p>
-<p class="memo" style="margin:0 0 6px">男性</p>
-<div class="chara-grid partner-grid chara-off" id="partnerMaleGrid" role="group" aria-label="男性の相手">
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="ore" disabled><span class="chara-thumb"><span class="chara-initial">俺</span></span><span class="chara-name">「俺」セット</span><span class="chara-sub">黒髪・短髪・茶色の瞳・高身長・広い肩幅</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_raikage" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m001.jpg" alt="四代目雷影" width="240" height="240" loading="lazy"></span><span class="chara-name">四代目雷影</span><span class="chara-sub">LoRAキャラ／トリガー：fourth raikage</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_gyaruo" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m002.jpg" alt="ギャル男" width="240" height="240" loading="lazy"></span><span class="chara-name">ギャル男</span><span class="chara-sub">LoRAキャラ／トリガー：gyaruo</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_bald" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m003.jpg" alt="ハゲ男" width="240" height="240" loading="lazy"></span><span class="chara-name">ハゲ男</span><span class="chara-sub">LoRAキャラ／トリガー：Boy_bald</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_random" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m004.jpg" alt="ランダム男性キャラ" width="240" height="240" loading="lazy"></span><span class="chara-name">ランダム男性キャラ</span><span class="chara-sub">LoRAキャラ／トリガー：RC_MALE_1</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_oldman" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m005.jpg" alt="老人男_v1.0" width="240" height="240" loading="lazy"></span><span class="chara-name">老人男_v1.0</span><span class="chara-sub">LoRAキャラ／トリガー：o_m</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_maotoko" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m006.jpg" alt="間男_オールバック_v1" width="240" height="240" loading="lazy"></span><span class="chara-name">間男_オールバック_v1</span><span class="chara-sub">LoRAキャラ／トリガー：1 boy</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_faceless_bald" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m007.jpg" alt="顔なしハゲ男" width="240" height="240" loading="lazy"></span><span class="chara-name">顔なしハゲ男</span><span class="chara-sub">LoRAキャラ／トリガー：Faceless bald male</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_faceless_ugly" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m008.jpg" alt="顔なし醜男" width="240" height="240" loading="lazy"></span><span class="chara-name">顔なし醜男</span><span class="chara-sub">LoRAキャラ／トリガー：faceless ugly man</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_bond" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m009.jpg" alt="ボンド（スパイファミリー）" width="240" height="240" loading="lazy"></span><span class="chara-name">ボンド（スパイファミリー）</span><span class="chara-sub">LoRAキャラ／トリガー：bond (spy x family)</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_german_shepherd" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m010.jpg" alt="ジャーマンシェパード" width="240" height="240" loading="lazy"></span><span class="chara-name">ジャーマンシェパード</span><span class="chara-sub">LoRAキャラ／トリガー：gsd</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_golden_retriever" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m011.jpg" alt="ゴールデンレトリバー" width="240" height="240" loading="lazy"></span><span class="chara-name">ゴールデンレトリバー</span><span class="chara-sub">LoRAキャラ／トリガー：なし</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_great_pyrenees" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m012.jpg" alt="グレートピレニーズ" width="240" height="240" loading="lazy"></span><span class="chara-name">グレートピレニーズ</span><span class="chara-sub">LoRAキャラ／トリガー：なし</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="male_random_e60" disabled><span class="chara-thumb"><img class="thumb-face" src="assets/m013.jpg" alt="ランダム男性キャラ（e60版）" width="240" height="240" loading="lazy"></span><span class="chara-name">ランダム男性キャラ（e60版）</span><span class="chara-sub">LoRAキャラ／トリガー：RC_MALE_1</span></label>
+<section id="partnerSec" aria-label="竿役（男性・異種）">
+<h2>竿役<span class="note">男性・異種の相手は、女性キャラとは別の枠で選びます</span></h2>
+<p class="memo" style="margin:0 0 8px">竿役のタグは女性の固定ブロックに混ぜず、独立したブロックとして持ちます。「二人（男）」「ソロ（男）」のときに有効です（ソロ／二人（女）では使いません）。「ソロ（男）」では女性キャラなしで、竿役だけを出力します。領域分離モードでは、竿役側のブロックに入ります。</p>
+<details class="acc acc-partner" id="partnerAccordion">
+<summary>竿役<span class="acc-count" id="partnerTotalCount">男性 0枠・異種 0枠</span></summary>
+<div class="acc-body">
+<details class="acc acc-work" data-partner-cat="male">
+<summary>男性<span class="acc-count" id="partnerMaleCount">0枠</span></summary>
+<div class="chara-grid partner-grid chara-off" id="partnerMaleGrid" role="group" aria-label="男性の竿役">
+<p class="partner-empty" data-partner-empty="male">まだ登録がありません。男性の竿役は今後ここに追加されます。</p>
 </div>
-<p class="memo" style="margin:10px 0 6px">異種・モンスター</p>
-<div class="chara-grid partner-grid chara-off" id="partnerMonsterGrid" role="group" aria-label="異種・モンスターの相手">
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="goblin" disabled><span class="chara-thumb"><span class="chara-initial">ゴ</span></span><span class="chara-name">ゴブリン</span><span class="chara-sub">緑肌・尖った耳・モンスター</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="orc" disabled><span class="chara-thumb"><span class="chara-initial">オ</span></span><span class="chara-name">オーク</span><span class="chara-sub">緑肌・筋肉質・牙・モンスター</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="tentacle" disabled><span class="chara-thumb"><span class="chara-initial">触</span></span><span class="chara-name">触手</span><span class="chara-sub">複数の触手</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="slime" disabled><span class="chara-thumb"><span class="chara-initial">ス</span></span><span class="chara-name">スライム</span><span class="chara-sub">スライム状のクリーチャー・モンスター</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="dog" disabled><span class="chara-thumb"><span class="chara-initial">犬</span></span><span class="chara-name">犬</span><span class="chara-sub">犬との組み合わせタグセット</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="pig" disabled><span class="chara-thumb"><span class="chara-initial">豚</span></span><span class="chara-name">豚</span><span class="chara-sub">豚との組み合わせタグセット</span></label>
-<label class="chara-card partner-card"><input type="radio" name="partnerPreset" value="horse" disabled><span class="chara-thumb"><span class="chara-initial">馬</span></span><span class="chara-name">馬</span><span class="chara-sub">馬との組み合わせタグセット</span></label>
+</details>
+<details class="acc acc-work" data-partner-cat="monster">
+<summary>異種<span class="acc-count" id="partnerMonsterCount">0枠</span></summary>
+<div class="chara-grid partner-grid chara-off" id="partnerMonsterGrid" role="group" aria-label="異種の竿役">
+<p class="partner-empty" data-partner-empty="monster">まだ登録がありません。異種の竿役は今後ここに追加されます。</p>
 </div>
+</details>
+<p class="memo" style="margin:2px 0 0">各枠は女性側の「ローラ」と同じ形式（LoRAファイル名／トリガーワード／固定タグ／サムネイル）で追加できます。枠を選ぶと、そのタグが下の相手タグ欄に入ります。</p>
+</div>
+</details>
+<p class="frag-label" style="margin-top:14px">相手のタグ<span class="note" style="color:var(--sub);font-size:12px;font-weight:500;margin-left:8px">手入力でも指定できます</span></p>
 <input type="text" id="partnerTags" placeholder="相手のタグ（英語）例：short black hair, tall, broad shoulders" disabled>
 <div style="height:8px"></div>
 <input type="text" id="partnerTagsJp" placeholder="相手の説明（日本語）例：黒髪で背の高い男性" disabled>
-<p class="memo" style="margin:8px 0 0">プリセットは土台です。そのまま使っても、欄の中で書き換えても大丈夫です。「二人（女）」のときは、上の欄をもう一人の女性のタグ欄として使えます（プリセットは相手用です）。</p>
+<p class="memo" style="margin:8px 0 0">竿役のプリセットは現在まだ登録がありません。当面は上の欄へ手入力してください（欄の中で自由に書き換えられます）。「二人（女）」のときは、上の欄をもう一人の女性のタグ欄として使えます。</p>
 </section>
 
 <section>
@@ -383,34 +417,18 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 <p class="memo" id="fixedMeta" style="margin:8px 0 0"></p>
 </section>
 
-<div class="step-head"><span class="step-num">2</span><span class="step-title">服・表情・ポーズを選ぶ</span><span class="step-sub">タップで部屋へ移動します</span></div>
+<div class="step-head"><span class="step-num">2</span><span class="step-title">服・場面を選ぶ</span><span class="step-sub">タップで部屋へ移動します</span></div>
 <section id="roomMapSec" aria-label="部屋へのリンク">
 <div class="room-grid">
-<a class="room-card" href="../miyuu-kosupurekatarogu/" target="_top">
+<a class="room-card" href="/spaces/v2/miyuu-kosupurekatarogu/" target="_top">
 <img src="assets/nav-cosplay.jpg" alt="メイド服のコスプレをしたミュウ" width="480" height="702" loading="lazy">
 <span class="room-body">
-<span class="room-name">コスプレ</span>
-<span class="room-sub">コスプレカタログ</span>
+<span class="room-name">衣装カタログ</span>
+<span class="room-sub">コスプレ・私服・着衣／脱衣</span>
 <span class="room-go">開く →</span>
 </span>
 </a>
-<a class="room-card" href="../miyuuzhao-seti-ebiruda/" target="_top">
-<img src="assets/nav-outfit.jpg" alt="私服を着たミュウ" width="480" height="701" loading="lazy">
-<span class="room-body">
-<span class="room-name">私服</span>
-<span class="room-sub">着せ替えビルダー</span>
-<span class="room-go">開く →</span>
-</span>
-</a>
-<a class="room-card" href="../kameraanguruzao-jian-biao/" target="_top">
-<img src="assets/nav-face.jpg" alt="笑顔のミュウの顔のアップ" width="480" height="702" loading="lazy">
-<span class="room-body">
-<span class="room-name">表情・ポーズ</span>
-<span class="room-sub">カメラアングル早見表</span>
-<span class="room-go">開く →</span>
-</span>
-</a>
-<a class="room-card" href="../bei-jing-guang-shi-jian-biruda/" target="_top">
+<a class="room-card" href="/spaces/v2/bei-jing-guang-shi-jian-biruda/" target="_top">
 <span class="room-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="21" r="8"/><path d="M24 5v4"/><path d="M24 33v4"/><path d="M8 21h4"/><path d="M36 21h4"/><path d="M13 10l3 3"/><path d="M35 10l-3 3"/><path d="M7 42h34"/></svg></span>
 <span class="room-body">
 <span class="room-name">光・時間</span>
@@ -418,7 +436,7 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 <span class="room-go">開く →</span>
 </span>
 </a>
-<a class="room-card" href="../sitiyuesiyonbirudahinaxing/" target="_top">
+<a class="room-card" href="/spaces/v2/sitiyuesiyonbirudahinaxing/" target="_top">
 <span class="room-thumb" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="28" rx="3"/><circle cx="17" cy="19" r="3.5"/><path d="M10 38l12-11 8 7 5-4 7 8"/></svg></span>
 <span class="room-body">
 <span class="room-name">シチュエーション</span>
@@ -460,7 +478,8 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 <button type="button" id="sortNowBtn" class="ghost-btn">貼ったタグを最適順に並べ替える</button>
 </div>
 <p class="memo" style="margin:6px 0 0">並び順は「品質 → 人数・キャラ → 外見（髪・瞳・肌・体型）→ 衣装 → 表情 → ポーズ・カメラ → 背景・場所 → 時間帯 → 光」が、画像生成で安定しやすい順です。ONのときは、貼ったタグが自動でこの順に並べ替わって「できあがり」に入ります。</p>
-<p class="frag-label" style="margin-top:14px"><span class="en">英語タグ</span>（ComfyUI用）</p>
+<p class="memo" style="margin:6px 0 0"><strong>貼り付け先ブロック：</strong>「できあがり」は <strong>1 品質＋人数／2 キャラ固定／3 衣装／4 場面</strong> の4ブロック構成（ブロック間は空行区切り）です。貼り付けた英語タグは内容で自動判別し、<strong>衣装タグは3ブロック目「衣装」</strong>、<strong>表情・ポーズ・背景・時間・光などは4ブロック目「場面」</strong> に入ります（1〜2ブロック目はステップ1の選択から入ります）。日本語の文はChatGPT用出力に、ネガティブはネガティブ欄に入ります。</p>
+<p class="frag-label" style="margin-top:14px"><span class="en">英語タグ</span>（ComfyUI用）<span class="note" style="color:var(--sub);font-size:12px;font-weight:500;margin-left:8px">衣装タグは「衣装」ブロック、その他は「場面」ブロックへ自動振り分け</span></p>
 <textarea class="frag" id="fragEn" rows="3" placeholder="例：maid outfit, apron, headdress"></textarea>
 <p class="frag-label" style="margin-top:12px"><span class="en">日本語の文</span>（ChatGPT用）</p>
 <textarea class="frag" id="fragJp" rows="3" placeholder="例：メイド服を着て、カフェで微笑んでいる"></textarea>
@@ -500,6 +519,9 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 
 <section>
 <h2>ネガティブ設定<span class="note">失敗よけ</span></h2>
+<p class="memo" style="margin:0 0 6px">共通ネガティブ（全キャラ共通）— この文字列がそのまま「英語ネガティブ」に出力されます</p>
+<div class="fixed" id="negBaseView"></div>
+<p class="memo" style="margin:10px 0 6px">追加の失敗よけ（必要なときだけONにすると、共通ネガティブの後ろに付きます）</p>
 <div class="opts" id="negOpts"></div>
 </section>
 
@@ -507,6 +529,7 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 
 <section id="outSec">
 <h2>英語プロンプト（ComfyUI用）<span class="note">Anima形式で出力中</span> <span class="count" id="posCount"></span></h2>
+<p class="memo" style="margin:0 0 6px">ブロック構成：<strong>1 品質＋人数</strong> → <strong>2 キャラ固定</strong> → <strong>3 衣装</strong> → <strong>4 場面</strong>（ブロック間は空行区切り。そのままComfyUIへ貼れます）</p>
 <textarea class="out" id="posOut" readonly></textarea>
 <div class="row">
 <button data-copy="posOut" data-msg="copiedPos">コピーする</button>
@@ -561,16 +584,22 @@ button.outfit-preset.active{background:var(--accent);border-color:var(--accent);
 const FIXED_PRE = [
 "masterpiece, best quality, score_7, safe, anime screencap, anime coloring"
 ];
-// 人数ブロック（ソロ／二人（男）／二人（女）で切替）
-const PEOPLE = {
-solo: "myu0r1g, (solo:1.3), 1girl, gyaru",
-duo_m: "myu0r1g, 1girl, 1boy, gyaru",
-duo_f: "myu0r1g, 2girls, gyaru"
+// ===== キャラ固定プロンプト（キャラ固定ブロックとしてそのまま表示・出力する） =====
+// 対象5人分を指定文字列どおりに定義する。トリガーを含む全文がキャラ固定ブロックに入るため、
+// 人数ブロック（PEOPLE／PEOPLE_MULTI／peopleTags）側にはトリガーを重ねて入れない
+// （重ねると重複除去でキャラ固定ブロック側のトリガーが消えてしまうため）。
+const FIXED_PROMPTS = {
+myu: "myu0r1g, short layered bob hair, golden blonde hair, brown eyes, dark skin, golden brown skin, (even skin tone:1.3), (large breasts:1.15), narrow waist, (long legs:1.25), (wedding ring:1.2), (ring on left ring finger:1.2)",
+shiori: "sh10r1, long hair, brown hair, blue eyes, large breasts, (wedding ring:1.2), (ring on left ring finger:1.2)",
+yuko: "yuk0p1nk, mature female, pink hair, long hair, wavy hair, dark hair roots, sharp eyes, slim, slender, small breasts, narrow waist, long legs",
+ayaka: "ay4k47, mature female, black hair, low ponytail, blue eyes, rimless glasses, voluptuous, plump, huge breasts, sagging breasts, narrow waist, soft belly, wide hips, thick thighs",
+riina: "r11n4, black hair, side ponytail, white flower hair ornament, red eyes, flat chest, petite"
 };
-const PEOPLE_NEG = {
-solo: "2girls, 1boy, multiple girls, split screen, duplicate, clone",
-duo_m: "3girls, 2boys, multiple girls, split screen, duplicate, clone, twins",
-duo_f: "1boy, 3girls, multiple girls, split screen, duplicate, clone, twins"
+// 人数ブロック（ソロ／二人（男）／二人（女）で切替）※ミュウのトリガーはキャラ固定ブロック側に入る
+const PEOPLE = {
+solo: "(solo:1.3), 1girl, gyaru",
+duo_m: "1girl, 1boy, gyaru",
+duo_f: "2girls, gyaru"
 };
 let peopleMode = "solo";
 // ===== キャラクター選択（ステップ1） =====
@@ -593,149 +622,42 @@ function saveUserdata(o) { try { localStorage.setItem(USERDATA_KEY, JSON.stringi
 function loadCustomChars() { const o = loadUserdata(); return Array.isArray(o.chars) ? o.chars : []; }
 function saveCustomChars(list) { const o = loadUserdata(); o.chars = list; if (!o.version) o.version = 1; saveUserdata(o); }
 let customChars = loadCustomChars();
-// ===== 組み込みLoRAキャラ（女性のみ・全129件）：ミュウ／詩織と同じ組み込み扱い =====
-// 各要素：id / name=キャラ名 / work=作品名（LoRAファイル名から） / lora=ファイル名 / trigger=トリガーワード（空はトリガーなし） / tags=キャラ専用の固定タグ
-const BUILTIN_ROSTER = [{"id": "roster_001", "name": "アイナ・サハリン_v2.01", "work": "08小隊", "lora": "キャラ_08小隊_アイナ・サハリン_v2.01.safetensors", "trigger": "ainasahalim", "tags": "green hair, green eyes, short hair, lips, lipstick"}, {"id": "roster_002", "name": "井上織姫", "work": "BLEACH", "lora": "キャラ_BLEACH_井上織姫.safetensors", "trigger": "inoue_orihime", "tags": "long_hair, orange_hair, brown_eyes, large_breasts, hair_ornament, white_dress, puffy_long_sleeves"}, {"id": "roster_003", "name": "日向ヒナタ", "work": "BORUTO", "lora": "キャラ_BORUTO_日向ヒナタ.safetensors", "trigger": "Hinata_Hyuga_(naruto)", "tags": ""}, {"id": "roster_004", "name": "ティファ", "work": "FF7", "lora": "キャラ_FF7_ティファ.safetensors", "trigger": "tifa lockhart", "tags": "lips, red eyes, black hair, low tied long hair, earrings, jewelry; white tank top, suspenders skirt, elbow gloves, fingerless gloves, black skirt, pleated skirt, black thighhighs, red footwear"}, {"id": "roster_005", "name": "アイリスフィール", "work": "Fate", "lora": "キャラ_Fate_アイリスフィール.safetensors", "trigger": "irisviel von einzbern", "tags": ""}, {"id": "roster_006", "name": "イリヤ", "work": "Fate", "lora": "キャラ_Fate_イリヤ.safetensors", "trigger": "Illya", "tags": ""}, {"id": "roster_007", "name": "ミラ", "work": "Homestay NTR", "lora": "キャラ_Homestay NTR_ミラ.safetensors", "trigger": "Mira", "tags": "blue eyes, short hair, multicolor hair, blonde hair, blue stirpes, big breasts, mature female"}, {"id": "roster_008", "name": "水瀬秋子", "work": "Kanon", "lora": "キャラ_Kanon_水瀬秋子.safetensors", "trigger": "akiko-mitarashi", "tags": "purple hair, long hair, hair intakes, bangs, hair between eyes, single braid, blue eyes, large breasts, mature female"}, {"id": "roster_009", "name": "本田桃子（SDXL用）", "work": "MOTHER", "lora": "キャラ_MOTHER_本田桃子（SDXL用）.safetensors", "trigger": "sdxl-honda-momoko", "tags": ""}, {"id": "roster_010", "name": "日向ヒナタ_変名版", "work": "NARUTO", "lora": "キャラ_NARUTO_日向ヒナタ_変名版.safetensors", "trigger": "", "tags": ""}, {"id": "roster_011", "name": "チホ", "work": "NTRaholic", "lora": "キャラ_NTRaholic_チホ.safetensors", "trigger": "chiho", "tags": "long hair, dark-brown hair, swept bangs, combed hair, long sidelocks, brown eyes, mature female, lips"}, {"id": "roster_012", "name": "ディアナ", "work": "PRAGMATA", "lora": "キャラ_PRAGMATA_ディアナ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_013", "name": "アスナ_別版", "work": "SAO", "lora": "キャラ_SAO_アスナ_別版.safetensors", "trigger": "asuna (sao)", "tags": "brown hair, brown eyes, very long hair, french braid; white thighhighs, detached sleeves, skirt, white dress, waist cape, armored dress, breastplate, red skirt, pleated skirt; asuna (sao-alo), blue hair, blue eyes, pointy ears, very long hair, french braid, blue thighhighs"}, {"id": "roster_014", "name": "アスナ", "work": "SAO劇場版", "lora": "キャラ_SAO劇場版_アスナ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_015", "name": "天城てん_v1", "work": "VTuber", "lora": "キャラ_VTuber_天城てん_v1.safetensors", "trigger": "aaten", "tags": "long hair, multicolored hair, white hair, twintails, beret, brown headwear, hair bow, hair flower, red eyes, red bowtie, clothing cutout, white shirt, plaid dress, brown dress, long sleeves, red skirt, belt, thigh strap"}, {"id": "roster_016", "name": "山黒音黒", "work": "VTuber", "lora": "キャラ_VTuber_山黒音黒.safetensors", "trigger": "aanekuro", "tags": "short hair, grey hair, animal ears, floppy ears, mini crown, blue eyes, purple bowtie, cleavage cutout, black shirt, long sleeves, corset, brown apron, white skirt, black thighhighs; bbnekuro, medium hair, grey hair, animal ears, floppy ears, beret, black headwear, hair ornament"}, {"id": "roster_017", "name": "春雨麗女", "work": "VTuber", "lora": "キャラ_VTuber_春雨麗女.safetensors", "trigger": "aaurame", "tags": "long hair, blue hair, eyewear on head, sunglasses, hair ornament, heterochromia, purple eyes, grey eyes, clothing cutout, china dress, sleeveless, single sleeve, off shoulder, white coat, long sleeves, side slit, black thighhighs; aaurame, long hair, blue hair, eyewear on head"}, {"id": "roster_018", "name": "神成きゅぴ_v1", "work": "VTuber", "lora": "キャラ_VTuber_神成きゅぴ_v1.safetensors", "trigger": "aaqpi", "tags": "long hair, blonde hair, twintails, hair ribbon, x hair ornament, dark-skinned female, orange eyes, necklace, white tank top, black jacket, long sleeves, midriff, black belt, short shorts, black shorts, thigh strap; bbqpi, long hair, blonde hair, twintails, hair ribbon"}, {"id": "roster_019", "name": "栗駒こまる", "work": "あおぎり高校", "lora": "キャラ_あおぎり高校_栗駒こまる.safetensors", "trigger": "aakomaru", "tags": "short hair, brown hair, hat, black headwear, hair ornament, bare shoulders, dress, multicolored clothes, sleeveless, elbow gloves, asymmetrical gloves, white gloves, black gloves, yellow skirt, thigh strap, single thighhigh, black thighhighs; aakomaru, short hair, brown hair"}, {"id": "roster_020", "name": "音霊魂子", "work": "あおぎり高校", "lora": "キャラ_あおぎり高校_音霊魂子.safetensors", "trigger": "OTAHS", "tags": "short hair, purple hair, red eyes, beret, horned headwear, black headwear, badge, star hair ornament, x hair ornament, star earrings, bat earrings, ear piercing, star choker, white shirt, neck ribbon, center frills, frilled shirt, cross-laced sleeves, puffy long sleeves"}, {"id": "roster_021", "name": "紫ノ宮夏花", "work": "あじさいの散る頃に", "lora": "キャラ_あじさいの散る頃に_紫ノ宮夏花.safetensors", "trigger": "mai_natsuhaa", "tags": "long_hair, purple_hair, red_eyes, hairclip, school_uniform, bowtie, white_shirt, short_sleeves, black_sweater_vest, grey_pleated_skirt, black_kneehighs, loafers"}, {"id": "roster_022", "name": "沖田京子", "work": "おくさん", "lora": "キャラ_おくさん_沖田京子.safetensors", "trigger": "", "tags": ""}, {"id": "roster_023", "name": "みゆき_v1", "work": "お父さん精子出して", "lora": "キャラ_お父さん精子出して_みゆき_v1.safetensors", "trigger": "MiyukiSP", "tags": "1girl, black hair, long hair, bangs, flower hairpin, tareme, monochrome, greyscale, (large breasts:1.3), soft body, soft breasts"}, {"id": "roster_024", "name": "元高木さん", "work": "からかい上手の高木さん", "lora": "キャラ_からかい上手の高木さん_元高木さん.safetensors", "trigger": "takagi-san", "tags": "brown hair, brown eyes, ponytail, sidelocks, collarbone, long hair, low ponytail, parted bangs, bangs, red scrunchie"}, {"id": "roster_025", "name": "先輩さん", "work": "がんばれ同期ちゃん", "lora": "キャラ_がんばれ同期ちゃん_先輩さん.safetensors", "trigger": "senpaisan", "tags": "short hair, black hair, parted bangs, brown eyes, hoop earrings, necklace, purple nails, three-quarter sleeves, sleeve cuffs, brown jacket, open jacket, black shirt, strap, lanyard, brown skirt, pencil skirt, brown pantyhose, black footwear, high heels"}, {"id": "roster_026", "name": "同期ちゃん", "work": "がんばれ同期ちゃん", "lora": "キャラ_がんばれ同期ちゃん_同期ちゃん.safetensors", "trigger": "douki-chan_(douki-chan)", "tags": "brown hair, short ponytail, hair tie, sidelocks, brown eyes, earrings, office lady, blue shirt, collared shirt, white collar, lanyard, black skirt, pencil skirt, brown pantyhose, black footwear, high heels"}, {"id": "roster_027", "name": "後輩ちゃん", "work": "がんばれ同期ちゃん", "lora": "キャラ_がんばれ同期ちゃん_後輩ちゃん.safetensors", "trigger": "wakaru kouhaichan", "tags": "medium hair, grey hair, light green eyes, medium breasts, light skin"}, {"id": "roster_028", "name": "新人ちゃん", "work": "がんばれ同期ちゃん", "lora": "キャラ_がんばれ同期ちゃん_新人ちゃん.safetensors", "trigger": "shinjinchan (douki-chan)", "tags": "very short hair, brown hair, blunt bangs, sidelocks, blue eyes, dark-skinned female, three-quarter sleeves, sleeve cuffs, white shirt, lanyard, blue skirt, pencil skirt, black pantyhose, white footwear, high heels"}, {"id": "roster_029", "name": "冬澤純香（SDXL用）", "work": "じゃ、なくて、ママの方。", "lora": "キャラ_じゃ、なくて、ママの方。_冬澤純香（SDXL用）.safetensors", "trigger": "sdxl-fuyusawa-sumika", "tags": ""}, {"id": "roster_030", "name": "健屋花那", "work": "にじさんじ", "lora": "キャラ_にじさんじ_健屋花那.safetensors", "trigger": "aakana", "tags": "long hair, grey hair, twintails, ahoge, nurse cap, white headwear, x hair ornament, mole under eye, white dress, short sleeves, bandaged arm, white gloves, white apron; bbkana, long hair, grey hair, ahoge, mini hat, black headwear, hat flower, cross hair ornament, eyepatch"}, {"id": "roster_031", "name": "長谷川綾子", "work": "はいとく先生", "lora": "キャラ_はいとく先生_長谷川綾子.safetensors", "trigger": "", "tags": ""}, {"id": "roster_032", "name": "東陽里", "work": "ひまわりは夜に咲く", "lora": "キャラ_ひまわりは夜に咲く_東陽里.safetensors", "trigger": "mai_hisatoh", "tags": "mature_female, brown_hair, ponytail, brown_eyes, large_breasts, long_hair, folded_ponytail, skirt_suit, jacket, collared_shirt, pencil_skirt, black_skirt, high_heels"}, {"id": "roster_033", "name": "姫宮まこと", "work": "まこちゃん開発日記", "lora": "キャラ_まこちゃん開発日記_姫宮まこと.safetensors", "trigger": "mai_mckn", "tags": "mai_makotomk, short_hair, purple_hair, purple_eyes, large_breasts, white_shirt, necktie, brown_cardigan, black_skirt, black_kneehighs, loafers"}, {"id": "roster_034", "name": "三浦あずさ", "work": "アイマス", "lora": "キャラ_アイマス_三浦あずさ.safetensors", "trigger": "imazusa", "tags": ""}, {"id": "roster_035", "name": "キャラセット", "work": "イジラレ復讐催眠", "lora": "キャラ_イジラレ復讐催眠_キャラセット.safetensors", "trigger": "mai_ijir", "tags": "mai_izumiij, long_hair, one_side_up, red_hair, red_eyes, hair_scrunchie, school_uniform, white_shirt, collared_shirt, yellow_cardigan, long_sleeves, blue_skirt, bow, black_socks, loafers; mai_ijir, mai_saeij, short_hair, purple_hair, blue_eyes, tan, school_uniform, white_shirt"}, {"id": "roster_036", "name": "あやみ", "work": "オリジナル", "lora": "キャラ_オリジナル_あやみ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_037", "name": "ギャルママ_v1", "work": "オリジナル", "lora": "キャラ_オリジナル_ギャルママ_v1.safetensors", "trigger": "KJOgyaru", "tags": "blonde hair, long hair, ringed eyes, grey eyes, dark-skinned female, hair between eyes, ; KJOgyaru, blonde hair, long hair, ringed eyes, grey eyes, dark-skinned female, bangs, hair over one eye"}, {"id": "roster_038", "name": "田野村未希（SDXL用）", "work": "オリジナル", "lora": "キャラ_オリジナル_田野村未希（SDXL用）.safetensors", "trigger": "", "tags": ""}, {"id": "roster_039", "name": "西住しほ", "work": "ガルパン", "lora": "キャラ_ガルパン_西住しほ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_040", "name": "フェルト・グレイス", "work": "ガンダム00", "lora": "キャラ_ガンダム00_フェルト・グレイス.safetensors", "trigger": "feldtgrace", "tags": "pink hair, green eyes, large breasts, ; feldts1, twin drills, long hair, hair over shoulder; feldts2, ponytail, medium hair; feldtmovie, short hair; turtleneck bodysuit, yellow jumpsuit, open collar, belt, elbow gloves, thigh boots; pants, belt, cropped jacket, white gloves"}, {"id": "roster_041", "name": "マリュー_v1.0", "work": "ガンダムSEED", "lora": "キャラ_ガンダムSEED_マリュー_v1.0.safetensors", "trigger": "urrue Ramius", "tags": "1girl, solo, long hair, brown hair, brown eyes, mature female, breasts, huge breasts, makeup, lipstick, red lips, uniform, military uniform, skirt, pencil skirt, pantyhose"}, {"id": "roster_042", "name": "ティファ・アディール", "work": "ガンダムX", "lora": "キャラ_ガンダムX_ティファ・アディール.safetensors", "trigger": "1girl", "tags": "Tiffa Adill; blue_eyes; brown_hair; blunt_bangs; long_hair; dress; long_sleeves"}, {"id": "roster_043", "name": "ナルメア", "work": "グラブル", "lora": "キャラ_グラブル_ナルメア.safetensors", "trigger": "ilnarmaya", "tags": ""}, {"id": "roster_044", "name": "日向秋_v1.0", "work": "ケロロ軍曹", "lora": "キャラ_ケロロ軍曹_日向秋_v1.0.safetensors", "trigger": "aki_a_il", "tags": "hinata aki, keroro gunsou, blue hair, long hair, ponytail, blue eyes, large breasts, ; rimless eyewear, round eyewear, pince-nez, ; shirt, white shirt, short sleeves, collared shirt, blue pants, denim, jeans"}, {"id": "roster_045", "name": "古見秀子", "work": "コミュ症", "lora": "キャラ_コミュ症_古見秀子.safetensors", "trigger": "Shuuko_Komi", "tags": "black_hair, short hair, black eyes, black hair, curvy, mature_body, mature body"}, {"id": "roster_046", "name": "C.C.", "work": "コードギアス", "lora": "キャラ_コードギアス_C.C..safetensors", "trigger": "", "tags": ""}, {"id": "roster_047", "name": "サーシャ", "work": "サーシャちゃんとクラスメイトのオタクくん", "lora": "キャラ_サーシャちゃんとクラスメイトのオタクくん_サーシャ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_048", "name": "千影", "work": "シスタープリンセス", "lora": "キャラ_シスタープリンセス_千影.safetensors", "trigger": "h1z4k1ch1k4g3", "tags": "h1z4k1ch1k4g3, 1girl, long hair, striked hair, purple hair, hair horn, purple eyes, collared shirt, white shirt, neck ribbon, blazer, blue blazer, breasts, large breasts, long sleeves, skirt, aqua skirt"}, {"id": "roster_049", "name": "咲耶_v1.5", "work": "シスタープリンセス", "lora": "キャラ_シスタープリンセス_咲耶_v1.5.safetensors", "trigger": "mature female", "tags": "absurdly long hair, black hair, green eyes, long pointy ears, ear covers, earrings, circlet, hair tubes; white choker, green kimono, side cape, green cape, cleavage, large breasts, long sleeves, purple obi, legs"}, {"id": "roster_050", "name": "衛_v1.0", "work": "シスタープリンセス", "lora": "キャラ_シスタープリンセス_衛_v1.0.safetensors", "trigger": "in the style of nagano mamoru.", "tags": ""}, {"id": "roster_051", "name": "アーニャ", "work": "スパイファミリー", "lora": "キャラ_スパイファミリー_アーニャ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_052", "name": "ベッキー", "work": "スパイファミリー", "lora": "キャラ_スパイファミリー_ベッキー.safetensors", "trigger": "Becky", "tags": ""}, {"id": "roster_053", "name": "ヨル", "work": "スパイファミリー", "lora": "キャラ_スパイファミリー_ヨル.safetensors", "trigger": "", "tags": ""}, {"id": "roster_054", "name": "星空育代_v1", "work": "スマイルプリキュア", "lora": "キャラ_スマイルプリキュア_星空育代_v1.safetensors", "trigger": "", "tags": ""}, {"id": "roster_055", "name": "キャラセット", "work": "ダンダダン", "lora": "キャラ_ダンダダン_キャラセット.safetensors", "trigger": "mai_dandd", "tags": "mai_momodd, short_hair, brown_hair, earrings, hairclip, school_uniform, red_bowtie, cardigan, pink_sweater, long_sleeves, pleated_skirt, blue_skirt, white_socks, loafers; mai_dandd, mai_airadd, short_hair, pink_hair, pink_eyes, school_uniform, jacket, bowtie, skirt; mai_dandd"}, {"id": "roster_056", "name": "佐々木千枝", "work": "デレマス", "lora": "キャラ_デレマス_佐々木千枝.safetensors", "trigger": "sasaki chie", "tags": ""}, {"id": "roster_057", "name": "櫻井桃華", "work": "デレマス", "lora": "キャラ_デレマス_櫻井桃華.safetensors", "trigger": "Sakurai Momoka(THE IDOLM@STER CINDERELLA GIRLS)", "tags": "blonde hair, medium hair, green eyes"}, {"id": "roster_058", "name": "渋谷凛", "work": "デレマス", "lora": "キャラ_デレマス_渋谷凛.safetensors", "trigger": "rinchans", "tags": "long hair, brown hair, green eyes"}, {"id": "roster_059", "name": "白坂小梅", "work": "デレマス", "lora": "キャラ_デレマス_白坂小梅.safetensors", "trigger": "Koume", "tags": "1girl, solo, brown hair, long hair, twintails, breasts, blue eyes, ahoge, ; school uniform, pleated skirt, red blazer, jacket, Yellow ribbon, frills, ; glasses"}, {"id": "roster_060", "name": "福山舞", "work": "デレマス", "lora": "キャラ_デレマス_福山舞.safetensors", "trigger": "fukuyama mai", "tags": ""}, {"id": "roster_061", "name": "高垣楓", "work": "デレマス", "lora": "キャラ_デレマス_高垣楓.safetensors", "trigger": "takagaki kaede", "tags": "Kaede has short but voluminous, muted olive green hair that curves to frame her face, with bangs over her forehead. She has heterochromia with one teal eye and one blue eye, and a mole under the right eye."}, {"id": "roster_062", "name": "ブルマ_クラシック", "work": "ドラゴンボール", "lora": "キャラ_ドラゴンボール_ブルマ_クラシック.safetensors", "trigger": "bulma", "tags": ""}, {"id": "roster_063", "name": "人造人間18号", "work": "ドラゴンボール", "lora": "キャラ_ドラゴンボール_人造人間18号.safetensors", "trigger": "", "tags": ""}, {"id": "roster_064", "name": "田辺優香", "work": "ネトラレ", "lora": "キャラ_ネトラレ_田辺優香.safetensors", "trigger": "mai_yukatanabe", "tags": "mature_female, long_hair, black_hair, brown_eyes, pink_lips, pink_shirt, blue_skirt"}, {"id": "roster_065", "name": "伊織凛子", "work": "ビルドファイターズ", "lora": "キャラ_ビルドファイターズ_伊織凛子.safetensors", "trigger": "", "tags": ""}, {"id": "roster_066", "name": "ぺこママ", "work": "ホロライブ", "lora": "キャラ_ホロライブ_ぺこママ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_067", "name": "ラプラス・ダークネス", "work": "ホロライブ", "lora": "キャラ_ホロライブ_ラプラス・ダークネス.safetensors", "trigger": "la+_darknesss_(casual)", "tags": "demon horns, choker, necktie, pointy ears, crescent hair ornament, short hair, black nails, nail polish, black jacket, plaid skirt, collared shirt, cross hair ornament, streaked hair, cropped shirt, navel, miniskirt, buckle, thigh boots, lace-up_boots"}, {"id": "roster_068", "name": "アキラ", "work": "ボーイッシュ彼女がかわいすぎる", "lora": "キャラ_ボーイッシュ彼女がかわいすぎる_アキラ.safetensors", "trigger": "akiraxd", "tags": ""}, {"id": "roster_069", "name": "東響子", "work": "ヨゴレタカノジョ", "lora": "キャラ_ヨゴレタカノジョ_東響子.safetensors", "trigger": "mai_kyoukooyk", "tags": "long_hair, high_ponytail, red_hair, yellow_eyes, large_breasts, hair_scrunchie, turtleneck, ribbed_sweater, yellow_sweater, black_skirt, layered_skirt, miniskirt, pantyhose, loafers"}, {"id": "roster_070", "name": "姉ヶ崎寧々", "work": "ラブプラス", "lora": "キャラ_ラブプラス_姉ヶ崎寧々.safetensors", "trigger": "nene", "tags": "brown hair, brown eyes, ; n_b_clothes, long_sleeves, blue serafuku, neckerchief, pleated skirt, black_pantyhose, loafers, ; n_s_clothes, white shirt, short_sleeves, blue neckerchief, pleated skirt, white socks, loafers, ; n_c_clothes, milky white cardigan, neckerchief"}, {"id": "roster_071", "name": "小早川凛子", "work": "ラブプラス", "lora": "キャラ_ラブプラス_小早川凛子.safetensors", "trigger": "k_rinko", "tags": "black hair, ; r_b_clothes, blue serafuku, neckerchief, pleated skirt, blue socks, loafers, ; r_s_clothes, white shirt, short_sleeves, blue neckerchief, pleated skirt, sneakers, ; r_c_clothes, milky white cardigan, neckerchief, pleated skirt, blue socks, loafers"}, {"id": "roster_072", "name": "モリガン", "work": "ヴァンパイア", "lora": "キャラ_ヴァンパイア_モリガン.safetensors", "trigger": "Morrigan_Aensland", "tags": ""}, {"id": "roster_073", "name": "リリス", "work": "ヴァンパイア", "lora": "キャラ_ヴァンパイア_リリス.safetensors", "trigger": "Lilith", "tags": "Main Outfit"}, {"id": "roster_074", "name": "ミノリ", "work": "催眠NTRカノジョ", "lora": "キャラ_催眠NTRカノジョ_ミノリ.safetensors", "trigger": "sntrminori", "tags": "; greyscale, ; multicolored hair, purple hair, purple eyes, long hair, swept bangs, ahoge, large breasts, ; brown sweater, long sleeves, sleeves past wrists, collared shirt, plaid bowtie, red bowtie, miniskirt, pleated skirt, thighhighs, ; long hair, swept bangs, ahoge"}, {"id": "roster_075", "name": "キャラセット", "work": "催眠性指導", "lora": "キャラ_催眠性指導_キャラセット.safetensors", "trigger": "mai_saisei", "tags": "mai_yuiss, short_hair, red_hair, red_eyes, hairclip, school_uniform, red_bowtie, black_jacket, black_skirt, black_thighhighs, loafers; mai_saisei, mai_natsumiss, mature_female, very_long_hair, ponytail, red_hair, red_eyes, yellow_shirt, black_apron, jeans, slippers; mai_saisei"}, {"id": "roster_076", "name": "倉敷玲奈", "work": "催眠性指導", "lora": "キャラ_催眠性指導_倉敷玲奈.safetensors", "trigger": "", "tags": ""}, {"id": "roster_077", "name": "キャラセット", "work": "僕にセフレが出来た理由", "lora": "キャラ_僕にセフレが出来た理由_キャラセット.safetensors", "trigger": "mai_bsdr", "tags": "mai_hitomibs, long_hair, sidelocks, side_ponytail, purple_hair, pink_eyes, huge_breasts, lips, hair_over_shoulder, white_scrunchie, turtleneck_sweater, white_sweater, jeans, high_heels; mai_bsdr, mai_sakibs, long_hair, blonde_hair, yellow_eyes, lips, school_uniform"}, {"id": "roster_078", "name": "柚月風美華（SDXL用）", "work": "僕のエロ痴乳ハーレム", "lora": "キャラ_僕のエロ痴乳ハーレム_柚月風美華（SDXL用）.safetensors", "trigger": "sdxl-yuzuki-yumika", "tags": ""}, {"id": "roster_079", "name": "山田杏奈_JN作", "work": "僕ヤバ", "lora": "キャラ_僕ヤバ_山田杏奈_JN作.safetensors", "trigger": "", "tags": ""}, {"id": "roster_080", "name": "山田杏奈_v2.0", "work": "僕ヤバ", "lora": "キャラ_僕ヤバ_山田杏奈_v2.0.safetensors", "trigger": "yamada anna", "tags": "1girl, solo, long hair, bangs, black hair, brown eyes, large breasts, school uniform, white shirt, dress shirt, collared shirt, breast pocket, shirt tucked in, long sleeves, sleeves rolled up, pleated skirt, blue skirt, socks, shoes, sneakers; yamada anna, 1girl, solo, long hair"}, {"id": "roster_081", "name": "夢子", "work": "夏妻", "lora": "キャラ_夏妻_夢子.safetensors", "trigger": "mai_yumikosw", "tags": "short_hair, brown_hair, brown_eyes, large_breasts"}, {"id": "roster_082", "name": "宇崎月", "work": "宇崎ちゃん", "lora": "キャラ_宇崎ちゃん_宇崎月.safetensors", "trigger": "", "tags": ""}, {"id": "roster_083", "name": "奈津子", "work": "家庭内NTR", "lora": "キャラ_家庭内NTR_奈津子.safetensors", "trigger": "", "tags": ""}, {"id": "roster_084", "name": "春子", "work": "家庭内NTR", "lora": "キャラ_家庭内NTR_春子.safetensors", "trigger": "", "tags": ""}, {"id": "roster_085", "name": "今村", "work": "寝取られてきて、いいですよ。", "lora": "キャラ_寝取られてきて、いいですよ。_今村.safetensors", "trigger": "", "tags": ""}, {"id": "roster_086", "name": "サエ＆エミ", "work": "巨乳妻OVA", "lora": "キャラ_巨乳妻OVA_サエ＆エミ.safetensors", "trigger": "mai_kfbot", "tags": "mai_saekbf, long_hair, black_hair, hair_between_eyes, brown_eyes, large_breasts, necklace, black_shirt, pants, high_heels; mai_kfbot, mai_emikbf, short_hair, brown_hair, hair_between_eyes, yellow_eyes, necklace, yellow_shirt, blue_miniskirt, high_heels"}, {"id": "roster_087", "name": "岩下幸恵", "work": "愛妻 同意の上、寝取られ", "lora": "キャラ_愛妻 同意の上、寝取られ_岩下幸恵.safetensors", "trigger": "Yukie Iwashita", "tags": "collared shirt, skirt"}, {"id": "roster_088", "name": "斎藤ミヤコ_v1", "work": "推しの子", "lora": "キャラ_推しの子_斎藤ミヤコ_v1.safetensors", "trigger": "miyakosaitouonk", "tags": "solo, 1girl, long hair, brown hair, brown eyes; white jacket, short dress, red dress, bare legs, pumps, white footwear"}, {"id": "roster_089", "name": "斎藤ミヤコ_別版", "work": "推しの子", "lora": "キャラ_推しの子_斎藤ミヤコ_別版.safetensors", "trigger": "KJOmiyako", "tags": "peach hair, red eyes, swept bangs, asymmetrical bangs"}, {"id": "roster_090", "name": "黒川あかね_v1.0", "work": "推しの子", "lora": "キャラ_推しの子_黒川あかね_v1.0.safetensors", "trigger": "akane", "tags": "short hair, bangs, blue eyes, blue hair, white shirt, multicolored hair; Optional tags: anime style, anime coloring, anime screencap; Optional Artstyle tags: (flat color:1.2), (no lineart:1), (no outline:1), (flat vector:1), (no gradient:1.3)"}, {"id": "roster_091", "name": "アイちゃん", "work": "月曜日のたわわ", "lora": "キャラ_月曜日のたわわ_アイちゃん.safetensors", "trigger": "peakychu-chan", "tags": "blonde hair, black eyes, blunt bangs, animal ears, tail, long hair, floppy ears"}, {"id": "roster_092", "name": "ロクサーヌ", "work": "異世界迷宮", "lora": "キャラ_異世界迷宮_ロクサーヌ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_093", "name": "ロクサーヌ＆シェリー", "work": "異世界迷宮", "lora": "キャラ_異世界迷宮_ロクサーヌ＆シェリー.safetensors", "trigger": "mai_hlaw", "tags": "mai_roxannehl, dog_girl, hair_flaps, blonde_hair, brown_eyes, hair_between_eyes, large_breasts, floppy_ears, dog_tail, black_headband, black_collar, bare_shoulders, shoulder_cutout, o-ring, detached_sleeves, green_pants, sandals; mai_hlaw, mai_sherryhl, twintails, purple_hair"}, {"id": "roster_094", "name": "カオル", "work": "盗まれた妻", "lora": "キャラ_盗まれた妻_カオル.safetensors", "trigger": "ka0ru", "tags": "mature female, green eyes, black hair, low ponytail, parted bangs, mole under eye, ; beige shirt, red apron, blue pants"}, {"id": "roster_095", "name": "乾紗寿叶_v1", "work": "着せ恋", "lora": "キャラ_着せ恋_乾紗寿叶_v1.safetensors", "trigger": "sajuna inui", "tags": "inui sajuna, long hair, bangs, hair ornament, hair between eyes, pink hair, hair flower, pink eyes, two side up, crossed bangs, black flower, black rose, mature female, small breasts, anime screencap; shirt, bow, white shirt, short sleeves, serafuku, sailor collar, yellow bow"}, {"id": "roster_096", "name": "喜多川海夢_v1.2", "work": "着せ恋", "lora": "キャラ_着せ恋_喜多川海夢_v1.2.safetensors", "trigger": "kitagawa_marin", "tags": "blonde hair; long hair; red eyes"}, {"id": "roster_097", "name": "喜多川海夢_v2", "work": "着せ恋", "lora": "キャラ_着せ恋_喜多川海夢_v2.safetensors", "trigger": "Malebolgia", "tags": "Carmin"}, {"id": "roster_098", "name": "喜多川海夢_wifu版_v5", "work": "着せ恋", "lora": "キャラ_着せ恋_喜多川海夢_wifu版_v5.safetensors", "trigger": "", "tags": ""}, {"id": "roster_099", "name": "カスミ", "work": "種付けおじさんとNTR人妻", "lora": "キャラ_種付けおじさんとNTR人妻_カスミ.safetensors", "trigger": "", "tags": ""}, {"id": "roster_100", "name": "葉月", "work": "種付けおじさんとNTR人妻", "lora": "キャラ_種付けおじさんとNTR人妻_葉月.safetensors", "trigger": "Hazuki Tanetsuke NTR", "tags": "HazukiTanetsukeNTR, Hazuki_Tanetsuke_NTR, ; brown hair, green eyes, hair between eyes, bangs, hairband, black ribbon, (hair_ribbon), pink cardigan, neck ribbon, collared shirt, long sleeves, pleated skirt, miniskirt, black skirt, plaid skirt"}, {"id": "roster_101", "name": "ミサ姉", "work": "絶対純白♡魔法少女", "lora": "キャラ_絶対純白♡魔法少女_ミサ姉.safetensors", "trigger": "misa1n1e1e1_ilxl", "tags": ""}, {"id": "roster_102", "name": "飛鳥瑠衣", "work": "絶対純白♡魔法少女", "lora": "キャラ_絶対純白♡魔法少女_飛鳥瑠衣.safetensors", "trigger": "ra1t6_ru1_a2uk6_ilxl", "tags": ""}, {"id": "roster_103", "name": "フェルン_v1", "work": "葬送のフリーレン", "lora": "キャラ_葬送のフリーレン_フェルン_v1.safetensors", "trigger": "fernv1", "tags": "fern_outfit"}, {"id": "roster_104", "name": "和栗薫子", "work": "薫る花は凛と咲く", "lora": "キャラ_薫る花は凛と咲く_和栗薫子.safetensors", "trigger": "", "tags": ""}, {"id": "roster_105", "name": "シズク＆ナツミ", "work": "装煌聖姫イースフィア", "lora": "キャラ_装煌聖姫イースフィア_シズク＆ナツミ.safetensors", "trigger": "mai_ssy", "tags": "mai_shizukusy, long_hair, blonde_hair, blue_eyes, large_breasts, leotard, elbow_gloves, white_thighhighs; mai_ssy, mai_natsumisy, twintails, grey_hai, yellow_eyes, medium_breasts, leotard, gloves, navel_cutout, boots"}, {"id": "roster_106", "name": "栗花落カナヲ", "work": "鬼滅の刃", "lora": "キャラ_鬼滅の刃_栗花落カナヲ.safetensors", "trigger": "black hair", "tags": "purple eyes, side ponytail, long hair, butterfly hair ornament, blunt bangs, ; purple jacket, long sleeves, pleated skirt, white belt, lace-up boots, white footwear, knee boots, ; purple jacket, long sleeves, pleated skirt, white belt, lace-up boots, white footwear, knee boots"}, {"id": "roster_107", "name": "胡蝶しのぶ_v4", "work": "鬼滅の刃", "lora": "キャラ_鬼滅の刃_胡蝶しのぶ_v4.safetensors", "trigger": "shinobu kochou \\(ds\\)", "tags": "multicolored hair, black hair, purple hair, short hair, purple eyes, no pupils, hair ornament, butterfly hair ornament, kimono, belt, buckle, butterfly print, japanese clothes, hashira uniform, heels, large breasts, 1girl, solo"}, {"id": "roster_108", "name": "アカツキ", "work": "ログ・ホライズン", "lora": "Akatsuki.safetensors", "trigger": "akatsuki_cnr", "tags": "purple eyes, purple hair, very long hair, ponytail"}, {"id": "roster_109", "name": "脇坂カスミ", "work": "My Sister Is My Wife", "lora": "Kasumi_Wakisaka.safetensors", "trigger": "wakisaka_cnr", "tags": "long hair, large breasts, mature female, lipstick"}, {"id": "roster_110", "name": "Malfoid", "work": "ハリー・ポッター", "lora": "Malfoid.safetensors", "trigger": "m4lf01d39_cnr", "tags": "long hair, green eyes, small breasts"}, {"id": "roster_111", "name": "マナコ", "work": "モンスター娘のいる日常", "lora": "Manako.safetensors", "trigger": "manako_cnr", "tags": "small breasts, monster girl, blunt bangs, purple eyes, purple hair, short hair, cyclops"}, {"id": "roster_112", "name": "成瀬ミキ", "work": "Tonari To Tonari No Oneechan", "lora": "Miki_Naruse.safetensors", "trigger": "naruse_cnr", "tags": "long hair, low ponytail, sidelocks, mature female, large breasts"}, {"id": "roster_113", "name": "ミオ", "work": "月が導く異世界道中", "lora": "MioCnn.safetensors", "trigger": "Mio/Cnn", "tags": "short hair, blunt bangs, black hair, yellow eyes, hairband, butterfly hair ornament"}, {"id": "roster_114", "name": "大畑ジュリア", "work": "Kuro Gal a La Carte", "lora": "Ohata_Juria.safetensors", "trigger": "juria_cnr", "tags": "long hair, dark-skinned female, pink hair, mole under mouth, kogal, large breasts, gyaru, wavy hair, grey eyes"}, {"id": "roster_115", "name": "乾心寿", "work": "着せ恋", "lora": "SonoBisqueDoll_InuiShinju_IlluXL.safetensors", "trigger": "", "tags": "long hair, hair between eyes, pink hair, multicolored eyes"}, {"id": "roster_116", "name": "メドゥーサ", "work": "Fate", "lora": "Medusa illustxl.safetensors", "trigger": "medusa (fate)", "tags": "medusa (rider) (fate), purple hair, forehead mark, very long hair, purple eyes"}, {"id": "roster_117", "name": "高木さん", "work": "からかい上手の高木さん", "lora": "TakagiSanIL.safetensors", "trigger": "imtdtakagi", "tags": "brown hair, long hair, brown eyes, forehead"}, {"id": "roster_118", "name": "黄瀬ちはる", "work": "スマイルプリキュア", "lora": "precure_kise_chiharu_illuV1.safetensors", "trigger": "pcech1haru", "tags": "brown hair, medium hair, brown eyes"}, {"id": "roster_119", "name": "三条リナ", "work": "Kuro Gal a La Carte", "lora": "Sanjo_Rina_r1.safetensors", "trigger": "rina_cnr", "tags": "blonde hair, short hair, dark-skinned female, gyaru, purple eyes, hair over one eye, large breasts"}, {"id": "roster_120", "name": "モリガン（IL版）", "work": "ヴァンパイア", "lora": "Morrigan_Aensland_ILXL.safetensors", "trigger": "morrigan aensland", "tags": ""}, {"id": "roster_121", "name": "アルベド", "work": "オーバーロード", "lora": "Overlord_Albedo_IlluXL.safetensors", "trigger": "4lb3d0", "tags": "long hair, black hair, yellow eyes, slit pupils, horns, black wings, large breasts"}, {"id": "roster_122", "name": "新条アカネ", "work": "SSSS.GRIDMAN", "lora": "SSSSGridman_ShinjouAkane_IlluXL.safetensors", "trigger": "ilshinjouakane", "tags": "shinjou akane, short hair, large breasts"}, {"id": "roster_123", "name": "宝多六花", "work": "SSSS.GRIDMAN", "lora": "SSSSGridman_TakaradaRikka_IlluXL.safetensors", "trigger": "takaradarikka", "tags": "takarada rikka, long hair, blue hair, blue eyes"}, {"id": "roster_124", "name": "桐ヶ谷直葉", "work": "SAO", "lora": "SwordArtOnline_KirigayaSuguha_IlluXL.safetensors", "trigger": "saokirigaya", "tags": "kirigaya suguha, black hair, short hair, green eyes, hairclip"}, {"id": "roster_125", "name": "本堂芹香", "work": "灰原くんの強くて青春ニューゲーム", "lora": "serikaV2.safetensors", "trigger": "serika hondou", "tags": "long hair, blonde hair, grey eyes, mature female, medium breasts"}, {"id": "roster_126", "name": "リムル（女体化）", "work": "転生したらスライムだった件", "lora": "rimuru_female_ILXL-10_v2.safetensors", "trigger": "rimuru tempest", "tags": "female, long hair, blue hair, yellow eyes"}, {"id": "roster_127", "name": "セントルイス", "work": "アズールレーン", "lora": "St_Louis_Luxurious_Wheels_ILXL.safetensors", "trigger": "st. louis (azur lane)", "tags": "large breasts, blue hair, ahoge, long hair, side ponytail, purple eyes"}, {"id": "roster_128", "name": "Rupee", "work": "NIKKE", "lora": "Rupee_(Clothing)_ILXL.safetensors", "trigger": "Rupee_Nikke", "tags": ""}, {"id": "roster_129", "name": "種崎カオリ", "work": "Shinjiro", "lora": "shinjiro_v2.safetensors", "trigger": "", "tags": "tanesaki kaori, mature female"}];
+// ===== 組み込みLoRAキャラ（女性・自作7枠のみ） =====
+// 残すのはミュウ／詩織／優子／彩花／りいな／綾美／水瀬秋子の7枠だけ（それ以外の組み込み女性LoRAキャラは削除済み）。
+// ミュウ・詩織は従来どおり専用処理（PEOPLE／FIXED_POST／SHIORI_POST等）で扱い、このロスターには残り5枠を持つ。
+// 各枠は後日キャラLoRAを差し込めるよう { id, name, work, lora, trigger, tags, thumb } で統一し、
+// 未設定の項目は空文字（プレースホルダ）にする。LoRAを読み込むときは lora／trigger／tags／thumb を埋めるだけでよい。
+const BUILTIN_ROSTER = [
+{ id: "yuko", name: "優子", work: "オリジナル", lora: "", trigger: "yuk0p1nk", tags: "mature female, pink hair, long hair, wavy hair, dark hair roots, sharp eyes, slim, slender, small breasts, narrow waist, long legs", thumb: "assets/yuko.jpg" },
+{ id: "ayaka", name: "彩花", work: "オリジナル", lora: "", trigger: "ay4k47", tags: "mature female, black hair, low ponytail, blue eyes, rimless glasses, voluptuous, plump, huge breasts, sagging breasts, narrow waist, soft belly, wide hips, thick thighs", thumb: "assets/ayaka.jpg" },
+{ id: "riina", name: "りいな", work: "オリジナル", lora: "", trigger: "", tags: "", thumb: "assets/riina.jpg" },
+{ id: "ayami", name: "綾美", work: "義父と同居", lora: "", trigger: "", tags: "", thumb: "assets/ayami.jpg" },
+{ id: "roster_008", name: "水瀬秋子", work: "秋子さんといっしょ", lora: "キャラ_Kanon_水瀬秋子.safetensors", trigger: "akiko-mitarashi", tags: "purple hair, long hair, hair intakes, bangs, hair between eyes, single braid, blue eyes, large breasts, mature female", thumb: "assets/f008.jpg" }
+];
 BUILTIN_ROSTER.forEach(c => { c.desc = c.work; });
+// 7枠すべての差し込み用スロット定義（ミュウ・詩織は設定済みデータを保持し、ロスター5枠と連結する）
+const LORA_CHARA_SLOTS = [
+{ id: "myu", name: "ミュウ", work: "オリジナル", lora: "キャラ_オリジナル_ミュウ_v3.safetensors", trigger: "myu0r1g", tags: "short layered bob hair, golden blonde hair, brown eyes, dark skin, golden brown skin, (even skin tone:1.3), (large breasts:1.15), narrow waist, (long legs:1.25), wedding ring, ring on left ring finger", thumb: "assets/nav-myu.jpg" },
+{ id: "shiori", name: "詩織", work: "オリジナル", lora: "キャラ_オリジナル_詩織_v2.safetensors", trigger: "shiori_original", tags: "long hair, wavy hair, dark brown hair, blue eyes, droopy eyes, wedding ring, silver ring on left ring finger", thumb: "assets/nav-shiori.jpg" }
+].concat(BUILTIN_ROSTER);
 const BUILTIN_ROSTER_MAP = {};
 BUILTIN_ROSTER.forEach(c => { BUILTIN_ROSTER_MAP[c.id] = c; });
 // サムネイル画像がある組み込みキャラ（assets/内の240×240 JPEG・LoRA生成サムネイル）。ないキャラは頭文字表示のまま。
-const ROSTER_THUMBS = {
-roster_001: "assets/f001.jpg",
-roster_002: "assets/f002.jpg",
-roster_003: "assets/f003.jpg",
-roster_004: "assets/f004.jpg",
-roster_005: "assets/f005.jpg",
-roster_007: "assets/f007.jpg",
-roster_008: "assets/f008.jpg",
-roster_009: "assets/f009.jpg",
-roster_010: "assets/f010.jpg",
-roster_011: "assets/f011.jpg",
-roster_013: "assets/f013.jpg",
-roster_014: "assets/f014.jpg",
-roster_015: "assets/f015.jpg",
-roster_016: "assets/f016.jpg",
-roster_017: "assets/f017.jpg",
-roster_018: "assets/f018.jpg",
-roster_019: "assets/f019.jpg",
-roster_020: "assets/f020.jpg",
-roster_021: "assets/f021.jpg",
-roster_022: "assets/f022.jpg",
-roster_023: "assets/f023.jpg",
-roster_024: "assets/f024.jpg",
-roster_025: "assets/f025.jpg",
-roster_026: "assets/f026.jpg",
-roster_027: "assets/f027.jpg",
-roster_028: "assets/f028.jpg",
-roster_029: "assets/f029.jpg",
-roster_030: "assets/f030.jpg",
-roster_031: "assets/f031.jpg",
-roster_032: "assets/f032.jpg",
-roster_033: "assets/f033.jpg",
-roster_034: "assets/f034.jpg",
-roster_035: "assets/f035.jpg",
-roster_036: "assets/f036.jpg",
-roster_037: "assets/f037.jpg",
-roster_038: "assets/f038.jpg",
-roster_039: "assets/f039.jpg",
-roster_040: "assets/f040.jpg",
-roster_041: "assets/f041.jpg",
-roster_042: "assets/f042.jpg",
-roster_043: "assets/f043.jpg",
-roster_044: "assets/f044.jpg",
-roster_045: "assets/f045.jpg",
-roster_046: "assets/f046.jpg",
-roster_047: "assets/f047.jpg",
-roster_048: "assets/f048.jpg",
-roster_049: "assets/f049.jpg",
-roster_050: "assets/f050.jpg",
-roster_053: "assets/f053.jpg",
-roster_054: "assets/f054.jpg",
-roster_055: "assets/f055.jpg",
-roster_056: "assets/f056.jpg",
-roster_057: "assets/f057.jpg",
-roster_058: "assets/f058.jpg",
-roster_059: "assets/f059.jpg",
-roster_060: "assets/f060.jpg",
-roster_061: "assets/f061.jpg",
-roster_062: "assets/f062.jpg",
-roster_063: "assets/f063.jpg",
-roster_064: "assets/f064.jpg",
-roster_065: "assets/f065.jpg",
-roster_066: "assets/f066.jpg",
-roster_067: "assets/f067.jpg",
-roster_068: "assets/f068.jpg",
-roster_069: "assets/f069.jpg",
-roster_070: "assets/f070.jpg",
-roster_071: "assets/f071.jpg",
-roster_072: "assets/f072.jpg",
-roster_073: "assets/f073.jpg",
-roster_074: "assets/f074.jpg",
-roster_075: "assets/f075.jpg",
-roster_076: "assets/f076.jpg",
-roster_077: "assets/f077.jpg",
-roster_078: "assets/f078.jpg",
-roster_081: "assets/f081.jpg",
-roster_082: "assets/f082.jpg",
-roster_083: "assets/f083.jpg",
-roster_084: "assets/f084.jpg",
-roster_085: "assets/f085.jpg",
-roster_086: "assets/f086.jpg",
-roster_087: "assets/f087.jpg",
-roster_088: "assets/f088.jpg",
-roster_089: "assets/f089.jpg",
-roster_090: "assets/f090.jpg",
-roster_091: "assets/f091.jpg",
-roster_092: "assets/f092.jpg",
-roster_093: "assets/f093.jpg",
-roster_094: "assets/f094.jpg",
-roster_095: "assets/f095.jpg",
-roster_096: "assets/f096.jpg",
-roster_097: "assets/f097.jpg",
-roster_098: "assets/f098.jpg",
-roster_099: "assets/f099.jpg",
-roster_100: "assets/f100.jpg",
-roster_101: "assets/f101.jpg",
-roster_102: "assets/f102.jpg",
-roster_103: "assets/f103.jpg",
-roster_104: "assets/f104.jpg",
-roster_105: "assets/f105.jpg",
-roster_106: "assets/f106.jpg",
-roster_107: "assets/f107.jpg",
-roster_108: "assets/f108.jpg",
-roster_109: "assets/f109.jpg",
-roster_110: "assets/f110.jpg",
-roster_111: "assets/f111.jpg",
-roster_112: "assets/f112.jpg",
-roster_113: "assets/f113.jpg",
-roster_114: "assets/f114.jpg",
-roster_115: "assets/f115.jpg",
-roster_116: "assets/f116.jpg",
-roster_117: "assets/f117.jpg",
-roster_118: "assets/f118.jpg",
-roster_119: "assets/f119.jpg",
-roster_120: "assets/f120.jpg",
-roster_121: "assets/f121.jpg",
-roster_122: "assets/f122.jpg",
-roster_123: "assets/f123.jpg",
-roster_124: "assets/f124.jpg",
-roster_125: "assets/f125.jpg",
-roster_126: "assets/f126.jpg",
-roster_127: "assets/f127.jpg",
-roster_128: "assets/f128.jpg",
-roster_129: "assets/f129.jpg"
-};
+const ROSTER_THUMBS = {};
+BUILTIN_ROSTER.forEach(c => { if (c.thumb) ROSTER_THUMBS[c.id] = c.thumb; });
 function rosterById(id) { return BUILTIN_ROSTER_MAP[id] || null; }
 // 組み込みLoRAキャラとカスタムキャラを同じ形で引く（選択・固定タグ・領域分離・LoRAメモ等の共通処理用）
 function extraCharById(id) { return rosterById(id) || customCharById(id); }
 function customCharById(id) { for (let i = 0; i < customChars.length; i++) { if (customChars[i].id === id) return customChars[i]; } return null; }
-function realChars() { return selectedChars.filter(c => c !== "none"); }
+function realChars() { return selectedChars.filter(c => c !== "none" && c !== "new"); }
+function isNewChar() { return selectedChars.length === 1 && selectedChars[0] === "new"; }
 function isMulti() { return realChars().length >= 2; }
 function isBgOnly() { return peopleMode !== "solo_m" && selectedChars.length === 1 && selectedChars[0] === "none"; }
 function nameFor(id) {
 if (id === "myu") return "ミュウ";
 if (id === "shiori") return "詩織";
 if (id === "none") return "なし";
+if (id === "new") return "新規作成";
 const c = extraCharById(id);
 return c ? c.name : id;
 }
@@ -751,37 +673,36 @@ solo: "(solo:1.3), 1girl",
 duo_m: "1girl, 1boy",
 duo_f: "2girls"
 };
-const ANIMA_NEG_CORE = "score_1, score_2, score_3, worst quality, low quality, blurry, bad anatomy, bad hands, extra fingers, missing fingers, deformed, text, watermark";
-const NEG_BASE_GENERIC = ANIMA_NEG_CORE + ", censored, multiple views";
-// 背景のみモード用：画質系の一般ネガティブだけを残す（人物・人体系は入れない）
-const NEG_BG_ONLY = "score_1, score_2, score_3, worst quality, low quality, lowres, blurry, text, watermark, logo, signature";
-// カスタムキャラ用：特定キャラの特徴を消してしまう語を含まない汎用ベース
-const NEG_CUSTOM_LITE = ANIMA_NEG_CORE + ", censored, multiple views";
-const NEG_CUSTOM_FULL = ANIMA_NEG_CORE + ", lowres, logo, signature, censored, mosaic censoring, bar censor, multiple views, character sheet";
+// 共通ネガティブ（2026-11-29 クレイ確定・全キャラクター共通）
+// 「英語ネガティブ」の土台はこの文字列そのもの。キャラ別・人数別のタグを自動で後ろに足すことはしない。
+// 追加されるのは、利用者が「貼る」で貼った分・各部屋から取り込んだ分と、
+// ネガティブ設定でONにした分（初期状態はOFF）だけ。
+const ANIMA_NEG_CORE = "worst quality, low quality, score_1, score_2, score_3, artist name, blurry, jpeg artifacts, chromatic aberration, lowres, signature, watermark, text, sepia, bad hands, extra fingers, missing fingers, multiple views, split screen, duplicate, ring on right hand";
 // 詩織の人数ブロック（専用LoRAはないのでトリガーワードなし）
 const PEOPLE_SHIORI = {
 solo: "(solo:1.3), 1girl",
 duo_m: "1girl, 1boy",
 duo_f: "2girls"
 };
-// ミュウ＋詩織の同時選択用：2人分のトリガーと人数タグをまとめる
+// ミュウ＋詩織の同時選択用：人数タグをまとめる（トリガーは各キャラ固定ブロック側に入る）
 const PEOPLE_MULTI = {
-duo_f: "myu0r1g, shiori_original, 2girls, gyaru",
-duo_m: "myu0r1g, shiori_original, 2girls, 1boy, gyaru"
+duo_f: "2girls, gyaru",
+duo_m: "2girls, 1boy, gyaru"
 };
 // ソロ（男）：女性キャラなしで男性だけを出すモードの土台タグ
 const PEOPLE_SOLO_M = "(solo:1.3), 1boy, adult man, mature male";
-const PEOPLE_NEG_SOLO_M = "2girls, multiple girls, split screen, duplicate, clone, 1girl, female, girl, woman";
 function peopleTags() {
 if (peopleMode === "solo_m") return PEOPLE_SOLO_M;
 if (isBgOnly()) return "scenery, no humans";
+if (isNewChar()) return peopleMode === "solo" ? "1girl, solo" : PEOPLE_GENERIC[peopleMode];
 const reals = realChars();
 if (reals.length === 1) {
 const id = reals[0];
 if (id === "myu") return PEOPLE[peopleMode];
 if (id === "shiori") return PEOPLE_SHIORI[peopleMode];
-// カスタムキャラ単体：トリガーをキャラブロックの先頭に置く
-const t = triggerFor(id);
+// 固定プロンプト指定のキャラはトリガーがキャラ固定ブロック側に入るので、人数側には足さない。
+// それ以外のキャラ単体：トリガーを人数側の先頭に置く（従来どおり）
+const t = FIXED_PROMPTS[id] ? "" : triggerFor(id);
 const base = peopleMode === "solo" ? "(solo:1.3), 1girl"
 : peopleMode === "duo_m" ? "1girl, 1boy"
 : "2girls";
@@ -789,7 +710,7 @@ return (t ? t + ", " : "") + base;
 }
 if (reals.length >= 2) {
 if (reals.length === 2 && hasMyu() && hasShiori()) return peopleMode === "duo_m" ? PEOPLE_MULTI.duo_m : PEOPLE_MULTI.duo_f;
-const trigs = reals.map(triggerFor).filter(Boolean);
+const trigs = reals.filter(id => !FIXED_PROMPTS[id]).map(triggerFor).filter(Boolean);
 const counts = peopleMode === "duo_m"
 ? reals.length + "girls, 1boy"
 : reals.length + "girls";
@@ -797,37 +718,24 @@ return (trigs.length ? trigs.join(", ") + ", " : "") + counts + (hasMyu() ? ", g
 }
 return PEOPLE_GENERIC[peopleMode];
 }
-function peopleNeg() {
-if (peopleMode === "solo_m") return PEOPLE_NEG_SOLO_M;
-if (isBgOnly()) return "";
-if (isMulti()) return peopleMode === "duo_m"
-? "3girls, 2boys, multiple boys, split screen, duplicate, clone, twins"
-: "1boy, 3girls, split screen, duplicate, clone, twins";
-return PEOPLE_NEG[peopleMode];
-}
-// 男性キャラのプリセット（男性タグ欄に入る土台。女性の固定ブロックとは別に持つ。欄の中で編集可）
-const ORE_TAGS = "adult man, mature male, black hair, short hair, brown eyes, tall, broad shoulders";
-// ===== 男性LoRAキャラ（全13件）：女性の組み込みキャラと同じ扱い =====
-// 各要素：id / name=キャラ名 / lora=ファイル名 / trigger=トリガーワード / tags=キャラ専用の固定タグ
-// カードを選ぶと「トリガー＋固定タグ」が相手タグ欄に入り、使用LoRAメモにファイル名とトリガーが併記される。
-const MALE_ROSTER = [
-{ id: "male_raikage", name: "四代目雷影", lora: "キャラ_NARUTO_四代目雷影.safetensors", trigger: "fourth raikage", tags: "1boy, white hair, dark skin, facial hair, dark-skinned male, muscular, faceless, faceless male" },
-{ id: "male_gyaruo", name: "ギャル男", lora: "キャラ_オリジナル_ギャル男.safetensors", trigger: "gyaruo", tags: "dark-skin, dark-skinned male, faceless male, faceless, netorare, blonde hair, no eyes, short hair, facial hair, 1boy" },
-{ id: "male_bald", name: "ハゲ男", lora: "キャラ_オリジナル_ハゲ男.safetensors", trigger: "Boy_bald", tags: "" },
-{ id: "male_random", name: "ランダム男性キャラ", lora: "キャラ_オリジナル_ランダム男性キャラ.safetensors", trigger: "RC_MALE_1", tags: "MUSCULAR MALE, FAT MALE, DARK-SKINNED MALE, BBC, BALD, FACELESS" },
-{ id: "male_oldman", name: "老人男_v1.0", lora: "キャラ_オリジナル_老人男_v1.0.safetensors", trigger: "o_m", tags: "multiple boys,mature male,; old man," },
-{ id: "male_maotoko", name: "間男_オールバック_v1", lora: "キャラ_オリジナル_間男_オールバック_v1.safetensors", trigger: "1 boy", tags: "ntr1; faceless male; no eyes; blonde male; yellow hair; swept back hairstyle; bare forehead; muscular male; tanned skinned male; mature male" },
-{ id: "male_faceless_bald", name: "顔なしハゲ男", lora: "キャラ_オリジナル_顔なしハゲ男.safetensors", trigger: "Faceless bald male", tags: "" },
-{ id: "male_faceless_ugly", name: "顔なし醜男", lora: "キャラ_オリジナル_顔なし醜男.safetensors", trigger: "faceless ugly man", tags: "faceless, ugly man, fat, faceless male, fat, bald, mature male" },
-{ id: "male_bond", name: "ボンド（スパイファミリー）", lora: "キャラ_スパイファミリー_ボンド.safetensors", trigger: "bond (spy x family)", tags: "dog, white fur, black eyes" },
-{ id: "male_german_shepherd", name: "ジャーマンシェパード", lora: "GermanShepherdDogILL.safetensors", trigger: "gsd", tags: "dog, german shepherd, animal focus, no humans" },
-{ id: "male_golden_retriever", name: "ゴールデンレトリバー", lora: "GoldenRetrieverILL.safetensors", trigger: "", tags: "dog, golden retriever, animal focus, no humans" },
-{ id: "male_great_pyrenees", name: "グレートピレニーズ", lora: "GreatPyreneeseDogILL.safetensors", trigger: "", tags: "dog, great pyrenees, animal focus, no humans" },
-{ id: "male_random_e60", name: "ランダム男性キャラ（e60版）", lora: "checkpoint-e60_s1140.safetensors", trigger: "RC_MALE_1", tags: "1boy, man" }
+// ===== 竿役（男性・異種）ロスター：女性側と同じ差し込み構造の空の受け皿 =====
+// 既存の男性・異種プリセットは全て削除済み。後日ここへ
+// { id, name, lora, trigger, tags, thumb } を追加するだけで、
+// 「竿役」アコーディオン内の「男性」「異種」の各グリッドへカードが自動生成される
+// （renderPartnerChars が女性側の renderRosterChars と同じ作法で描く）。
+// 未設定の項目は空文字にする（女性側 BUILTIN_ROSTER と同じ作法）。
+// category は配列の所属で表す：PARTNER_ROSTER_MALE＝男性、PARTNER_ROSTER_MONSTER＝異種。
+const PARTNER_ROSTER_MALE = [
 ];
+const PARTNER_ROSTER_MONSTER = [
+];
+const PARTNER_ROSTER = PARTNER_ROSTER_MALE.concat(PARTNER_ROSTER_MONSTER);
+// 互換名：使用LoRAメモ等の既存処理は MALE_ROSTER 名で引く
+const MALE_ROSTER = PARTNER_ROSTER;
 const MALE_ROSTER_MAP = {};
-MALE_ROSTER.forEach(c => { MALE_ROSTER_MAP[c.id] = c; });
+PARTNER_ROSTER.forEach(c => { MALE_ROSTER_MAP[c.id] = c; });
 function maleRosterById(id) { return MALE_ROSTER_MAP[id] || null; }
+function partnerRosterById(id) { return maleRosterById(id); }
 // 相手タグ欄に入る文字列：トリガーを先頭に置き、固定タグを続ける（女性キャラの「トリガー＋固定タグ」と同じ並び）
 function malePartnerTags(c) {
 const parts = [];
@@ -836,22 +744,58 @@ const t = (c.tags || "").replace(/[;,\s]+$/, "").trim();
 if (t) parts.push(t);
 return parts.join(", ");
 }
-// 現在選択中（または相手タグ欄の内容が一致する）男性LoRAキャラを返す
+// 現在選択中（または相手タグ欄の内容が一致する）竿役LoRAキャラを返す
 function selectedMaleRoster() {
 const checked = document.querySelector('input[name="partnerPreset"]:checked');
 if (checked) { const c = maleRosterById(checked.value); if (c) return c; }
 const cur = document.getElementById("partnerTags").value.trim();
-if (cur) { for (let i = 0; i < MALE_ROSTER.length; i++) { if (malePartnerTags(MALE_ROSTER[i]) === cur) return MALE_ROSTER[i]; } }
+if (cur) { for (let i = 0; i < PARTNER_ROSTER.length; i++) { if (malePartnerTags(PARTNER_ROSTER[i]) === cur) return PARTNER_ROSTER[i]; } }
 return null;
 }
-const MALE_GOBLIN_TAGS = "goblin, monster, green skin, pointy ears, interspecies, 1 goblin and 1 girl";
-const MALE_ORC_TAGS = "orc, monster, green skin, muscular, tusks, interspecies, 1 orc and 1 girl";
-// 触手・犬の {{{ }}} 強調は、普段の記法 (タグ:1.3) に変換して登録
-const MALE_TENTACLE_TAGS = "tentacles, tentacle, tentacle sex, interspecies, multiple tentacles, 1 girl";
-const MALE_SLIME_TAGS = "slime, slime creature, monster, interspecies, 1 slime and 1 girl";
-const MALE_DOG_TAGS = "dog, animal, furry, zoophilia, bestiality, dog mating with girl, 1 dog and 1 girl";
-const MALE_PIG_TAGS = "pig, animal, zoophilia, bestiality, pig mating with girl, 1 pig and 1 girl";
-const MALE_HORSE_TAGS = "horse, animal, zoophilia, bestiality, horse mating with girl, 1 horse and 1 girl";
+// 竿役カードの描画（女性側 renderRosterChars と同じ作法：サムネイル／名前／トリガー表示、
+// 空のときはHTML側の「まだ登録がありません」表示をそのまま出す）
+function renderPartnerChars() {
+[["male", PARTNER_ROSTER_MALE, "partnerMaleGrid"], ["monster", PARTNER_ROSTER_MONSTER, "partnerMonsterGrid"]].forEach(([cat, list, gridId]) => {
+const grid = document.getElementById(gridId);
+if (!grid) return;
+grid.querySelectorAll(".partner-card").forEach(el => el.remove());
+const emptyEl = grid.querySelector("[data-partner-empty]");
+if (emptyEl) emptyEl.style.display = list.length ? "none" : "";
+list.forEach(c => {
+const card = document.createElement("label");
+card.className = "chara-card partner-card";
+const inp = document.createElement("input");
+inp.type = "radio"; inp.name = "partnerPreset"; inp.value = c.id;
+inp.disabled = !(peopleMode === "duo_m" || peopleMode === "solo_m");
+inp.addEventListener("change", () => {
+if (!inp.checked) return;
+document.getElementById("partnerTags").value = (typeof MALE_PRESET_MAP !== "undefined" && MALE_PRESET_MAP[c.id]) || malePartnerTags(c);
+update();
+});
+const thumb = document.createElement("span"); thumb.className = "chara-thumb";
+if (c.thumb) {
+const img = document.createElement("img");
+img.src = c.thumb; img.alt = c.name; img.width = 240; img.height = 240; img.loading = "lazy"; img.className = "thumb-face";
+thumb.appendChild(img);
+} else {
+const init = document.createElement("span"); init.className = "chara-initial";
+init.textContent = (c.name || "?").trim().charAt(0) || "?";
+thumb.appendChild(init);
+}
+const nm = document.createElement("span"); nm.className = "chara-name"; nm.textContent = c.name;
+const sub = document.createElement("span"); sub.className = "chara-sub";
+sub.textContent = c.trigger ? "LoRAキャラ／トリガー：" + c.trigger : (!c.lora && !c.tags) ? "LoRA・トリガー・固定タグは未設定（枠のみ）" : "LoRAキャラ";
+card.appendChild(inp); card.appendChild(thumb); card.appendChild(nm); card.appendChild(sub);
+grid.appendChild(card);
+});
+});
+const mc = document.getElementById("partnerMaleCount");
+if (mc) mc.textContent = PARTNER_ROSTER_MALE.length + "枠";
+const xc = document.getElementById("partnerMonsterCount");
+if (xc) xc.textContent = PARTNER_ROSTER_MONSTER.length + "枠";
+const tc = document.getElementById("partnerTotalCount");
+if (tc) tc.textContent = "男性 " + PARTNER_ROSTER_MALE.length + "枠・異種 " + PARTNER_ROSTER_MONSTER.length + "枠";
+}
 // ===== 領域分離モード =====
 // ONのとき「できあがり」は全体（共通）だけになり、キャラごとのタグは領域ブロックへ分けて出す。
 // ComfyUIのAttention Couple等の「領域ごとに別プロンプト」を受ける仕組みへ貼るための出力。
@@ -865,49 +809,35 @@ function regionActive() { return isAutoRegion() || (regionMode && !isBgOnly() &&
 function peopleCountTags() {
 if (peopleMode === "solo_m") return "(solo:1.3), 1boy";
 if (isBgOnly()) return "scenery, no humans";
-if (isMulti()) return peopleMode === "duo_m" ? realChars().length + "girls, 1boy" : realChars().length + "girls";
-if (peopleMode === "solo") return "(solo:1.3), 1girl";
-if (peopleMode === "duo_m") return "1girl, 1boy";
-return "2girls";
+if (isMulti()) return (peopleMode === "duo_m" ? realChars().length + "girls, 1boy" : realChars().length + "girls") + (hasMyu() ? ", gyaru" : "");
+if (peopleMode === "solo") return "(solo:1.3), 1girl" + (hasMyu() ? ", gyaru" : "");
+if (peopleMode === "duo_m") return "1girl, 1boy" + (hasMyu() ? ", gyaru" : "");
+return "2girls" + (hasMyu() ? ", gyaru" : "");
 }
 // ===== プロンプトモード：通常版（LoRAあり・短い）／完全版（LoRAなし・フル） =====
 // 通常版：顔・髪・体型は LoRA キャラ_ミュウ_オリジナル_v3 に焼き込み済みなので繰り返さない。
 // 残すのは LoRA だけでは守りきれない事故防止（肌の色割れ）と指輪だけ。
 let promptMode = "lite"; // "lite" | "full"
-const FIXED_POST_LITE = [
-"blonde hair, layered bob, warm brown eyes",
-"dark skin, golden brown skin, (even skin tone:1.3)",
-"wedding ring, silver ring on left ring finger"
-];
-const FIXED_POST_FULL = [
-"blonde hair, layered bob, warm brown eyes",
-"(messy spiky short hair:1.35), choppy layered bob hair, short layered bob hair, bangs covering forehead, hair between eyes, light blonde beige hair, brown eyes, thin eyebrows, small nose, small mouth, ear piercings, multiple piercings",
-"dark skin, dark-skinned female, (tanned skin:1.15), golden brown skin, healthy skin, (even skin tone:1.3), uniform skin color all over body",
-"(curvy:1.2), (large breasts:1.15), narrow waist, (long legs:1.25), long slender legs, soft body, natural body line",
-"wedding ring, silver ring on left ring finger"
-];
+// ミュウの固定プロンプト：FIXED_PROMPTS の指定文字列（トリガー含む全文）をそのまま使う。
+// 通常版／完全版のどちらでも同じ固定プロンプトがキャラ固定ブロックとして出力される。
+const FIXED_POST_LITE = [FIXED_PROMPTS.myu];
+const FIXED_POST_FULL = [FIXED_PROMPTS.myu];
 const MODE_DESC = {
 lite: "<strong>通常版（おすすめ）</strong> — LoRAありの時はこちら。短くて安定します。",
 full: "<strong>完全版</strong> — LoRAなし・他モデル・img2img の時だけ。顔・髪・体型まで全部入ります。"
 };
-// ===== 詩織の固定ブロック（リファレンスシート準拠・専用LoRAなし） =====
-// 通常版でも髪・瞳・指輪の核は残し、完全版では顔立ち・肌・体格まで全部入れる。
-const SHIORI_POST_LITE = [
-"long hair, wavy hair, dark brown hair, blue eyes, droopy eyes",
-"wedding ring, silver ring on left ring finger"
-];
-const SHIORI_POST_FULL = [
-"(very long hair:1.2), hair reaching waist, wavy hair, loose waves, dark brown hair, warm brown hair, reddish brown highlights, center part, see-through bangs, bangs, hair strands over forehead, sidelocks",
-"almond-shaped eyes, droopy eyes, tareme, blue eyes, clear blue eyes, detailed blue iris, dark blue limbal ring, brown eyebrows, arched eyebrows, small nose, small mouth, pale pink lips, soft round cheeks, small chin",
-"fair skin, light skin, peach beige skin, warm skin tone, natural blush, blush on cheeks and nose",
-"(curvy:1.15), (large breasts:1.1), narrow waist, wide hips, round hips, thick thighs, soft body, natural body line",
-"wedding ring, silver ring on left ring finger, flower pendant necklace"
-];
+// ===== 詩織の固定ブロック =====
+// FIXED_PROMPTS の指定文字列（トリガー sh10r1 含む全文）をそのまま使う。
+// 通常版／完全版のどちらでも同じ固定プロンプトがキャラ固定ブロックとして出力される。
+const SHIORI_POST_LITE = [FIXED_PROMPTS.shiori];
+const SHIORI_POST_FULL = [FIXED_PROMPTS.shiori];
 const MODE_DESC_SHIORI = {
 lite: "<strong>通常版</strong> — 詩織の核（ロングヘア・青い瞳・指輪）だけの短い版です。",
 full: "<strong>完全版（おすすめ）</strong> — 詩織には専用LoRAがないので、顔立ち・髪・肌・体格まで入るこちらが安定します。"
 };
 function charPostFor(id, full) {
+// 固定プロンプト指定の5人（ミュウ・詩織・優子・彩花・りいな）は、通常版／完全版によらず指定文字列をそのまま返す
+if (FIXED_PROMPTS[id]) return [FIXED_PROMPTS[id]];
 if (id === "myu") return full ? FIXED_POST_FULL : FIXED_POST_LITE;
 if (id === "shiori") return full ? SHIORI_POST_FULL : SHIORI_POST_LITE;
 const c = extraCharById(id);
@@ -921,34 +851,21 @@ realChars().forEach(id => { out = out.concat(charPostFor(id, promptMode === "ful
 return out;
 }
 
-const NEG_BASE_LITE = ANIMA_NEG_CORE + ", child, loli, young, pale skin, tan lines, muscular, abs, censored, multiple views";
-const NEG_BASE_FULL = ANIMA_NEG_CORE + ", lowres, logo, signature, long hair, medium hair, very long hair, smooth straight hair, heavy makeup, thick eyebrows, child, teen, loli, young, young looking, muscular, abs, defined muscles, visible muscle lines, censored, mosaic censoring, bar censor, multiple views, character sheet";
-const NEG_SHIORI_LITE = ANIMA_NEG_CORE + ", child, loli, young, short hair, bob hair, blonde hair, brown eyes, dark skin, tanned skin, muscular, abs, censored, multiple views";
-const NEG_SHIORI_FULL = ANIMA_NEG_CORE + ", lowres, logo, signature, short hair, bob hair, medium hair, straight hair, blonde hair, light hair, black hair, twin tails, brown eyes, red eyes, green eyes, dark skin, dark-skinned female, tanned skin, tan lines, gyaru, heavy makeup, thick eyebrows, child, teen, loli, young, young looking, muscular, abs, defined muscles, visible muscle lines, censored, mosaic censoring, bar censor, multiple views, character sheet";
-// 複数選択用ネガティブ：片方の特徴を消してしまう語（ロングヘア禁止・金髪禁止・肌色指定など）は入れない
-const NEG_MULTI_LITE = ANIMA_NEG_CORE + ", child, loli, young, muscular, abs, censored, multiple views";
-const NEG_MULTI_FULL = ANIMA_NEG_CORE + ", lowres, logo, signature, heavy makeup, thick eyebrows, child, teen, loli, young, young looking, muscular, abs, defined muscles, visible muscle lines, censored, mosaic censoring, bar censor, multiple views, character sheet";
-function negBase() {
-if (isBgOnly()) return NEG_BG_ONLY;
-if (peopleMode === "solo_m") return NEG_BASE_GENERIC;
-if (isMulti()) return promptMode === "lite" ? NEG_MULTI_LITE : NEG_MULTI_FULL;
-if (hasMyu()) return promptMode === "lite" ? NEG_BASE_LITE : NEG_BASE_FULL;
-if (hasShiori()) return promptMode === "lite" ? NEG_SHIORI_LITE : NEG_SHIORI_FULL;
-if (realChars().length === 1) return promptMode === "lite" ? NEG_CUSTOM_LITE : NEG_CUSTOM_FULL;
-return NEG_BASE_GENERIC;
-}
+// ネガティブの土台は、キャラ・人数・通常版／完全版によらず共通ネガティブそのもの
+function negBase() { return ANIMA_NEG_CORE; }
 const NEG_TOGGLES = {
 "手の破綻を防ぐ": "bad hands, extra fingers, missing fingers, extra arms, extra legs, deformed hands",
 "日焼け跡・色割れを防ぐ": "(tan lines:1.5), tanlines, (uneven skin tone:1.4), two-tone skin, pale skin, fair skin, white skin"
 };
 
 // ===== ネガティブUI =====
+document.getElementById("negBaseView").textContent = ANIMA_NEG_CORE;
 const negWrap = document.getElementById("negOpts");
 Object.keys(NEG_TOGGLES).forEach((label, nIdx) => {
 const d = document.createElement("span");
 d.className = "opt";
 const input = document.createElement("input");
-input.type = "checkbox"; input.checked = true; input.dataset.neg = label;
+input.type = "checkbox"; input.checked = false; input.dataset.neg = label;
 input.id = "neg-" + nIdx;
 input.addEventListener("change", update);
 const lab = document.createElement("label");
@@ -985,6 +902,7 @@ inp.checked = selectedChars.indexOf(inp.value) !== -1;
 }
 function sortCharaOrder() {
 function ord(id) {
+if (id === "new") return -2;
 if (id === "myu") return 0;
 if (id === "shiori") return 1;
 if (id === "none") return 999;
@@ -996,16 +914,16 @@ return 300 + (i < 0 ? 50 : i);
 selectedChars.sort((a, b) => ord(a) - ord(b));
 }
 // カスタムキャラのカードは動的に増えるため、グリッドへのイベント委譲で受ける
-document.querySelector(".chara-grid").addEventListener("change", e => {
+document.getElementById("charaSec").addEventListener("change", e => {
 const inp = e.target;
 if (!inp || inp.name !== "chara") return;
 const v = inp.value;
-if (v === "none") {
-selectedChars = inp.checked ? ["none"] : ["myu"];
+if (v === "none" || v === "new") {
+selectedChars = inp.checked ? [v] : ["myu"];
 } else if (peopleMode === "solo") {
 selectedChars = [v];
 } else {
-selectedChars = selectedChars.filter(c => c !== "none");
+selectedChars = selectedChars.filter(c => c !== "none" && c !== "new");
 if (inp.checked) { if (selectedChars.indexOf(v) === -1) selectedChars.push(v); }
 else selectedChars = selectedChars.filter(c => c !== v);
 if (!selectedChars.length) selectedChars = ["none"];
@@ -1130,17 +1048,17 @@ if (vis) anyCustom = true;
 box.style.display = show && (hasMyu() || hasShiori() || anyCustom) ? "" : "none";
 syncOutfitPresetActive();
 }
-// 部屋から自動取込された衣装（私服／コスプレ）を、そのキャラ専用の服装欄へ移す
+// 衣装カタログから自動取込された衣装を、そのキャラ専用の服装欄へ移す
 function fillOutfitFromAuto(id) {
 const ens = [], jas = [];
 autoActiveCats().forEach(cat => {
-if (cat !== "outfit" && cat !== "cosplay") return;
+if (cat !== "cosplay") return;
 autoData[cat].en.forEach(t => ens.push(t));
 if (autoData[cat].ja) jas.push(autoData[cat].ja.replace(/。+$/, ""));
 });
 const st = document.getElementById("outfitStatus");
 if (!ens.length && !jas.length) {
-if (st) st.textContent = "取り込まれた衣装がまだありません。先に私服／コスプレの部屋で選ぶか、プリセット・手入力で指定してください。";
+if (st) st.textContent = "取り込まれた衣装がまだありません。先に衣装カタログで選ぶか、プリセット・手入力で指定してください。";
 return;
 }
 setOutfit(id, ens.join(", "), jas.join("、"));
@@ -1192,18 +1110,9 @@ d.appendChild(input); d.appendChild(lab);
 peopleWrap.appendChild(d);
 });
 document.getElementById("partnerTags").addEventListener("input", update);
-const MALE_PRESET_MAP = {
-ore: ORE_TAGS,
-goblin: MALE_GOBLIN_TAGS,
-orc: MALE_ORC_TAGS,
-tentacle: MALE_TENTACLE_TAGS,
-slime: MALE_SLIME_TAGS,
-dog: MALE_DOG_TAGS,
-pig: MALE_PIG_TAGS,
-horse: MALE_HORSE_TAGS
-};
-// 男性LoRAキャラは「トリガー＋固定タグ」の文字列でプリセットとして登録する
-MALE_ROSTER.forEach(c => { MALE_PRESET_MAP[c.id] = malePartnerTags(c); });
+const MALE_PRESET_MAP = {};
+// 竿役ロスター（男性・異種）は「トリガー＋固定タグ」の文字列でプリセットとして登録する（現在は空。枠を追加すると自動で入る）
+PARTNER_ROSTER.forEach(c => { MALE_PRESET_MAP[c.id] = malePartnerTags(c); });
 function syncPartnerPresetState() {
 const enabled = (peopleMode === "duo_m" || peopleMode === "solo_m");
 document.querySelectorAll('input[name="partnerPreset"]').forEach(inp => { inp.disabled = !enabled; });
@@ -1297,8 +1206,7 @@ if (enStr) {
 const touched = new Set();
 enStr.split(",").map(t => t.trim()).filter(Boolean).forEach(t => {
 const cc = classifyEn(t);
-if (cc === "outfit") { touched.add("outfit"); touched.add("cosplay"); }
-else if (cc === "pose") touched.add("camera");
+if (cc === "outfit") { touched.add("cosplay"); }
 else if (cc === "bg") { touched.add("background"); touched.add("place"); touched.add("scene"); }
 else if (cc === "time") touched.add("time");
 else if (cc === "light") touched.add("light");
@@ -1310,7 +1218,7 @@ const bits = [];
 if (enStr) bits.push("英語タグ " + tagCount(enStr) + "件");
 if (jpStr) bits.push("日本語の文 " + jpStr.length + "文字");
 if (negStr) bits.push("ネガティブ " + tagCount(negStr) + "件");
-smartStatusEl.textContent = "取り込みました：" + bits.join("／") + " → 下の欄に表示し、「できあがり」に反映済みです ✓"
+smartStatusEl.textContent = "取り込みました：" + bits.join("／") + " → 下の欄に表示し、「できあがり」に反映済みです ✓（英語タグは衣装→「衣装」ブロック、その他→「場面」ブロックへ振り分け）"
 + (sortedCount ? "（英語タグは最適な並びに整列しました）" : "");
 }
 document.getElementById("smartGoBtn").addEventListener("click", () => {
@@ -1377,7 +1285,7 @@ document.getElementById("fragJp").value = "";
 document.getElementById("smartPaste").value = "";
 pastedNeg = "";
 smartStatusEl.textContent = "";
-document.querySelectorAll("#negOpts input").forEach(inp => { inp.checked = true; });
+document.querySelectorAll("#negOpts input").forEach(inp => { inp.checked = false; });
 update();
 });
 
@@ -1508,6 +1416,7 @@ autoJaParts().forEach(t => { if (t) s.push(t); });
 return s.join("");
 }
 const s = ["アニメ風のイラスト。"];
+if (isNewChar()) s.push("オリジナルの女性キャラクターが写っている。");
 if (peopleMode === "solo_m") {
 s.push("成人男性1人で写っている。");
 } else if (isMulti()) {
@@ -1667,7 +1576,7 @@ classifyJpMulti(piece).forEach(cat => push(cat, piece, piece));
 });
 if (pastedNeg) pastedNeg.split(",").map(t => t.trim()).filter(Boolean).forEach(t => push("neg", tagLabel(t), t));
 // 各部屋からの自動取込分（カテゴリをサマリーの区分へ対応づけて表示）
-const AUTO_TO_SEL = { outfit: "outfit", cosplay: "outfit", camera: "pose", expr: "expr", pose: "pose", scene: "bg", place: "bg", background: "bg", weather: "bg", mood: "other", play: "other", time: "time", light: "light" };
+const AUTO_TO_SEL = { cosplay: "outfit", scene: "bg", place: "bg", background: "bg", weather: "bg", mood: "other", play: "other", time: "time", light: "light" };
 autoActiveCats().forEach(cat => {
 const e = autoData[cat];
 const selCat = AUTO_TO_SEL[cat] || classifyEn(e.en[0] || "");
@@ -1706,10 +1615,8 @@ wrap.appendChild(row);
 // キャラごとに「トリガー＋そのキャラの固定タグ＋そのキャラ専用の追加タグ」だけを集める。
 // 共通の衣装・背景など（貼ったタグ／自由タグ）はここには入れず、全体（共通）側に残す。
 function charaPostFor(c) {
-if (c === "myu") return promptMode === "lite" ? FIXED_POST_LITE : FIXED_POST_FULL;
-if (c === "shiori") return promptMode === "lite" ? SHIORI_POST_LITE : SHIORI_POST_FULL;
-const cc = extraCharById(c);
-return (cc && cc.tags) ? [cc.tags] : [];
+// 領域分離側も同じ固定プロンプトを使う（charPostFor に一本化）
+return charPostFor(c, promptMode === "full");
 }
 // 領域分離時：キャラ別ブロックからは人数カウントタグを取り除く（共通ブロックにのみ入れる）。
 // 属性タグなどは残す。
@@ -1731,25 +1638,28 @@ if (peopleMode === "solo_m") {
 const tags = ["adult man, mature male"];
 if (partner) tags.push(partner);
 const exM = document.getElementById("maleExtraTags").value.trim(); if (exM) tags.push(exM);
-blocks.push({ name: "相手（男性・異種）", tags: tags.map(stripPeopleCountTags).filter(Boolean), pos: "領域" });
+blocks.push({ name: "竿役", tags: tags.map(stripPeopleCountTags).filter(Boolean), pos: "領域" });
 return blocks;
 }
 selectedChars.forEach(c => {
 if (c === "myu") {
-const tags = ["myu0r1g, gyaru"].concat(charaPostFor("myu"));
+// 固定プロンプト全文（トリガー含む）がそのまま領域ブロックに入る。gyaru は共通ブロック側（peopleCountTags）へ移した
+const tags = [].concat(charaPostFor("myu"));
 const ofM = outfitEnFor("myu"); if (ofM) tags.push(ofM);
 const ex = document.getElementById("myuExtraTags").value.trim(); if (ex) tags.push(ex);
 blocks.push({ name: "ミュウ", tags: tags.map(stripPeopleCountTags).filter(Boolean) });
 }
 if (c === "shiori") {
-const tags = ["shiori_original"].concat(charaPostFor("shiori"));
+// 固定プロンプト全文（トリガー sh10r1 含む）がそのまま領域ブロックに入る
+const tags = [].concat(charaPostFor("shiori"));
 const ofS = outfitEnFor("shiori"); if (ofS) tags.push(ofS);
 const ex = document.getElementById("shioriExtraTags").value.trim(); if (ex) tags.push(ex);
 blocks.push({ name: "詩織", tags: tags.map(stripPeopleCountTags).filter(Boolean) });
 }
 if (extraCharById(c)) {
 const cc = extraCharById(c);
-const tags = (cc.trigger ? [cc.trigger] : []).concat(charaPostFor(c));
+// 固定プロンプト指定のキャラはトリガーが全文に含まれるため前置しない。それ以外は従来どおりトリガーを前置する
+const tags = (FIXED_PROMPTS[c] ? [] : (cc.trigger ? [cc.trigger] : [])).concat(charaPostFor(c));
 const ofC = outfitEnFor(c); if (ofC) tags.push(ofC);
 const ex = (customExtraValues[c] || "").trim(); if (ex) tags.push(ex);
 blocks.push({ name: cc.name + (cc.desc ? "（" + cc.desc + "）" : ""), tags: tags.map(stripPeopleCountTags).filter(Boolean) });
@@ -1764,7 +1674,7 @@ if (peopleMode === "duo_m") {
 const tags = ["adult man, mature male"];
 if (partner) tags.push(partner);
 const ex = document.getElementById("maleExtraTags").value.trim(); if (ex) tags.push(ex);
-blocks.push({ name: "相手（男性・異種）", tags: tags.map(stripPeopleCountTags).filter(Boolean) });
+blocks.push({ name: "竿役", tags: tags.map(stripPeopleCountTags).filter(Boolean) });
 }
 const posNames = blocks.length === 2 ? ["左", "右"] : blocks.length === 3 ? ["左", "中央", "右"] : blocks.map(() => "領域");
 blocks.forEach((b, i) => { b.pos = posNames[i]; });
@@ -1802,19 +1712,20 @@ syncCharaMode();
 // ソロ（男）では女性キャラカードを選べなくする（選択状態そのものは保持し、戻すと復活する）
 const soloM = peopleMode === "solo_m";
 document.querySelectorAll('input[name="chara"]').forEach(inp => { inp.disabled = soloM; });
-const charaGrid = document.querySelector(".chara-grid");
-if (charaGrid) charaGrid.classList.toggle("chara-off", soloM);
+document.querySelectorAll(".female-grid").forEach(g => { g.classList.toggle("chara-off", soloM); });
 if (typeof syncPartnerPresetState === "function") syncPartnerPresetState();
 const post = fixedPost();
 document.getElementById("charaHint").textContent = peopleMode === "solo_m"
-? "「ソロ（男）」では女性キャラクターは使えません（選択は保持され、「ソロ」「二人」に戻すと復活します）。相手は下の「相手（男性・異種）」の枠で指定してください。"
+? "「ソロ（男）」では女性キャラクターは使えません（選択は保持され、「ソロ」「二人」に戻すと復活します）。相手は下の「竿役」の枠で指定してください。"
 : peopleMode === "solo"
 ? "人数が「ソロ」のときは、キャラクターは1人だけ選べます（選んだ時点で切り替わります）。"
 : "人数が「二人」のときは、キャラクターを複数選べます。選ぶたびにプロンプトへ即反映され、キャラごとの追加タグで個別に直せます。";
 document.getElementById("charaDesc").textContent = peopleMode === "solo_m"
-? "ソロ（男）を選択中：女性キャラクターは無効化され、相手だけのプロンプトになります。相手の見た目は「相手（男性・異種）」の枠のプリセットやタグで指定してください。"
+? "ソロ（男）を選択中：女性キャラクターは無効化され、相手だけのプロンプトになります。相手の見た目は下の「竿役」の枠のタグで指定してください（プリセットは現在未登録です）。"
 : isBgOnly()
 ? "背景のみモードを選択中：人物系のタグはポジティブ・ネガティブともに出力せず、品質タグと背景用の「scenery, no humans」だけが入ります。服・表情・ポーズの選択は合成から除外され、背景・光・時間・シチュエーションの選択は有効です。"
+: isNewChar()
+? "新規作成を選択中：特定のキャラではない、その場で作るオリジナルキャラです。キャラ固定ブロックは入らず、品質タグ＋「1girl, solo」の最小プロンプトだけが出力されます。外見や衣装は「貼る」や「自分で足すタグ」で自由に指定してください。"
 : isMulti()
 ? (realChars().length === 2 && hasMyu() && hasShiori()
 ? "ミュウ＋詩織を選択中：2人分の専用タグ（それぞれのトリガー・髪・瞳・肌・指輪）が自動で入ります。片方の特徴を消してしまうネガティブは自動で外しています。複数選択のため「できあがり」は自動で領域分離（共通＋キャラごとのブロック）になり、各キャラの特徴はそのキャラのブロックにだけ入ります。下の「キャラごとの服装」で、ネグリジェとメイド服のように1人ずつ違う服を指定できます。"
@@ -1824,12 +1735,14 @@ document.getElementById("charaDesc").textContent = peopleMode === "solo_m"
 : charaMode === "shiori"
 ? "詩織を選択中：ComfyUI用の専用タグ（ロングヘア・青い瞳・ピーチベージュの肌・指輪）と、ChatGPT用の人物説明が自動で入ります。専用LoRAはないので「完全版」がおすすめです。"
 : extraCharById(charaMode)
-? nameFor(charaMode) + "を選択中：" + (triggerFor(charaMode) ? "トリガー「" + triggerFor(charaMode) + "」がキャラブロックの先頭に自動で入ります。" : "トリガーはありません（固定タグのみ入ります）。") + (extraCharById(charaMode).lora ? "使用LoRAメモも「できあがり」に併記されます。" : "")
+? (() => { const cc = extraCharById(charaMode); if (cc && !cc.lora && !cc.trigger && !cc.tags) return nameFor(charaMode) + "を選択中：枠のみ用意されています（LoRAファイル名・トリガー・固定タグは未設定で、後日差し込み予定）。今は人数タグだけが入ります。"; return nameFor(charaMode) + "を選択中：" + (triggerFor(charaMode) ? "トリガー「" + triggerFor(charaMode) + "」がキャラブロックの先頭に自動で入ります。" : "トリガーはありません（固定タグのみ入ります）。") + (cc && cc.lora ? "使用LoRAメモも「できあがり」に併記されます。" : ""); })()
 : "キャラクターなし：専用プロンプトは入りません。「貼る」や「自分で足すタグ」に書いたものだけが入ります。";
 document.getElementById("modeDesc").innerHTML = peopleMode === "solo_m"
 ? "ソロ（男）では、女性キャラ用の通常版／完全版は使われません。"
 : isBgOnly()
 ? "背景のみモードでは、通常版／完全版は使われません（品質タグと背景用タグだけが出ます）。"
+: isNewChar()
+? "新規作成では、通常版／完全版（キャラ固定ブロック）は使われません（最小プロンプトのみ）。"
 : isMulti()
 ? "<strong>複数キャラ版</strong> — 選択中の全キャラ分の固定ブロックを通常版／完全版で切り替えます。特徴が混ざる場合は完全版が安定します。"
 : charaMode === "myu"
@@ -1868,26 +1781,30 @@ outfitRegionBtnEl.disabled = autoRegion;
 outfitRegionBtnEl.textContent = autoRegion ? "領域分離は自動でONになっています" : "領域分離をONにする（推奨）";
 }
 const partner = document.getElementById("partnerTags").value.trim();
-let parts, fixedStr;
+// ===== できあがりの4ブロック構成（ブロック間は空行で区切る） =====
+// 1：品質＋人数 ／ 2：キャラ固定 ／ 3：衣装 ／ 4：場面。空のブロックは出力しない。
+// 貼り付け・自動取込の英語タグは内容で判別し、衣装は3へ、それ以外（表情・ポーズ・背景・時間・光・その他）は4へ入れる。
+let blockQuality = [], blockChara = [], blockOutfit = [], blockScene = [];
+let fixedStr;
 if (rActive) {
 // 領域分離ON：全体（共通）は品質＋人数だけ。キャラの固定タグ・相手タグ・キャラ別追加タグは領域ブロック側へ
-parts = [...FIXED_PRE, peopleCountTags()];
-fixedStr = parts.join(", ");
+blockQuality = [...FIXED_PRE, peopleCountTags()];
+fixedStr = blockQuality.join(", ");
 } else {
-parts = [...FIXED_PRE, peopleTags()];
-if (peopleMode !== "solo" && partner && !isBgOnly()) parts.push(partner);
-parts.push(...post);
+blockQuality = [...FIXED_PRE, peopleTags()];
+if (peopleMode !== "solo" && partner && !isBgOnly()) blockChara.push(partner);
+blockChara.push(...post);
 fixedStr = [...FIXED_PRE, peopleTags(), ...post].join(", ");
 // キャラごとの追加タグ（固定ブロックの直後、そのキャラ専用の指定として入れる）
 if (peopleMode !== "solo_m" && !isBgOnly()) {
-if (hasMyu()) { const ex = document.getElementById("myuExtraTags").value.trim(); if (ex) parts.push(ex); }
-if (hasShiori()) { const ex = document.getElementById("shioriExtraTags").value.trim(); if (ex) parts.push(ex); }
-realChars().forEach(id => { if (id !== "myu" && id !== "shiori") { const ex = (customExtraValues[id] || "").trim(); if (ex) parts.push(ex); } });
+if (hasMyu()) { const ex = document.getElementById("myuExtraTags").value.trim(); if (ex) blockChara.push(ex); }
+if (hasShiori()) { const ex = document.getElementById("shioriExtraTags").value.trim(); if (ex) blockChara.push(ex); }
+realChars().forEach(id => { if (id !== "myu" && id !== "shiori") { const ex = (customExtraValues[id] || "").trim(); if (ex) blockChara.push(ex); } });
 }
-if ((peopleMode === "duo_m" || peopleMode === "solo_m") && !isBgOnly()) { const ex = document.getElementById("maleExtraTags").value.trim(); if (ex) parts.push(ex); }
-// キャラごとの服装（領域分離OFFのときは全体へ。ONのときは上の分岐で全体に入れず、領域ブロック側へ回る）
+if ((peopleMode === "duo_m" || peopleMode === "solo_m") && !isBgOnly()) { const ex = document.getElementById("maleExtraTags").value.trim(); if (ex) blockChara.push(ex); }
+// キャラごとの服装（領域分離OFFのときは衣装ブロックへ。ONのときは領域ブロック側へ回る）
 if (peopleMode !== "solo_m" && !isBgOnly()) {
-realChars().forEach(id => { const oe = outfitEnFor(id); if (oe) parts.push(oe); });
+realChars().forEach(id => { const oe = outfitEnFor(id); if (oe) blockOutfit.push(oe); });
 }
 }
 const fixedDisp = animaConvertString(fixedStr);
@@ -1898,35 +1815,64 @@ document.getElementById("fixedMeta").textContent = rActive
 ? "ソロ（男）：相手の土台タグ＋選択中の相手プリセット・相手用追加タグが入っています。"
 : isBgOnly()
 ? "背景のみモード：品質タグ＋「scenery, no humans」のみです。人物系のタグは入っていません。"
+: isNewChar()
+? "新規作成：キャラ固定ブロックなしの最小構成（品質タグ＋「1girl, solo」のみ）です。"
 : charaMode === "none"
 ? "キャラクター未選択：専用のタグは入っていません。"
 : promptMode === "lite"
 ? "通常版：" + tagCount(fixedDisp) + "タグ / " + fixedDisp.length + "文字（完全版は " + tagCount([...FIXED_PRE, peopleTags(), ...fullPost()].join(", ")) + "タグ）"
 : "完全版：" + tagCount(fixedDisp) + "タグ / " + fixedDisp.length + "文字";
-// 貼ったタグ＋自由タグ＋自動取込分は、生成に最適な並びへ自動整列してから入れる
+// 貼ったタグ＋自由タグ＋自動取込分は、内容で判別して「衣装」ブロック（3）と「場面」ブロック（4）へ振り分ける
 let fragPool = [document.getElementById("fragEn").value.trim(), document.getElementById("freeTags").value.trim()].filter(Boolean).join(", ");
 if (isBgOnly()) fragPool = filterEnForBg(fragPool);
-const autoPool = autoEnParts().join(", ");
-if (autoPool) fragPool = [fragPool, autoPool].filter(Boolean).join(", ");
+fragPool.split(",").map(t => t.trim()).filter(Boolean).forEach(tok => {
+if (classifyEn(tok) === "outfit") blockOutfit.push(tok); else blockScene.push(tok);
+});
+autoActiveCats().forEach(cat => {
+if (isBgOnly() && AUTO_CHAR_CATS.indexOf(cat) !== -1) return;
+const target = (cat === "cosplay") ? blockOutfit : blockScene;
+autoData[cat].en.forEach(t => target.push(t));
+});
+// 場面ブロック内は、生成に最適な並び（表情 → ポーズ・カメラ → 背景 → 時間帯 → 光）へ自動整列する
 let sortMoved = 0;
-if (fragPool) {
-if (autoSort) { const sr = sortTagString(fragPool); parts.push(sr.str); sortMoved = sr.moved; }
-else parts.push(fragPool);
+if (autoSort && blockScene.length) {
+const toks = [];
+blockScene.forEach(str => { String(str).split(",").map(t => t.trim()).filter(Boolean).forEach(t => toks.push(t)); });
+const ranked = toks.map((t, i) => ({ t, i, r: tagRank(t) }));
+const sorted = ranked.slice().sort((a, b) => (a.r - b.r) || (a.i - b.i));
+sorted.forEach((o, idx) => { if (o.i !== idx) sortMoved++; });
+blockScene = [sorted.map(o => o.t).join(", ")];
 }
-const posRes = dedupeJoin(parts);
-document.getElementById("posOut").value = posRes.str;
-document.getElementById("posCount").textContent = "— " + posRes.count + "タグ / " + posRes.str.length + "文字" + (posRes.removed ? "（重複 " + posRes.removed + " 件を除去）" : "");
+// ブロック単位で重複除去（ブロックをまたいだ重複も除く）し、空でないブロックだけを空行で区切って出力する
+function dedupeBlocks(blocks) {
+const seen = new Set(); let removed = 0; let count = 0;
+const out = blocks.map(strs => {
+const toks = [];
+strs.forEach(str => { String(str).split(",").map(t => t.trim()).filter(Boolean).forEach(tok => {
+const conv = animaTag(tok); const key = conv.toLowerCase();
+if (seen.has(key)) { removed++; return; }
+seen.add(key); toks.push(conv);
+}); });
+count += toks.length;
+return toks.join(", ");
+});
+return { blocks: out, removed, count };
+}
+const posRes = dedupeBlocks([blockQuality, blockChara, blockOutfit, blockScene]);
+const posStr = posRes.blocks.filter(Boolean).join("\n\n");
+document.getElementById("posOut").value = posStr;
+document.getElementById("posCount").textContent = "— " + posRes.count + "タグ / " + posStr.length + "文字" + (posRes.removed ? "（重複 " + posRes.removed + " 件を除去）" : "");
+// 固定ブロック表示も、出力と同じく「1 品質＋人数」と「2 キャラ固定」を空行で区切って見せる
+const fixedViewEl = document.getElementById("fixedView");
+if (fixedViewEl) { fixedViewEl.style.whiteSpace = "pre-line"; fixedViewEl.textContent = [posRes.blocks[0], posRes.blocks[1]].filter(Boolean).join("\n\n"); }
 document.getElementById("sortNote").textContent = rActive
-? (autoRegion ? "自動で領域分離中：この欄は全体（共通）分です（品質＋人数＋シーン・背景・光などの共通タグのみ）。各キャラのトリガー・髪・目・肌などの固定タグと、キャラごとの服装・追加タグは、下のキャラ別ブロックにだけ入っています（共通にも他キャラのブロックにも混ざりません）。" : "領域分離ON：この欄は全体（共通）分です（品質＋人数＋共通タグ）。キャラごとのタグは下の領域ブロックに出ています。")
-: !fragPool ? ""
-: autoSort
-? "並び順：品質 → 人数・キャラ → 外見 → 衣装 → 表情 → ポーズ・カメラ → 背景 → 時間帯 → 光 の順に自動整列しています" + (sortMoved ? "（" + sortMoved + "件を並べ替え）" : "（すでに最適な並びでした）") + "。欄の内容を直せば、その都度反映されます。"
-: "自動整列はOFFです。貼った順のまま入っています。";
+? (autoRegion ? "自動で領域分離中：この欄は全体（共通）分です。ブロック構成は 1 品質＋人数／3 衣装（共通分）／4 場面 で、各キャラのトリガー・髪・目・肌などの固定タグと、キャラごとの服装・追加タグは、下のキャラ別ブロックにだけ入っています（共通にも他キャラのブロックにも混ざりません）。" : "領域分離ON：この欄は全体（共通）分です（ブロック構成：1 品質＋人数／3 衣装（共通分）／4 場面）。キャラごとのタグは下の領域ブロックに出ています。")
+: "ブロック構成：1 品質＋人数 → 2 キャラ固定 → 3 衣装 → 4 場面（ブロック間は空行区切り）。貼ったタグ・取り込んだタグは、衣装は3ブロック目、それ以外は4ブロック目へ自動で振り分けています" + (autoSort ? "。場面ブロック内は 表情 → ポーズ・カメラ → 背景 → 時間帯 → 光 の順に自動整列しています" + (sortMoved ? "（" + sortMoved + "件を並べ替え）" : "") : "。自動整列はOFFのため、場面ブロック内は貼った順のままです") + "。";
 const regionWrapEl = document.getElementById("regionWrap");
 if (rActive) { regionWrapEl.style.display = ""; renderRegions(); }
 else regionWrapEl.style.display = "none";
 
-const neg = [negBase(), peopleNeg()];
+const neg = [negBase()];
 const pastedForNeg = isBgOnly() ? filterPersonNeg(pastedNeg) : pastedNeg;
 if (pastedForNeg) neg.push(pastedForNeg);
 const autoNegStr = autoNegParts().join(", ");
@@ -2002,19 +1948,17 @@ return !cats.every(c => excl.indexOf(c) !== -1);
 
 // ===== 組み込みLoRAキャラのカード・追加タグ欄・服装欄（女性キャラグリッドへ差し込む） =====
 function renderRosterChars() {
-const grid = document.getElementById("femaleCharaGrid") || document.querySelector(".chara-grid");
-if (!grid) return;
-grid.querySelectorAll(".roster-chara-card").forEach(el => el.remove());
-const noneInput = grid.querySelector('input[value="none"]');
-const noneCard = noneInput ? noneInput.closest(".chara-card") : null;
+document.querySelectorAll(".roster-chara-card").forEach(el => el.remove());
 BUILTIN_ROSTER.forEach(c => {
+const grid = document.querySelector('[data-work-grid="' + c.work + '"]') || document.getElementById("femaleCharaGrid");
+if (!grid) return;
 const card = document.createElement("label");
 card.className = "chara-card roster-chara-card";
 card.dataset.search = (c.name + " " + c.work + " " + (c.trigger || "") + " " + c.lora).toLowerCase();
 const inp = document.createElement("input");
 inp.type = "checkbox"; inp.name = "chara"; inp.value = c.id;
 const thumb = document.createElement("span"); thumb.className = "chara-thumb";
-const thumbFile = ROSTER_THUMBS[c.id];
+const thumbFile = c.thumb || ROSTER_THUMBS[c.id];
 if (thumbFile) {
 const img = document.createElement("img");
 img.src = thumbFile; img.alt = c.name; img.width = 240; img.height = 240; img.loading = "lazy"; img.className = "thumb-face";
@@ -2025,9 +1969,9 @@ init.textContent = (c.name || "?").trim().charAt(0) || "?";
 thumb.appendChild(init);
 }
 const nm = document.createElement("span"); nm.className = "chara-name"; nm.textContent = c.name;
-const sub = document.createElement("span"); sub.className = "chara-sub"; sub.textContent = c.work;
+const sub = document.createElement("span"); sub.className = "chara-sub"; sub.textContent = c.trigger ? "LoRAキャラ／トリガー：" + c.trigger : (!c.lora && !c.tags) ? "LoRA・トリガー・固定タグは未設定（枠のみ）" : c.work;
 card.appendChild(inp); card.appendChild(thumb); card.appendChild(nm); card.appendChild(sub);
-if (noneCard) grid.insertBefore(card, noneCard); else grid.appendChild(card);
+grid.appendChild(card);
 });
 const rowsWrap = document.getElementById("rosterExtraRows");
 if (rowsWrap) {
@@ -2094,13 +2038,13 @@ syncCharaBoxes();
 }
 // 女性キャラ一覧の絞り込み（名前・作品名・トリガー・ファイル名で検索）
 function applyCharaSearch() {
-const grid = document.getElementById("femaleCharaGrid");
+const area = document.getElementById("femaleCharaArea");
 const cnt = document.getElementById("charaCount");
 const qEl = document.getElementById("charaSearch");
-if (!grid) return;
+if (!area) return;
 const q = qEl ? qEl.value.trim().toLowerCase() : "";
 let total = 0, shown = 0;
-grid.querySelectorAll(".chara-card").forEach(card => {
+area.querySelectorAll(".chara-card").forEach(card => {
 const inp = card.querySelector('input[name="chara"]');
 const isNoneCard = inp && inp.value === "none";
 if (!isNoneCard) total++;
@@ -2109,16 +2053,30 @@ const hit = !q || hay.indexOf(q) !== -1;
 card.style.display = hit ? "" : "none";
 if (hit && !isNoneCard) shown++;
 });
+// 検索中は、ヒットを含む作品アコーディオンと「ローラ」を開き、ヒットのない作品は隠す
+area.querySelectorAll("details.acc-work").forEach(d => {
+const grid = d.querySelector(".chara-grid");
+let any = false;
+if (grid) grid.querySelectorAll(".chara-card").forEach(c => { if (c.style.display !== "none") any = true; });
+if (q) { d.style.display = any ? "" : "none"; if (any) d.open = true; }
+else d.style.display = "";
+});
+const loraAcc = document.getElementById("loraAccordion");
+if (loraAcc && q) {
+let anyWork = false;
+area.querySelectorAll(".work-grid .chara-card").forEach(c => { if (c.style.display !== "none") anyWork = true; });
+if (anyWork) loraAcc.open = true;
+}
 if (cnt) cnt.textContent = q
 ? "絞り込み中：" + shown + "件を表示（女性キャラ全" + total + "件）"
-: "女性キャラクター全" + total + "件（ミュウ・詩織＋組み込みLoRAキャラ" + BUILTIN_ROSTER.length + "件" + (customChars.length ? "＋カスタムキャラ" + customChars.length + "件" : "") + "）。組み込みLoRAキャラは、選ぶとトリガーと専用固定タグが自動で入ります。";
+: "女性キャラクター：新規作成1枠＋自作LoRAキャラ7枠（ミュウ・詩織・優子・彩花・りいな・綾美・水瀬秋子）＋「なし」" + (customChars.length ? "＋カスタムキャラ" + customChars.length + "件" : "") + "。LoRAキャラは下の「ローラ」アコーディオンから、作品名ごとに選べます。";
 }
 
 // ===== カスタムキャラクターの表示・登録・編集（Ver3.7） =====
 let editingCustomId = null;
 let customExtraValues = {};
 function renderCustomChars() {
-const grid = document.querySelector(".chara-grid");
+const grid = document.getElementById("topCharaGrid");
 if (!grid) return;
 grid.querySelectorAll(".custom-chara-card").forEach(el => el.remove());
 const noneInput = grid.querySelector('input[value="none"]');
@@ -2276,9 +2234,11 @@ box.textContent = lines.join("\n");
 }
 
 // ===== 各部屋からの自動集約（Ver3.7） =====
-const AUTO_CAT_LABELS = { outfit: "衣装（私服）", cosplay: "コスプレ", camera: "カメラ・表情ポーズ", expr: "表情", pose: "ポーズ", scene: "シーン", place: "場所", background: "背景", mood: "雰囲気", play: "プレイ", weather: "天気", time: "時間帯", light: "光" };
-const AUTO_CAT_ORDER = ["outfit", "cosplay", "camera", "expr", "pose", "scene", "place", "background", "mood", "play", "weather", "time", "light"];
-const AUTO_CHAR_CATS = ["outfit", "cosplay", "camera", "expr", "pose"];
+const AUTO_CAT_LABELS = { cosplay: "衣装カタログ", scene: "シーン", place: "場所", background: "背景", mood: "雰囲気", play: "プレイ", weather: "天気", time: "時間帯", light: "光" };
+const AUTO_CAT_ORDER = ["cosplay", "scene", "place", "background", "mood", "play", "weather", "time", "light"];
+const AUTO_CHAR_CATS = ["cosplay"];
+// 削除済みの部屋（着せ替えビルダー／表情・ポーズ）が書いていたカテゴリ。残っている共有データがあっても取り込まない
+const AUTO_REMOVED_CATS = ["outfit", "camera", "expr", "pose"];
 let autoData = {};
 let cancelledAuto = {};
 let manualOverride = {};
@@ -2301,6 +2261,7 @@ if (raw && typeof raw === "object" && !Array.isArray(raw)) {
 Object.keys(raw).forEach(cat => {
 const e = raw[cat];
 if (!e || typeof e !== "object") return;
+if (AUTO_REMOVED_CATS.indexOf(cat) !== -1) return;
 // 背景は「背景・光・時間」ビルダーが書く background 枠からのみ取り込む。
 // シチュエーションビルダー側のデータからは背景を拾わない（旧データが残っていても無視する）。
 if (cat === "background" && e.source === "situation-builder") return;
@@ -2443,7 +2404,7 @@ lora: String(c.lora || ""), tags: String(c.tags || ""), thumb: typeof c.thumb ==
 }));
 saveUserdata(obj);
 customChars = loadCustomChars();
-selectedChars = selectedChars.filter(id => id === "myu" || id === "shiori" || id === "none" || customCharById(id) || rosterById(id));
+selectedChars = selectedChars.filter(id => id === "myu" || id === "shiori" || id === "none" || id === "new" || customCharById(id) || rosterById(id));
 if (!selectedChars.length) selectedChars = ["myu"];
 syncCharaMode();
 editingCustomId = null;
@@ -2462,6 +2423,7 @@ reader.readAsText(f);
 const charaSearchEl = document.getElementById("charaSearch");
 if (charaSearchEl) charaSearchEl.addEventListener("input", applyCharaSearch);
 renderRosterChars();
+renderPartnerChars();
 renderCustomChars();
 applyCharaSearch();
 readAutoSelection();

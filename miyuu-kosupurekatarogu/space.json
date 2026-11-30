@@ -2,7 +2,7 @@
   "runtime": "static",
   "platformVersion": 15,
   "entry": "index.html",
-  "name": "ミュウ コスプレカタログ",
+  "name": "ミュウ 衣装カタログ",
   "slug": "miyuu-kosupurekatarogu",
   "managedCronJobs": []
 }

@@ -487,7 +487,7 @@ transition:opacity.2s, transform.2s; z-index:80; max-width:88vw; text-align:cent
 <div class="wrap" id="listView">
 <!-- ======= ハブへ戻るバー（スクロールしても常時表示） ======= -->
 <div class="hub-bar">
-<a class="hub-back" href="../comfyuipuronputobiruda/">
+<a class="hub-back" href="/spaces/v2/comfyuipuronputobiruda/">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
 ハブに戻る
 </a>
@@ -536,7 +536,7 @@ transition:opacity.2s, transform.2s; z-index:80; max-width:88vw; text-align:cent
 </div>
 </section>
 <div class="hub-foot">
-<a class="hub-back" href="../comfyuipuronputobiruda/">
+<a class="hub-back" href="/spaces/v2/comfyuipuronputobiruda/">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
 ハブに戻る（ComfyUIプロンプトビルダー）
 </a>
@@ -553,7 +553,7 @@ transition:opacity.2s, transform.2s; z-index:80; max-width:88vw; text-align:cent
 <div class="detail-inner">
 <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
 <button class="back-btn" id="backBtn" type="button">← 一覧に戻る</button>
-<a class="hub-back" href="../comfyuipuronputobiruda/">
+<a class="hub-back" href="/spaces/v2/comfyuipuronputobiruda/">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
 ハブに戻る
 </a>
@@ -1013,6 +1013,131 @@ cats: [
 ["船のデッキ", "🚢", "ferry deck, ship railing, ocean view from the deck", "船のデッキ、手すり越しに海が広がるフェリーのデッキ", "assets/bg-vehicle-deck.jpg"],
 ["観覧車のゴンドラ", "🎡", "inside a ferris wheel gondola, view from high above the ground", "観覧車のゴンドラ、高い場所から景色を見下ろすゴンドラの中", "assets/bg-vehicle-ferris.jpg"],
 ["ケーブルカーの車内", "🚠", "cable car cabin interior, mountain view through large windows", "ケーブルカーの車内、大きな窓から山の景色が見えるゴンドラ", "assets/bg-vehicle-cablecar.jpg"]
+]},
+]},
+{ name: "コスプレ衣装の背景", subs: [
+{ name: "定番コスプレ", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["寝室・夜・ランプの光", "🎭", "bedroom at night, warm lamp light, bed with white sheets, moonlight through window", "寝室・夜・ランプの光（衣装「ネグリジェ」に合わせた背景）", "assets/bg-cos-negligee.jpg"],
+["カジノステージ", "🎭", "casino stage, spotlight, red carpet, poker table, neon lights, night", "カジノステージ（衣装「バニースーツ」に合わせた背景）", "assets/bg-cos-bunny.jpg"],
+["洋館のティールーム", "🎭", "mansion tea room, afternoon light, table with tea set, lace curtains", "洋館のティールーム（衣装「メイド」に合わせた背景）", "assets/bg-cos-maid.jpg"],
+["病院の廊下", "🎭", "hospital corridor, white walls, bright fluorescent light, clean interior", "病院の廊下（衣装「ナース」に合わせた背景）", "assets/bg-cos-nurse.jpg"],
+["神社の境内・朝", "🎭", "shinto shrine grounds, morning light, torii gate, stone lanterns", "神社の境内・朝（衣装「巫女」に合わせた背景）", "assets/bg-cos-miko.jpg"],
+["ゴシック城のホール・夜", "🎭", "gothic castle hall at night, candles, red moon through stained glass window", "ゴシック城のホール・夜（衣装「悪魔コス」に合わせた背景）", "assets/bg-cos-devil.jpg"],
+["クリスマスの街角・雪", "🎭", "christmas street at night, falling snow, decorated tree, warm street lights", "クリスマスの街角・雪（衣装「サンタコス」に合わせた背景）", "assets/bg-cos-santa.jpg"],
+["スタジアムのフィールド", "🎭", "stadium field, cheering crowd bokeh, bright daytime", "スタジアムのフィールド（衣装「チアリーダー」に合わせた背景）", "assets/bg-cos-cos-cheer.jpg"],
+]},
+{ name: "制服・職業", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["教室・放課後の夕日", "🎓", "classroom, after school, sunset light through windows, desks, blackboard", "教室・放課後の夕日（衣装「セーラー服・冬服」に合わせた背景）", "assets/bg-cos-sailor.jpg"],
+["都会の交差点・昼", "🎓", "city intersection, daytime, patrol car, traffic light, urban buildings", "都会の交差点・昼（衣装「警察官」に合わせた背景）", "assets/bg-cos-police.jpg"],
+["基地の格納庫前", "🎓", "military base, hangar, daytime, flags, clear sky", "基地の格納庫前（衣装「軍服」に合わせた背景）", "assets/bg-cos-military.jpg"],
+["空港ターミナル", "🎓", "airport terminal lobby, large windows, airplanes outside, bright daylight", "空港ターミナル（衣装「CA」に合わせた背景）", "assets/bg-cos-ca.jpg"],
+["ビル屋上・夜", "🎓", "rooftop at night, city neon below, moonlight, dramatic sky", "ビル屋上・夜（衣装「エージェント」に合わせた背景）", "assets/bg-cos-agent.jpg"],
+["冬の校舎廊下", "🎓", "school corridor in winter, afternoon light, windows", "冬の校舎廊下（衣装「ブレザー制服・冬服」に合わせた背景）", "assets/bg-cos-blazer-winter.jpg"],
+["夏の教室・夕日", "🎓", "classroom in summer evening, orange sunset, ceiling fan, open windows", "夏の教室・夕日（衣装「セーラー服・夏服」に合わせた背景）", "assets/bg-cos-sailor-summer.jpg"],
+["職員室・夕方", "🎓", "teachers office at dusk, desks with papers, warm sunset light", "職員室・夕方（衣装「教師」に合わせた背景）", "assets/bg-cos-cos-teacher.jpg"],
+["大学病院のロビー", "🎓", "university hospital lobby, bright clean interior, information board", "大学病院のロビー（衣装「女医」に合わせた背景）", "assets/bg-cos-cos-doctor.jpg"],
+["役員室", "🎓", "executive office, city view window, wooden desk, daytime", "役員室（衣装「秘書」に合わせた背景）", "assets/bg-cos-cos-secretary.jpg"],
+["カフェのテラス席", "🎓", "cafe terrace seating, coffee cups, morning sunlight, street view", "カフェのテラス席（衣装「カフェ店員」に合わせた背景）", "assets/bg-cos-cos-cafe.jpg"],
+["夏の校門・青空", "🎓", "school gate in summer, blue sky, bright sun", "夏の校門・青空（衣装「ブレザー制服・夏服」に合わせた背景）", "assets/bg-cos-blazer-summer.jpg"],
+]},
+{ name: "ファンタジー・童話", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["魔法の森", "🪄", "magical forest, sparkling light particles, pastel sky, rainbow glow", "魔法の森（衣装「魔法少女」に合わせた背景）", "assets/bg-cos-magical.jpg"],
+["ハロウィンの森・満月", "🪄", "forest at night, full moon, jack-o-lanterns, mist", "ハロウィンの森・満月（衣装「魔女」に合わせた背景）", "assets/bg-cos-witch.jpg"],
+["古城の玉座の間", "🪄", "ancient castle throne room, candles, red carpet, gothic windows", "古城の玉座の間（衣装「ヴァンパイア」に合わせた背景）", "assets/bg-cos-vampire.jpg"],
+["教会のバージンロード", "🪄", "church interior, virgin road aisle, stained glass light, white flowers", "教会のバージンロード（衣装「ウェディングドレス」に合わせた背景）", "assets/bg-cos-wedding.jpg"],
+["洋館テラスと薔薇園", "🪄", "mansion terrace, rose garden, afternoon tea setting, soft overcast light", "洋館テラスと薔薇園（衣装「ゴスロリ」に合わせた背景）", "assets/bg-cos-gothloli.jpg"],
+["古代の森の遺跡", "🪄", "ancient forest ruins, sunbeams through trees, mossy stones, small waterfall", "古代の森の遺跡（衣装「エルフ」に合わせた背景）", "assets/bg-cos-elf.jpg"],
+["エルフの宮殿", "🪄", "elven palace hall, white marble, gold ornaments, soft divine light", "エルフの宮殿（衣装「エルフのお姫様」に合わせた背景）", "assets/bg-cos-elfprincess.jpg"],
+["修道院の回廊", "🪄", "monastery cloister, stone arches, quiet morning light, garden courtyard", "修道院の回廊（衣装「シスター」に合わせた背景）", "assets/bg-cos-nun.jpg"],
+["近未来ラボ", "🪄", "futuristic laboratory, hologram displays, blue neon light, machinery", "近未来ラボ（衣装「サイバーアンドロイド」に合わせた背景）", "assets/bg-cos-android.jpg"],
+["薔薇に覆われた廃墟の舞踏室", "🪄", "ruined ballroom covered in roses, moonlight, broken chandelier", "薔薇に覆われた廃墟の舞踏室（衣装「堕ちた薔薇姫」に合わせた背景）", "assets/bg-cos-fallenrose.jpg"],
+["ライブステージ", "🪄", "concert stage, colorful spotlights, glow sticks in audience, confetti", "ライブステージ（衣装「アイドル」に合わせた背景）", "assets/bg-cos-idol.jpg"],
+["バレエ劇場の舞台", "🪄", "ballet theater stage, velvet curtain, warm spotlight, wooden floor", "バレエ劇場の舞台（衣装「バレリーナ」に合わせた背景）", "assets/bg-cos-ballerina.jpg"],
+["森の泉", "🪄", "forest spring, crystal clear pond, fireflies, green light", "森の泉（衣装「エルフの森ドレス」に合わせた背景）", "assets/bg-cos-elf-forest.jpg"],
+["魔法道具屋の店先", "🪄", "magic item shop front, potion bottles in window, cobblestone street, daytime", "魔法道具屋の店先（衣装「魔女見習い」に合わせた背景）", "assets/bg-cos-witch-apprentice.jpg"],
+["雲の上の聖堂", "🪄", "sanctuary above clouds, white pillars, golden rays of light", "雲の上の聖堂（衣装「天使ドレス」に合わせた背景）", "assets/bg-cos-angel-dress.jpg"],
+["海賊船の甲板", "🪄", "pirate ship deck, ocean horizon, sunset, ropes and barrels", "海賊船の甲板（衣装「海賊船長」に合わせた背景）", "assets/bg-cos-pirate-captain.jpg"],
+["サーキットのピット", "🪄", "racing circuit pit lane, race car, checkered flags, daytime", "サーキットのピット（衣装「レースクイーン」に合わせた背景）", "assets/bg-cos-cos-racequeen.jpg"],
+["オーロラの雪原", "🪄", "snowfield under aurora sky, night, sparkling stars", "オーロラの雪原（衣装「オーロラチュール」に合わせた背景）", "assets/bg-cos-aurora-tulle.jpg"],
+]},
+{ name: "和風・アジア", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["中華街の夜市", "👘", "chinatown night market, red lanterns, neon signs, evening", "中華街の夜市（衣装「チャイナドレス」に合わせた背景）", "assets/bg-cos-china.jpg"],
+["和カフェの店内", "👘", "japanese cafe interior, wooden counter, noren curtain, warm afternoon light", "和カフェの店内（衣装「和風メイド」に合わせた背景）", "assets/bg-cos-wamaid.jpg"],
+["神社の参道・晴れの日", "👘", "shrine approach, sunny day, stone steps, pine trees, festive atmosphere", "神社の参道・晴れの日（衣装「振袖着物」に合わせた背景）", "assets/bg-cos-furisode.jpg"],
+["卒業式の校門前・桜", "👘", "school gate in spring, cherry blossoms, graduation day, bright sunlight", "卒業式の校門前・桜（衣装「卒業袴」に合わせた背景）", "assets/bg-cos-hakama.jpg"],
+["初詣の神社", "👘", "shrine during new year visit, festive stalls, clear winter sky", "初詣の神社（衣装「振袖」に合わせた背景）", "assets/bg-cos-new-furisode.jpg"],
+["大学の講堂前・桜", "👘", "university auditorium front, spring, falling cherry blossom petals", "大学の講堂前・桜（衣装「袴」に合わせた背景）", "assets/bg-cos-new-hakama.jpg"],
+["稲荷神社の千本鳥居", "👘", "fushimi inari shrine, thousand torii gates, late afternoon light", "稲荷神社の千本鳥居（衣装「狐巫女」に合わせた背景）", "assets/bg-cos-kitsune-miko.jpg"],
+["大正風の洋館街", "👘", "taisho-era street, western-style brick buildings, gas lamps, nostalgic afternoon", "大正風の洋館街（衣装「大正ロマン着物」に合わせた背景）", "assets/bg-cos-taisho-kimono.jpg"],
+["上海風バーラウンジ", "👘", "shanghai-style bar lounge, red and gold decor, dim jazz mood", "上海風バーラウンジ（衣装「チャイナドレス・赤」に合わせた背景）", "assets/bg-cos-china-red.jpg"],
+["青花瓷の茶館", "👘", "chinese tea house, blue and white porcelain decor, bamboo, daylight", "青花瓷の茶館（衣装「チャイナドレス・青花瓷」に合わせた背景）", "assets/bg-cos-china-blueporcelain.jpg"],
+["中華カフェ", "👘", "chinese cafe interior, red lanterns, wooden tables, warm light", "中華カフェ（衣装「中華メイド」に合わせた背景）", "assets/bg-cos-chinese-maid.jpg"],
+["中国の宮殿庭園", "👘", "chinese palace garden, pavilion, lotus pond, willow trees, soft daylight", "中国の宮殿庭園（衣装「漢服」に合わせた背景）", "assets/bg-cos-hanfu.jpg"],
+["中華街のカフェ前", "👘", "old chinatown street cafe, paper lanterns, afternoon", "中華街のカフェ前（衣装「改良漢服ドレス」に合わせた背景）", "assets/bg-cos-hanfu-dress.jpg"],
+["夏祭りの屋台通り", "👘", "summer festival street, food stalls, morning glory flowers, evening", "夏祭りの屋台通り（衣装「浴衣・朝顔柄」に合わせた背景）", "assets/bg-cos-yukata-asagao.jpg"],
+["金魚すくいの屋台・夕暮れ", "👘", "summer festival at dusk, goldfish scooping stall, paper lanterns", "金魚すくいの屋台・夕暮れ（衣装「浴衣・金魚柄」に合わせた背景）", "assets/bg-cos-yukata-kingyo.jpg"],
+["祇園の石畳・夕方", "👘", "gion stone-paved street at dusk, wooden machiya houses, lanterns", "祇園の石畳・夕方（衣装「芸者風ドレス」に合わせた背景）", "assets/bg-cos-geisha-dress.jpg"],
+["月夜の竹林", "👘", "bamboo forest at night, full moon, mist, ninja village rooftops in distance", "月夜の竹林（衣装「くノ一」に合わせた背景）", "assets/bg-cos-kunoichi.jpg"],
+["道場の庭", "👘", "dojo garden, wooden veranda, bamboo fence, clear morning", "道場の庭（衣装「女剣士」に合わせた背景）", "assets/bg-cos-onna-kenshi.jpg"],
+["遊郭通り・夜", "👘", "edo-period pleasure quarter street at night, lanterns, glamorous mood", "遊郭通り・夜（衣装「花魁風ドレス」に合わせた背景）", "assets/bg-cos-oiran-dress.jpg"],
+["雲上の天宮", "👘", "celestial palace above clouds, golden light, floating islands, dreamlike sky", "雲上の天宮（衣装「天女の羽衣ドレス」に合わせた背景）", "assets/bg-cos-tennyo-dress.jpg"],
+]},
+{ name: "アニメ・ゲーム風", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["魔法学園の中庭", "🎮", "magic academy courtyard, pastel sky, floating sparkles, fountain", "魔法学園の中庭（衣装「魔法少女（ピンク）」に合わせた背景）", "assets/bg-cos-magical-pink.jpg"],
+["ダークな魔法塔", "🎮", "dark magic tower interior, purple crystals, candles, night window", "ダークな魔法塔（衣装「魔法少女・ダーク」に合わせた背景）", "assets/bg-cos-magical-dark.jpg"],
+["月夜の屋上", "🎮", "rooftop at night, full moon, city lights below, starry sky", "月夜の屋上（衣装「セーラー戦士風」に合わせた背景）", "assets/bg-cos-sailor-warrior.jpg"],
+["宇宙艦の格納庫", "🎮", "spaceship hangar, giant mecha in background, blue lights, futuristic", "宇宙艦の格納庫（衣装「メカパイロットスーツ」に合わせた背景）", "assets/bg-cos-mecha-pilot.jpg"],
+["草原と遠くの城", "🎮", "fantasy grassland, castle in distance, blue sky, adventure mood", "草原と遠くの城（衣装「RPG勇者」に合わせた背景）", "assets/bg-cos-rpg-hero.jpg"],
+["魔法図書館", "🎮", "magic library, towering bookshelves, floating candles, warm glow", "魔法図書館（衣装「RPG魔法使い」に合わせた背景）", "assets/bg-cos-rpg-wizard.jpg"],
+["アリーナステージ", "🎮", "arena stage, penlights, laser lights, big screen, night concert", "アリーナステージ（衣装「アイドルステージ衣装」に合わせた背景）", "assets/bg-cos-idol-stage.jpg"],
+["ゲーミングルーム", "🎮", "gaming room, rgb lighting, multiple monitors, neon sign, night", "ゲーミングルーム（衣装「サイバーストリーマー」に合わせた背景）", "assets/bg-cos-cyber-streamer.jpg"],
+["配信部屋・夕方", "🎮", "cozy room with gaming setup, cat plushies, warm evening light", "配信部屋・夕方（衣装「猫耳ゲーマー」に合わせた背景）", "assets/bg-cos-neko-gamer.jpg"],
+["貴族の屋敷・舞踏会", "🎮", "noble mansion ballroom, chandelier, red roses, night", "貴族の屋敷・舞踏会（衣装「ヴァンパイア令嬢」に合わせた背景）", "assets/bg-cos-vampire-lady.jpg"],
+]},
+{ name: "水着", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["南国のプライベートビーチ", "👙", "tropical private beach, white sand, turquoise sea, palm tree shade", "南国のプライベートビーチ（衣装「マイクロビキニ」に合わせた背景）", "assets/bg-cos-microbikini.jpg"],
+["リゾートプールサイド", "👙", "resort poolside, white parasol, blue pool, summer sunlight", "リゾートプールサイド（衣装「フリル白ビキニ」に合わせた背景）", "assets/bg-cos-whitebikini.jpg"],
+["学校のプール", "👙", "school swimming pool, summer, blue sky, poolside tiles", "学校のプール（衣装「スク水」に合わせた背景）", "assets/bg-cos-sukumizu.jpg"],
+["高級ホテルのプール・夕方", "👙", "luxury hotel pool at dusk, city view, ambient lights", "高級ホテルのプール・夕方（衣装「モノキニ（黒）」に合わせた背景）", "assets/bg-cos-monokini.jpg"],
+["白いリゾートヴィラのプール", "👙", "white resort villa pool, minimalist, bright midday sun", "白いリゾートヴィラのプール（衣装「白モノキニ」に合わせた背景）", "assets/bg-cos-whitemonokini.jpg"],
+]},
+{ name: "ランジェリー・部屋着", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["パステルの寝室・夜", "🌙", "pastel bedroom at night, vanity mirror with bulbs, soft pink tones", "パステルの寝室・夜（衣装「サテンスリップ（ピンク）」に合わせた背景）", "assets/bg-cos-pinkslip.jpg"],
+["ワインレッドの寝室・キャンドル", "🌙", "bedroom with wine-red accents, candlelight, elegant night mood", "ワインレッドの寝室・キャンドル（衣装「サテンスリップ（ワイン）」に合わせた背景）", "assets/bg-cos-wineslip.jpg"],
+["水色の部屋・朝", "🌙", "light blue bedroom, morning, sheer curtains, fresh air", "水色の部屋・朝（衣装「キャミソールセット（水色）」に合わせた背景）", "assets/bg-cos-camisoleset.jpg"],
+["ホテルのスイートルーム", "🌙", "hotel suite room, evening, city night view from window, warm lamps", "ホテルのスイートルーム（衣装「ローブ付きサテンセット」に合わせた背景）", "assets/bg-cos-robeset.jpg"],
+["黒基調のモダンな寝室", "🌙", "modern black bedroom, night, moody indirect lighting", "黒基調のモダンな寝室（衣装「黒サテン＆ローブセット」に合わせた背景）", "assets/bg-cos-blacksatinset.jpg"],
+]},
+{ name: "セクシー", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["猫カフェ", "💋", "cat cafe interior, cushions, cat tower, warm cozy light", "猫カフェ（衣装「猫耳メイド」に合わせた背景）", "assets/bg-cos-catmaid.jpg"],
+["カジノVIPルーム", "💋", "casino vip room, purple neon light, leather sofa, night", "カジノVIPルーム（衣装「逆バニー」に合わせた背景）", "assets/bg-cos-revbunny.jpg"],
+["寝室・朝の光", "💋", "bedroom in morning light, lace curtains, soft pastel bedding", "寝室・朝の光（衣装「ベビードール」に合わせた背景）", "assets/bg-cos-babydoll.jpg"],
+["競泳プール", "💋", "indoor swimming pool, lanes, starting blocks, bright daylight through skylight", "競泳プール（衣装「ハイレグ競泳」に合わせた背景）", "assets/bg-cos-highleg.jpg"],
+["冬のカフェテラス", "💋", "winter cafe terrace, warm drink steam, evening light, knit decor", "冬のカフェテラス（衣装「ハートカットアウト」に合わせた背景）", "assets/bg-cos-heartcut.jpg"],
+["高級中華レストラン", "💋", "luxury chinese restaurant, round table, golden decor, dim elegant light", "高級中華レストラン（衣装「深スリットチャイナ」に合わせた背景）", "assets/bg-cos-deepchina.jpg"],
+["サバンナの夕景", "💋", "savanna at sunset, acacia tree, golden grassland, dramatic sky", "サバンナの夕景（衣装「女豹レオタード」に合わせた背景）", "assets/bg-cos-leopard.jpg"],
+["夜の繁華街", "💋", "downtown street at night, neon signs, police box, urban", "夜の繁華街（衣装「ミニスカポリス」に合わせた背景）", "assets/bg-cos-minipolice.jpg"],
+["診察室", "💋", "clinic examination room, white and mint green, bright clean light", "診察室（衣装「セクシーナース」に合わせた背景）", "assets/bg-cos-sexynurse.jpg"],
+["カジノのバーカウンター", "💋", "casino bar counter, night, bottle shelf, moody lighting", "カジノのバーカウンター（衣装「網タイツバニー」に合わせた背景）", "assets/bg-cos-fishbunny.jpg"],
+["魔界の寝室", "💋", "demon realm bedroom, dark red tones, candles, gothic bed", "魔界の寝室（衣装「サキュバス」に合わせた背景）", "assets/bg-cos-cos-succubus.jpg"],
+["岩場のビーチ", "💋", "rocky beach cove, clear sea, summer sun", "岩場のビーチ（衣装「ストリングビキニ（赤）」に合わせた背景）", "assets/bg-cos-cos-bikini-red.jpg"],
+["ビーチパラソルの下", "💋", "under a beach parasol, sandy beach, tropical drink on side table", "ビーチパラソルの下（衣装「フリルビキニ」に合わせた背景）", "assets/bg-cos-cos-bikini-frill.jpg"],
+["ジャングルリゾートプール", "💋", "jungle resort pool, tropical plants, waterfall feature", "ジャングルリゾートプール（衣装「ヒョウ柄ビキニ」に合わせた背景）", "assets/bg-cos-cos-bikini-leopard.jpg"],
+["ハワイアンビーチ・夕景", "💋", "hawaiian beach, hibiscus flowers, palm trees, sunset glow", "ハワイアンビーチ・夕景（衣装「パレオ付き花柄ビキニ」に合わせた背景）", "assets/bg-cos-cos-bikini-floral.jpg"],
+["ローズピンクの寝室", "💋", "rose pink bedroom, satin bedding, soft night light", "ローズピンクの寝室（衣装「キャミソールセット」に合わせた背景）", "assets/bg-cos-cos-camisole-set.jpg"],
+]},
+{ name: "アダルト", desc: "コスプレ衣装に合わせて設計・生成した背景プレート", items: [
+["洋館のキッチン・朝", "🔞", "mansion kitchen, morning sunlight, marble counter, hanging utensils", "洋館のキッチン・朝（衣装「シースルーメイド」に合わせた背景）", "assets/bg-cos-sheermaid.jpg"],
+["地下クラブ", "🔞", "underground club, red neon, dark industrial interior, night", "地下クラブ（衣装「ハーネス」に合わせた背景）", "assets/bg-cos-harness.jpg"],
+["ビクトリアンな寝室", "🔞", "victorian bedroom, antique furniture, lace curtains, candlelight", "ビクトリアンな寝室（衣装「コルセットランジェリー」に合わせた背景）", "assets/bg-cos-cos-corset.jpg"],
+["革張りの地下室", "🔞", "leather furnished basement room, dark moody light, night", "革張りの地下室（衣装「ボンテージ（レザー）」に合わせた背景）", "assets/bg-cos-bondage-leather.jpg"],
+["黒いスタジオ", "🔞", "black studio, glossy floor reflection, red accent light", "黒いスタジオ（衣装「ボンテージ（ラバー）」に合わせた背景）", "assets/bg-cos-bondage-latex.jpg"],
+["インダストリアルな倉庫", "🔞", "industrial warehouse interior, moody light, metal structures", "インダストリアルな倉庫（衣装「ボンデージスーツ」に合わせた背景）", "assets/bg-cos-bondage-suit.jpg"],
+["和室・畳の部屋", "🔞", "japanese tatami room, shoji screens, dim evening light", "和室・畳の部屋（衣装「緊縛（亀甲縛り）」に合わせた背景）", "assets/bg-cos-kikkou.jpg"],
+["リビングのカーペット", "🔞", "living room carpet, sofa, pet bed and toys, warm light", "リビングのカーペット（衣装「ペットプレイ（犬）」に合わせた背景）", "assets/bg-cos-pet-dog.jpg"],
+["猫タワーのある部屋", "🔞", "room with cat tower, cushions, sunlight from window", "猫タワーのある部屋（衣装「ペットプレイ（猫）」に合わせた背景）", "assets/bg-cos-pet-cat.jpg"],
+["キッチン・朝", "🔞", "kitchen in morning, breakfast ingredients on counter, warm sunlight", "キッチン・朝（衣装「裸エプロン」に合わせた背景）", "assets/bg-cos-naked-apron.jpg"],
+["夜の路地裏", "🔞", "back alley at night, neon reflections on wet pavement", "夜の路地裏（衣装「コンドームベルト×ロングコート」に合わせた背景）", "assets/bg-cos-condom-belt-coat.jpg"],
 ]},
 ]},
 ]

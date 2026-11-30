@@ -1,8 +1,0 @@
-{
-  "runtime": "static",
-  "platformVersion": 15,
-  "entry": "index.html",
-  "name": "カメラアングル早見表",
-  "slug": "kameraanguruzao-jian-biao",
-  "managedCronJobs": []
-}

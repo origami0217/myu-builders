@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>コスプレカタログ</title>
+    <title>衣装カタログ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -141,6 +141,19 @@
         background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
         padding: 16px; text-decoration: none; color: var(--ink);
       }
+      .collection-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .collection-tab {
+        display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 0.95rem;
+        color: var(--ink); background: var(--surface); border: 2px solid var(--line);
+        border-radius: 999px; padding: 9px 18px;
+      }
+      .collection-tab:hover { border-color: var(--accent); }
+      .collection-tab .n { color: var(--ink-soft); font-size: 0.74rem; font-weight: 700; }
+      .collection-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .collection-tab.active .n { color: inherit; opacity: 0.75; }
+      @media (prefers-color-scheme: dark) { .collection-tab.active { color: #2c1220; } }
+      .collection-note { margin: 10px 2px 0; font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6; }
       a.branch-card { transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease; }
       a.branch-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
       .branch-card.current { border-color: var(--accent); background: var(--accent-soft); }
@@ -297,6 +310,16 @@
         position: relative;
       }
       .detail-photo #d-img { cursor: zoom-in; }
+      .detail-side { display: grid; gap: 14px; align-content: start; }
+      .ref-photo {
+        margin: 0; border-radius: 16px; overflow: hidden;
+        border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+      }
+      .ref-photo .ref-label {
+        font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold);
+        padding: 10px 14px 8px;
+      }
+      .ref-photo img { width: 100%; height: auto; }
       .detail-info .no { font-size: 11px; font-weight: 900; letter-spacing: 0.16em; color: var(--gold); }
       .detail-info h2 {
         font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
@@ -549,15 +572,11 @@
     <div class="wrap">
       <!-- ======= ハブへ戻るバー（一覧・詳細の両方で常時表示） ======= -->
       <div class="hub-bar">
-        <a class="hub-back" href="../comfyuipuronputobiruda/">
+        <a class="hub-back" href="/spaces/v2/comfyuipuronputobiruda/">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
           ハブに戻る
         </a>
         <div class="hub-right">
-          <a class="hub-alt" href="../miyuuzhao-seti-ebiruda/">
-            私服カタログへ
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
-          </a>
           <span class="hub-label">ComfyUIプロンプトビルダー（最終調整・出力）へ</span>
         </div>
       </div>
@@ -565,16 +584,13 @@
       <!-- ======= 一覧ページ ======= -->
       <section id="view-list">
         <div class="lead">
-          <h1><span class="accent">コスプレ</span>カタログ</h1>
-          <p>105着の着せ替えカタログ。プロンプトは衣装だけの内容だから、ほかのキャラに着せるときもそのまま使えるよ。78着に見本イラストが付いていて、うち25着はお友達の詩織がモデルだよ。気になる1着を開くと、左に大きな立ち絵、右にプロンプトが表示されるよ。詳細ではカラーテーマ（18色）も選べて、レースクイーンのチームカラーみたいに衣装の色味を変えられるよ。残り27着は見本イラスト準備中のためプレースホルダー表示だよ。</p>
+          <h1><span class="accent">衣装</span>カタログ</h1>
+          <p>コスプレ衣装518着を画像で選べる衣装カタログ。プロンプトは衣装だけの内容だから、ほかのキャラに着せるときもそのまま使えるよ。気になる1着を開くと、左に大きな立ち絵、右にプロンプトが表示されるよ。コスプレの詳細ではカラーテーマ（18色）も選べて、レースクイーンのチームカラーみたいに衣装の色味を変えられるよ。私服はコスプレ内の「私服」カテゴリに、ミュウ・詩織・優子・彩花・りいなの5人ぶん×5着を新規で用意したよ。カテゴリの末尾には、シチュエーションビルダーから引っ越してきた着衣・脱衣27件（脱衣アクション／全裸・半裸の状態／着衣状態（要素））も入っているよ。</p>
           <div class="meta-line">
-            <span class="meta-chip">全105着</span>
+            <span class="meta-chip">全518件</span>
+            <span class="meta-chip">末尾カテゴリに着衣・脱衣27件</span>
+            <span class="meta-chip">見本イラスト付き</span>
             <span class="meta-chip">カラーテーマ18色対応（詳細から選択）</span>
-            <span class="meta-chip">新規13着追加（オーナー提供・画像付き）</span>
-            <span class="meta-chip">新規7着追加（制服系3＋ファンタジー・イベント4）</span>
-            <span class="meta-chip">新規26着追加（和・中華系16＋アニメ・ゲーム10）</span>
-            <span class="meta-chip">見本6着を追加登録 NEW（和・中華系／詩織モデル1着）</span>
-            <span class="meta-chip">「アダルト」11着に拡充（移動3＋新規4）NEW</span>
             <span class="meta-chip">seed 939393 固定</span>
             <span class="meta-chip">LoRA myu_original_v2（0.8）</span>
             <span class="meta-chip">立ちポーズ・全身・やさしい笑顔</span>
@@ -582,31 +598,15 @@
         </div>
 
         <nav class="room-nav" aria-label="部屋ナビ">
-          <a href="../comfyuipuronputobiruda/">ハブ：ComfyUIプロンプトビルダー</a>
-          <span aria-current="page">衣装：コスプレカタログ</span>
-          <a href="../miyuuzhao-seti-ebiruda/">衣装：着せ替えビルダー（私服）</a>
-          <a href="../kameraanguruzao-jian-biao/">カメラ：アングル早見表</a>
-        </nav>
+          <a href="/spaces/v2/comfyuipuronputobiruda/">ハブ：ComfyUIプロンプトビルダー</a>
+          <span aria-current="page">衣装：衣装カタログ</span>
+                  </nav>
 
-        <div class="branch" aria-label="衣装の種類を選ぶ">
-          <div class="branch-card current" aria-current="true">
-            <div class="b-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.4L12 15l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg>
-            </div>
-            <div>
-              <div class="b-title">コスプレ <span class="b-badge">このページ</span></div>
-              <p class="b-desc">全105着を画像で選ぶカタログ。開いた詳細から全体プロンプトとDanbooruタグをコピーして、ハブに貼るだけ。</p>
-            </div>
+        <div class="branch" aria-label="コレクション">
+          <div class="collection-tabs" aria-label="コレクション">
+            <span class="collection-tab active" aria-current="true">コスプレ<span class="n">518</span></span>
           </div>
-          <a class="branch-card" href="../miyuuzhao-seti-ebiruda/">
-            <div class="b-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-            </div>
-            <div>
-              <div class="b-title">私服 <span class="b-badge go">着せ替えビルダーへ →</span></div>
-              <p class="b-desc">プリセット40種と、トップス／ボトムスなどのパーツ＋色テーマで組む私服はこちら。選んだ断片はハブに貼って合流。</p>
-            </div>
-          </a>
+          <p class="collection-note" id="collection-note">コスプレ衣装518着を画像で選ぶカタログ。末尾のカテゴリには着衣・脱衣27件（脱衣アクション14件／全裸・半裸の状態8件／着衣状態（要素）5件）も含まれているよ。開いた詳細から全体プロンプトとDanbooruタグをコピーして、ハブに貼るだけ。</p>
         </div>
 
         <div class="controls">
@@ -615,7 +615,7 @@
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
               <input id="search" type="search" placeholder="衣装名・タグで探す（例：ビキニ、bikini、下着）" autocomplete="off" />
             </label>
-            <span class="count-badge"><b id="hit-count">105</b> 着ヒット</span>
+            <span class="count-badge"><b id="hit-count">386</b> 着ヒット</span>
           </div>
           <div class="add-row">
             <button class="add-btn" type="button" id="add-btn">
@@ -631,7 +631,7 @@
         <p class="empty" id="empty" hidden>見つからなかった…検索ワードを変えてみて</p>
         <nav class="pager" id="pager" aria-label="ページ送り"></nav>
         <div style="text-align:center; margin-top:30px;">
-          <a class="hub-back" href="../comfyuipuronputobiruda/">
+          <a class="hub-back" href="/spaces/v2/comfyuipuronputobiruda/">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
             ハブに戻る（ComfyUIプロンプトビルダー）
           </a>
@@ -646,13 +646,19 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
               カタログ一覧へ戻る
             </button>
-            <a href="../comfyuipuronputobiruda/" style="display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:900; font-size:14.5px; text-decoration:none; padding:6px 0;">
+            <a href="/spaces/v2/comfyuipuronputobiruda/" style="display:inline-flex; align-items:center; gap:6px; color:var(--accent); font-weight:900; font-size:14.5px; text-decoration:none; padding:6px 0;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
               ハブ（プロンプトビルダー）に戻る
             </a>
           </div>
           <div class="detail-layout">
+            <div class="detail-side">
             <div class="detail-photo"><img id="d-img" alt="" /><span class="zoom-badge" id="d-zoom-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/><path d="M11 8v6M8 11h6"/></svg>タップで拡大</span><div id="d-noimg" class="detail-noimg" hidden><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg><div class="ph-label">NO IMAGE</div><div class="ph-name" id="d-noimg-name"></div><div class="ph-sub">見本イラスト準備中<br />プロンプトとタグはそのまま使えるよ</div></div></div>
+            <figure class="ref-photo" id="d-ref" hidden>
+              <figcaption class="ref-label">実物・参考写真</figcaption>
+              <img id="d-ref-img" alt="" />
+            </figure>
+            </div>
             <div class="detail-info">
               <div class="no" id="d-no"></div>
               <h2 id="d-name"></h2>
@@ -709,8 +715,7 @@
                 seed <b>939393</b> ／ 832×1216 ／ steps 28 ／ CFG 5.5 ／ euler_ancestral
               </p>
               <div class="detail-links">
-                <a href="../comfyuipuronputobiruda/">コピーしたらハブで最終調整 →</a>
-                <a href="../miyuuzhao-seti-ebiruda/">私服は着せ替えビルダーで選ぶ →</a>
+                <a href="/spaces/v2/comfyuipuronputobiruda/">コピーしたらハブで最終調整 →</a>
               </div>
 
               <div class="manage-row">
@@ -864,68 +869,137 @@
 
       var CATEGORIES = [
         { id: "all",     name: "すべて" },
-        { id: "classic", name: "定番" },
-        { id: "uniform", name: "制服系" },
-        { id: "fantasy", name: "ファンタジー・イベント" },
-        { id: "wa",      name: "和・中華系" },
-        { id: "animegame", name: "アニメ・ゲーム" },
-        { id: "spicy",   name: "際どい系" },
-        { id: "swim",    name: "水着系" },
-        { id: "lingerie", name: "下着・ランジェリー系" },
-        { id: "adult",   name: "アダルト" }
+        { id: "casual", name: "普通" },
+        { id: "shifuku", name: "私服" },
+        { id: "dress", name: "ドレス" },
+        { id: "animegame", name: "アニメ・漫画・ゲーム" },
+        { id: "uniform", name: "制服・職業" },
+        { id: "season", name: "シーズン・イベント" },
+        { id: "animal", name: "アニマル" },
+        { id: "fantasy", name: "ファンタジー・童話" },
+        { id: "wa", name: "和風・和装" },
+        { id: "asia", name: "民族衣装（アジアン）" },
+        { id: "west", name: "民族衣装（西欧）" },
+        { id: "daring", name: "際どい系" },
+        { id: "swim", name: "水着" },
+        { id: "lingerie", name: "下着" },
+        { id: "sexy", name: "セクシー" },
+        { id: "bondage", name: "ボンテージ" },
+        { id: "ecchi", name: "エッチ" },
+        { id: "undress-act", name: "着衣・脱衣：脱衣アクション" },
+        { id: "undress-state", name: "着衣・脱衣：全裸・半裸の状態" },
+        { id: "undress-wear", name: "着衣・脱衣：着衣状態（要素）" }
       ];
       var CAT_NAME = {};
       CATEGORIES.forEach(function (c) { CAT_NAME[c.id] = c.name; });
 
       var BASE_ITEMS = [
         /* 定番 */
-        { key: "negligee", name: "ネグリジェ", cat: "classic", jp: "透け感のあるネグリジェ。レースの縁取り、細い肩紐、胸元の開いた上品なシルエット。サテンの光沢感のある薄手生地で、裾は膝上丈のAラインシルエット。胸元のレースは花柄モチーフ", tags: "negligee, sheer nightgown, lace trim, thin straps, open neckline, satin fabric, floral lace, a-line silhouette, above-knee length" },
-        { key: "bunny", name: "バニースーツ", cat: "classic", jp: "バニースーツ。うさ耳カチューシャ、蝶ネクタイ、袖カフス、網タイツの王道バニー。光沢のあるストレッチサテンのレオタード型で、脚の付け根が高いハイレグカット。足元はハイヒール", tags: "bunny suit, bunny ears, bowtie, cuffs, fishnet stockings, satin leotard, high-cut leg, high heels" },
+        { key: "negligee", name: "ネグリジェ", cat: "lingerie", jp: "透け感のあるネグリジェ。レースの縁取り、細い肩紐、胸元の開いた上品なシルエット。サテンの光沢感のある薄手生地で、裾は膝上丈のAラインシルエット。胸元のレースは花柄モチーフ", tags: "negligee, sheer nightgown, lace trim, thin straps, open neckline, satin fabric, floral lace, a-line silhouette, above-knee length" },
+        { key: "bunny", name: "バニースーツ", cat: "animal", jp: "バニースーツ。うさ耳カチューシャ、蝶ネクタイ、袖カフス、網タイツの王道バニー。光沢のあるストレッチサテンのレオタード型で、脚の付け根が高いハイレグカット。足元はハイヒール", tags: "bunny suit, bunny ears, bowtie, cuffs, fishnet stockings, satin leotard, high-cut leg, high heels" },
         { key: "sailor", name: "セーラー服・冬服", cat: "uniform", who: "詩織", jp: "長袖のセーラー服コス（冬服）。ネッカチーフ、プリーツスカート。襟と袖口にライン入りのセーラーカラーで、スカートは膝上丈の細かいプリーツ仕立て。足元はローファー", tags: "sailor costume, serafuku cosplay, long sleeves, neckerchief, pleated skirt, lined sailor collar, knee-length skirt, loafers" },
-        { key: "maid", name: "メイド", cat: "classic", jp: "王道メイド服。エプロン、ヘッドドレス、フリルたっぷりのスカート。パフスリーブのワンピースに、裾フリルとレース縁取りのあるエプロンを重ねた構成。スカートは膝上丈のフレアシルエット", tags: "maid outfit, apron, headdress, frilled skirt, puff sleeves, lace-trimmed apron, knee-length flared skirt" },
-        { key: "nurse", name: "ナース", cat: "classic", who: "詩織", jp: "ナース服。ナースキャップ、タイトなミニ丈ワンピース型ユニフォーム。フロントボタンデザインのシャツワンピース型で、ウエストにダーツの入ったフィット感のあるシルエット。足元はパンプス", tags: "nurse outfit, nurse cap, tight mini dress, uniform, front button design, fitted shirt dress, pumps" },
-        { key: "miko", name: "巫女", cat: "classic", jp: "羽織に袴の巫女装束。水引のような紐飾り。袖は筒袖デザイン、袴はプリーツ入りの行灯型。足袋と草履を合わせた装束構成", tags: "miko outfit, shrine maiden, hakama, haori, mizuhiki cord, narrow sleeves, pleated hakama, tabi socks, zori sandals" },
-        { key: "devil", name: "悪魔コス", cat: "classic", who: "詩織", jp: "ゴシックドレスの悪魔コス。角、コウモリ羽、尻尾、厚底ブーツ。ベルベット調の光沢生地で、裾が広がるAラインのロングドレス。背中のコウモリ羽は膜状のデザイン", tags: "devil costume, demon horns, demon wings, demon tail, gothic dress, platform boots, velvet dress, a-line long dress, membranous wings" },
-        { key: "santa", name: "サンタコス", cat: "classic", jp: "サンタドレス。ファーの縁取り、サンタ帽、ベルトとブーツを合わせたクリスマスコス。ドレスはファー縁取りのフレアなミニ丈で、太めのバックルベルトがウエストマークになるデザイン", tags: "santa costume, santa dress, fur trim, santa hat, belt, boots, flared mini dress, wide buckle belt" },
+        { key: "maid", name: "メイド", cat: "uniform", jp: "王道メイド服。エプロン、ヘッドドレス、フリルたっぷりのスカート。パフスリーブのワンピースに、裾フリルとレース縁取りのあるエプロンを重ねた構成。スカートは膝上丈のフレアシルエット", tags: "maid outfit, apron, headdress, frilled skirt, puff sleeves, lace-trimmed apron, knee-length flared skirt" },
+        { key: "sheermaid-net", name: "シースルーメイド", cat: "uniform", who: "優子", jp: "黒のシースルー（フィッシュネット／メッシュ）メイド服。トップスは黒メッシュの七分袖で、襟ぐりに白レースフリル、胸元に小さな黒リボン。オフショルダーでも着られるデザイン。ウエストは黒レースの帯で、黒のミニスカート（裾に白レース）に黒リボン付きの白エプロンを重ねた構成。片太ももに白レースのレッグガーター（黒リボン）、足元は白フリルと黒リボン付きの黒フィッシュネットハイソックス。背中はウエストに白リボンの結び目。白フリルのメイドカチューシャ付き", tags: "sheer maid outfit, fishnet maid costume, black fishnet mesh top, see-through mesh fabric, three-quarter sleeves, off-shoulder neckline, white lace frill collar, small black ribbon bows on chest, black lace waistband, black mini skirt, white lace hem, white apron with black ribbon bow, white lace leg garter with black ribbon on one thigh, black fishnet knee-high socks with white frill tops and black ribbons, white frilled maid headdress" },
+        { key: "nurse", name: "ナース", cat: "uniform", who: "詩織", jp: "ナース服。ナースキャップ、タイトなミニ丈ワンピース型ユニフォーム。フロントボタンデザインのシャツワンピース型で、ウエストにダーツの入ったフィット感のあるシルエット。足元はパンプス", tags: "nurse outfit, nurse cap, tight mini dress, uniform, front button design, fitted shirt dress, pumps" },
+        { key: "miko", name: "巫女", cat: "wa", jp: "羽織に袴の巫女装束。水引のような紐飾り。袖は筒袖デザイン、袴はプリーツ入りの行灯型。足袋と草履を合わせた装束構成", tags: "miko outfit, shrine maiden, hakama, haori, mizuhiki cord, narrow sleeves, pleated hakama, tabi socks, zori sandals" },
+        { key: "devil", name: "悪魔コス", cat: "season", who: "詩織", jp: "ゴシックドレスの悪魔コス。角、コウモリ羽、尻尾、厚底ブーツ。ベルベット調の光沢生地で、裾が広がるAラインのロングドレス。背中のコウモリ羽は膜状のデザイン", tags: "devil costume, demon horns, demon wings, demon tail, gothic dress, platform boots, velvet dress, a-line long dress, membranous wings" },
+        { key: "santa", name: "サンタコス", cat: "season", jp: "サンタドレス。ファーの縁取り、サンタ帽、ベルトとブーツを合わせたクリスマスコス。ドレスはファー縁取りのフレアなミニ丈で、太めのバックルベルトがウエストマークになるデザイン", tags: "santa costume, santa dress, fur trim, santa hat, belt, boots, flared mini dress, wide buckle belt" },
         /* 制服系 */
         { key: "police", name: "警察官", cat: "uniform", who: "詩織", jp: "警察制服。制帽、バッジ、ネクタイ、タイトスカートの婦警スタイル。ジャケットはダブルのフロントボタンデザインで肩章付き、スカートは膝上丈のタイトシルエット", tags: "police uniform, policewoman, peaked cap, badge, necktie, pencil skirt, double-breasted jacket, epaulettes, knee-length skirt" },
         { key: "military", name: "軍服", cat: "uniform", jp: "軍服。制帽、肩章、ボタン、カーゴパンツに編み上げブーツの凛々しい軍装。硬めのツイル生地のジャケットはスタンドカラーで、金属ボタンが二列並ぶフロントデザイン", tags: "military uniform, military jacket, peaked cap, epaulettes, buttons, cargo pants, lace-up boots, twill fabric, stand collar, double-breasted, metal buttons" },
         { key: "ca", name: "CA", cat: "uniform", who: "詩織", jp: "スーツの客室乗務員制服。スカーフ、小さなピルボックス帽、ヒール。テーラードジャケットとタイトスカートのスーツ構成で、ジャケットはフロントボタンデザイン。スカーフは結び目デザインの首元アクセント", tags: "flight attendant uniform, cabin attendant, scarf, suit, pillbox hat, high heels, tailored jacket, pencil skirt, knotted scarf" },
         { key: "agent", name: "エージェント", cat: "uniform", jp: "ボディスーツのスパイコス。サングラスとイヤーピースでミッション感。光沢のあるストレッチ素材の全身ボディスーツで、フロントジップデザイン。太腿にはベルトホルダー付き", tags: "spy outfit, bodysuit, agent, sunglasses, earpiece, glossy stretch fabric, front zipper design, thigh holster belt" },
         /* ファンタジー・イベント */
-        { key: "magical", name: "魔法少女", cat: "fantasy", who: "詩織", jp: "フリルドレスの魔法少女コス。リボンと手袋、魔法のステッキ。サテンとチュールを重ねたスカートで、ウエストに大きなリボン。袖はパフスリーブデザイン", tags: "magical girl, frilled dress, ribbon, gloves, magic wand, layered tulle skirt, large waist ribbon, puff sleeves" },
-        { key: "witch", name: "魔女", cat: "fantasy", jp: "ドレスと三角帽子の魔女コス。マントを羽織ったハロウィンの定番。裾がアシンメトリーなロングドレスに長いマントを重ねた構成で、帽子はつば広のとんがりデザイン", tags: "witch costume, witch hat, dress, cape, halloween, asymmetrical hem, long dress, long cape, wide-brimmed hat" },
-        { key: "vampire", name: "ヴァンパイア", cat: "fantasy", jp: "ゴシックドレスのヴァンパイア。マント、牙、チョーカーで妖しく。ベルベットのロングドレスはハイネックデザインで、裾にレースの縁取り。マントは長めのドレープシルエット", tags: "vampire costume, gothic dress, cape, fangs, choker, velvet fabric, high neck dress, lace-trimmed hem, long cape" },
-        { key: "wedding", name: "ウェディングドレス", cat: "fantasy", who: "詩織", jp: "ウェディングドレス。ベール、手袋、ブーケを持った花嫁姿。何層ものチュールが広がるプリンセスラインのロングドレスで、胸元にレースのモチーフ刺繍。ベールはロング丈", tags: "wedding dress, bridal veil, bouquet, gloves, layered tulle skirt, princess silhouette, lace embroidery, long veil" },
-        { key: "gothloli", name: "ゴスロリ", cat: "fantasy", jp: "フリルのゴシックロリータ。ヘッドドレス、コルセット風ウエスト、レースの日傘。ジャンパースカート型のドレスにレースたっぷりのブラウスを重ねた構成で、スカートはティアード状の段フリル仕立て", tags: "gothic lolita, frilled dress, headdress, corset waist, lace trim, lace parasol, jumper skirt, lace blouse, tiered skirt" },
+        { key: "magical", name: "魔法少女", cat: "animegame", who: "詩織", jp: "フリルドレスの魔法少女コス。リボンと手袋、魔法のステッキ。サテンとチュールを重ねたスカートで、ウエストに大きなリボン。袖はパフスリーブデザイン", tags: "magical girl, frilled dress, ribbon, gloves, magic wand, layered tulle skirt, large waist ribbon, puff sleeves" },
+        { key: "witch", name: "魔女", cat: "season", jp: "ドレスと三角帽子の魔女コス。マントを羽織ったハロウィンの定番。裾がアシンメトリーなロングドレスに長いマントを重ねた構成で、帽子はつば広のとんがりデザイン", tags: "witch costume, witch hat, dress, cape, halloween, asymmetrical hem, long dress, long cape, wide-brimmed hat" },
+        { key: "vampire", name: "ヴァンパイア", cat: "season", jp: "ゴシックドレスのヴァンパイア。マント、牙、チョーカーで妖しく。ベルベットのロングドレスはハイネックデザインで、裾にレースの縁取り。マントは長めのドレープシルエット", tags: "vampire costume, gothic dress, cape, fangs, choker, velvet fabric, high neck dress, lace-trimmed hem, long cape" },
+        { key: "wedding", name: "ウェディングドレス", cat: "dress", who: "詩織", jp: "ウェディングドレス。ベール、手袋、ブーケを持った花嫁姿。何層ものチュールが広がるプリンセスラインのロングドレスで、胸元にレースのモチーフ刺繍。ベールはロング丈", tags: "wedding dress, bridal veil, bouquet, gloves, layered tulle skirt, princess silhouette, lace embroidery, long veil" },
+        { key: "gothloli", name: "ゴスロリ", cat: "casual", jp: "フリルのゴシックロリータ。ヘッドドレス、コルセット風ウエスト、レースの日傘。ジャンパースカート型のドレスにレースたっぷりのブラウスを重ねた構成で、スカートはティアード状の段フリル仕立て", tags: "gothic lolita, frilled dress, headdress, corset waist, lace trim, lace parasol, jumper skirt, lace blouse, tiered skirt" },
         { key: "elf", name: "エルフ", cat: "fantasy", jp: "ロングドレスのエルフ。尖り耳、ファー付きマント、サークレット、深いスリット。薄手で光沢のある生地のドレスは、袖が長く広がるデザイン。サークレットは葉モチーフの金属細工", tags: "elf costume, pointy ears, long dress, circlet, fur-trimmed cape, side slit, long flowing sleeves, leaf motif circlet, draped fabric" },
         { key: "elfprincess", name: "エルフのお姫様", cat: "fantasy", jp: "エルフのお姫様のロングドレス。葉模様の刺繍、マント、宝石付きのサークレット、尖り耳、裾の深いスリット。足元はストラップ付きハイヒール。ドレスの裾はレース縁取りで、袖は透け感のある長袖デザイン", tags: "elf princess, elf costume, pointy ears, long dress, leaf embroidery, cape, circlet, gemstone accessories, side slit, strappy high heels, lace-trimmed hem, sheer long sleeves" },
-        { key: "nun", name: "シスター", cat: "fantasy", who: "詩織", jp: "修道服のシスターコス。ベールと十字架のネックレスで清楚に。ロング丈のワンピース型修道服に共布のベールを重ねた構成で、ウエストはロープベルト風の紐デザイン", tags: "nun costume, habit, veil, cross necklace, long habit dress, rope belt, modest silhouette" },
-        { key: "android", name: "サイバーアンドロイド", cat: "fantasy", jp: "近未来ボディスーツ。機械関節とハーネス、ヘッドセットが映えるサイバーアンドロイド。メタリックな光沢のボディスーツに、発光ライン風のパイピング装飾。関節部分はセグメント状の機械デザイン", tags: "android girl, cyberpunk outfit, bodysuit, mechanical joints, harness, headset, metallic fabric, glowing line details, segmented joints" },
+        { key: "nun", name: "シスター", cat: "uniform", who: "詩織", jp: "修道服のシスターコス。ベールと十字架のネックレスで清楚に。ロング丈のワンピース型修道服に共布のベールを重ねた構成で、ウエストはロープベルト風の紐デザイン", tags: "nun costume, habit, veil, cross necklace, long habit dress, rope belt, modest silhouette" },
+        { key: "gothic-maid", name: "ゴシックメイド", cat: "uniform", who: "彩花", jp: "クラシカルなゴシックメイド。黒レース×白フリル、胸元の大きな開きとハイウエストの切り替えが特徴の10点セット。メイドワンピース、エプロン、カチューシャ、チョーカー、グローブ、ニーハイ、ガーターベルト付き", tags: "gothic maid costume, black lace, white frills, classical maid dress, deep neckline, high waist, white apron, maid headdress, choker, gloves, thigh high stockings, garter belt", note: "出典：VIVID STYLE 型番104-4449／19,800円／https://vivid-style.net/?pid=194125419（2026-11-29追加）" },
+        { key: "sister-bodysuit", name: "シスターボディスーツ", cat: "uniform", who: "優子", jp: "純白のシスター風コス。ガーターベルト付きハイレグボディスーツに袖付きショートケープを合わせ、シスターベールと十字ネックレスを付けた6点セット", tags: "white sister costume, nun cosplay, high-leg bodysuit with garter belt, short cape with sleeves, nun veil, cross necklace, thigh high stockings", note: "出典：VIVID STYLE 型番104-4327／5,980円／https://vivid-style.net/?pid=194125417（2026-11-29追加）" },
+        { key: "lace-sister", name: "レースシスター", cat: "uniform", who: "ミュウ", jp: "ブラック×ホワイトのシスター風コス。清楚なシスターにレースとTバックのセクシーさを加えた6点セット。レース肩掛け、チョーカー一体型スカート、シスターベール、グローブ、パンスト", tags: "black and white sister costume, nun cosplay, lace shoulder drape, choker skirt, nun veil, gloves, thong panties, pantyhose", note: "出典：VIVID STYLE 型番104-4295／6,980円／https://vivid-style.net/?pid=194125416（2026-11-29追加）" },
+        { key: "android", name: "サイバーアンドロイド", cat: "animegame", jp: "近未来ボディスーツ。機械関節とハーネス、ヘッドセットが映えるサイバーアンドロイド。メタリックな光沢のボディスーツに、発光ライン風のパイピング装飾。関節部分はセグメント状の機械デザイン", tags: "android girl, cyberpunk outfit, bodysuit, mechanical joints, harness, headset, metallic fabric, glowing line details, segmented joints" },
         { key: "fallenrose", name: "堕ちた薔薇姫", cat: "fantasy", jp: "フリルたっぷりのゴシックなボールガウン。薔薇を全身にあしらい、レース手袋、チョーカー、小さな冠。裾が前だけ短いフィッシュテールで脚が見える。足元はハイヒール。ガウンの生地はベルベットとチュールの組み合わせで、スカート部分は多層のフリル仕立て", tags: "gothic ball gown, frilled dress, rose ornaments, rose hair ornament, lace gloves, choker, small crown, tiara, high-low hem dress, high heels, velvet and tulle, layered frills" },
-        { key: "idol", name: "アイドル", cat: "fantasy", jp: "フリルたっぷりアイドルドレス。大きな胸リボン、パフスリーブ、ハート型チョーカー、編み上げショートブーツ、手にはマイク。スカートはチュールを重ねたボリュームのあるミニ丈で、袖口と裾にレースの縁取り", tags: "idol costume, frilled dress, large bow, puff sleeves, microphone, lace-up boots, heart choker, layered tulle mini skirt, lace-trimmed sleeves" },
-        { key: "ballerina", name: "バレリーナ", cat: "fantasy", jp: "バレエ衣装。レース付きレオタード、チュールチュチュ、タイツ、トウシューズ、リボン飾り。レオタードはサテン調の光沢生地で、チュチュは硬めチュールの多層仕立て", tags: "ballerina, ballet costume, leotard, lace trim, tutu, tulle skirt, tights, pointe shoes, ribbon, satin leotard, layered stiff tulle" },
+        { key: "idol", name: "アイドル", cat: "animegame", jp: "フリルたっぷりアイドルドレス。大きな胸リボン、パフスリーブ、ハート型チョーカー、編み上げショートブーツ、手にはマイク。スカートはチュールを重ねたボリュームのあるミニ丈で、袖口と裾にレースの縁取り", tags: "idol costume, frilled dress, large bow, puff sleeves, microphone, lace-up boots, heart choker, layered tulle mini skirt, lace-trimmed sleeves" },
+        { key: "ballerina", name: "バレリーナ", cat: "dress", jp: "バレエ衣装。レース付きレオタード、チュールチュチュ、タイツ、トウシューズ、リボン飾り。レオタードはサテン調の光沢生地で、チュチュは硬めチュールの多層仕立て", tags: "ballerina, ballet costume, leotard, lace trim, tutu, tulle skirt, tights, pointe shoes, ribbon, satin leotard, layered stiff tulle" },
         /* 和・中華系 */
-        { key: "china", name: "チャイナドレス", cat: "wa", who: "詩織", jp: "ロングチャイナドレス。花柄刺繍、サイドスリット、マンダリンカラー、お団子ヘア。光沢のあるサテン生地に花柄の織り模様で、スリットは太腿までの深さ。襟元はチャイナボタン風の結び目デザイン", tags: "china dress, cheongsam, long dress, floral embroidery, side slit, mandarin collar, hair bun, satin fabric, woven floral pattern, frog button design" },
+        { key: "china", name: "チャイナドレス", cat: "asia", who: "詩織", jp: "ロングチャイナドレス。花柄刺繍、サイドスリット、マンダリンカラー、お団子ヘア。光沢のあるサテン生地に花柄の織り模様で、スリットは太腿までの深さ。襟元はチャイナボタン風の結び目デザイン", tags: "china dress, cheongsam, long dress, floral embroidery, side slit, mandarin collar, hair bun, satin fabric, woven floral pattern, frog button design" },
         { key: "wamaid", name: "和風メイド", cat: "wa", jp: "着物風メイド服。エプロンと合わせて和モダンに。着物風の交差した前合わせデザインのトップスに、短めの袴風スカートとエプロンを重ねた構成", tags: "wa maid, kimono maid outfit, apron, cross-front kimono top, short hakama skirt, layered apron" },
         { key: "furisode", name: "振袖着物", cat: "wa", jp: "花柄の着物ドレス。帯、深めのスリット、髪には花飾り。足元は厚底ヒールで今風に。袖は振袖らしい長い垂れ袖で、帯は太めの結びデザイン。着物の生地には花柄の織り模様", tags: "kimono dress, floral pattern, obi, deep slit, kanzashi, platform heels, japanese clothes, long hanging sleeves, wide obi knot, woven floral pattern" },
         { key: "hakama", name: "卒業袴", cat: "wa", jp: "花柄の着物に袴を合わせた卒業式スタイル。大きなリボンの髪飾り、足元は編み上げブーツ。着物は小紋柄の生地で、袴は紐を結ぶデザインのロング丈", tags: "hakama, graduation hakama, floral kimono, large ribbon hair accessory, lace-up boots, japanese clothes, komon pattern kimono, long hakama, cord tie design" },
         /* 際どい系 */
-        { key: "catmaid", name: "猫耳メイド", cat: "spicy", jp: "猫耳メイド。猫の尻尾、肉球手袋、鈴付きチョーカー。メイド服はパフスリーブとフリルエプロンのデザインで、スカートは膝上丈のフレアシルエット", tags: "cat maid, maid outfit, cat ears, cat tail, paw gloves, bell choker, puff sleeves, frilled apron, flared mini skirt" },
-        { key: "revbunny", name: "逆バニー", cat: "spicy", jp: "逆バニーコス。うさ耳、蝶ネクタイ、カフスの攻めたバニー。通常のバニースーツとは逆転したカッティングのレオタード型で、脚周りは大胆なハイレグデザイン。背中は大きく開いたカット", tags: "reverse bunny suit, bunny ears, bowtie, cuffs, high-cut leotard, open back design" },
-        { key: "sheermaid", name: "シースルーメイド", cat: "adult", jp: "透け感エプロンのメイドコス。ヘッドドレス付きの際どいメイド。エプロンは薄手の透け感生地で、その下にミニ丈のメイドドレスを重ねた構成。袖は半袖のパフスリーブ", tags: "sheer maid outfit, see-through apron, maid outfit, headdress, sheer fabric apron, mini maid dress, puff sleeves" },
-        { key: "babydoll", name: "ベビードール", cat: "spicy", jp: "透け感ベビードール。レースとリボンの甘いナイトウェア風。胸元から裾へ広がるAラインの薄手生地で、裾と胸元にレースの縁取り。肩紐は細めのリボンストラップデザイン", tags: "babydoll, sheer nightgown, lace trim, ribbon, a-line silhouette, lace-trimmed hem, ribbon straps" },
-        { key: "highleg", name: "ハイレグ競泳", cat: "spicy", jp: "ハイレグの競泳水着。レーシングタイプのスポーティーな水着コス。伸縮性のある光沢生地のワンピース型で、背中はレーサーバックデザイン。脚周りは高めのハイレグカット", tags: "competition swimsuit, highleg swimsuit, racing swimsuit, racerback, glossy fabric, high-cut leg" },
-        { key: "heartcut", name: "ハートカットアウト", cat: "spicy", who: "詩織", jp: "胸元がハート型に開いたリブニットワンピース。タートルネック、ミニ丈、ヒール。ニットは縦リブ編みで体のラインに沿うフィット感があり、ワンピースは膝上丈。足元はストラップヒール", tags: "heart cutout, heart-shaped cutout, ribbed knit dress, turtleneck sweater dress, mini dress, high heels, ribbed knit fabric, fitted silhouette, strappy heels" },
-        { key: "deepchina", name: "深スリットチャイナ", cat: "spicy", who: "詩織", jp: "ロングチャイナドレスに深いサイドスリット。花柄刺繍、マンダリンカラー、お団子ヘア。脚が大胆に見える中華コス。サテンの光沢生地に花柄刺繍で、スリットは腰近くまで入る深さ。襟はマンダリンカラーに結び目ボタンのデザイン", tags: "china dress, cheongsam, long dress, floral embroidery, deep side slit, mandarin collar, hair bun, satin fabric, frog button design, high side slit" },
-        { key: "leopard", name: "女豹レオタード", cat: "spicy", jp: "ヒョウ柄レオタード。アニマル柄とハイヒールの女豹コス。レオタードはストレッチの効いた光沢生地で、脚周りはハイレグカット。首元にはチョーカー", tags: "leopard print leotard, animal print, high heels, stretch glossy fabric, high-cut leg, choker" },
-        { key: "minipolice", name: "ミニスカポリス", cat: "spicy", who: "詩織", jp: "ミニスカートの婦警コス。制帽と手錠で逮捕しちゃう系。ジャケットはフロントボタンデザインで、スカートはプリーツ入りのミニ丈。腰にはベルト付き", tags: "police uniform, miniskirt, policewoman, peaked cap, handcuffs, front button jacket, pleated miniskirt, belt" },
-        { key: "sexynurse", name: "セクシーナース", cat: "spicy", who: "詩織", jp: "ミニ丈ナース服。ナースキャップと聴診器の際どいユニフォーム。フロントボタンデザインのシャツワンピース型で、ウエストが絞られたフィットシルエット", tags: "nurse outfit, miniskirt, nurse cap, stethoscope, uniform, front button design, fitted shirt dress" },
-        { key: "fishbunny", name: "網タイツバニー", cat: "spicy", jp: "網タイツ合わせのバニースーツ。うさ耳、蝶ネクタイ、カフス。レオタードは光沢のあるサテン生地のハイレグカットで、足元はハイヒール", tags: "bunny suit, fishnet stockings, bunny ears, bowtie, cuffs, satin leotard, high-cut leg, high heels" },
+        { key: "catmaid", name: "猫耳メイド", cat: "animal", jp: "猫耳メイド。猫の尻尾、肉球手袋、鈴付きチョーカー。メイド服はパフスリーブとフリルエプロンのデザインで、スカートは膝上丈のフレアシルエット", tags: "cat maid, maid outfit, cat ears, cat tail, paw gloves, bell choker, puff sleeves, frilled apron, flared mini skirt" },
+        { key: "revbunny", name: "逆バニー", cat: "sexy", jp: "逆バニーコス。うさ耳、蝶ネクタイ、カフスの攻めたバニー。通常のバニースーツとは逆転したカッティングのレオタード型で、脚周りは大胆なハイレグデザイン。背中は大きく開いたカット", tags: "reverse bunny suit, bunny ears, black bolero shrug, puffy long sleeves, white cuffs, heart pasties, bunny tail, black pantyhose, open chest" },
+        { key: "babydoll", name: "ベビードール", cat: "lingerie", jp: "透け感ベビードール。レースとリボンの甘いナイトウェア風。胸元から裾へ広がるAラインの薄手生地で、裾と胸元にレースの縁取り。肩紐は細めのリボンストラップデザイン", tags: "babydoll, sheer nightgown, lace trim, ribbon, a-line silhouette, lace-trimmed hem, ribbon straps" },
+        { key: "fringe-halter-babydoll", name: "フリンジホルターベビードール", cat: "lingerie", who: "彩花", jp: "シースルーのホルターネックベビードール（ブラック）。前身にフリンジが揺れるデザインで、深いサイドスリットと大きく開いた背中が特徴。独立した襟袖パーツ、着脱式のバックスカート、シースルーベール、フェイスチェーンとボディチェーン、Tバックショーツが付く7点セット", tags: "sheer halter neck babydoll, black see-through dress, fringe trim front, deep side slit, open back, separate collar sleeve piece, detachable back skirt, sheer veil, face chain, body chain, thong panties", note: "出典：VIVID STYLE 型番101-2455／5,480円／https://vivid-style.net/?pid=192306682（2026-11-29追加）" },
+        { key: "china-mesh-babydoll", name: "チャイナメッシュベビードール", cat: "lingerie", who: "優子", jp: "メッシュ素材のチャイナ風ベビードール（ブラック×花柄）。斜めカットの裾と、背中を大胆に開けたデザインが特徴。ワンピースとTバックショーツのセット", tags: "black mesh china dress babydoll, floral pattern mesh fabric, chinese style dress, diagonal cut hem, open back, thong panties", note: "出典：VIVID STYLE 型番101-2438／2,980円／https://vivid-style.net/?pid=191464360（2026-11-29追加）" },
+        { key: "satin-laceup-babydoll", name: "サテンレースアップベビードール", cat: "lingerie", who: "詩織", jp: "サテンとレースのベビードール（ブラック）。サテンリボン付きのアシンメトリードレープと、レースアップ紐の編み上げが特徴。ワンピースとTバックショーツのセット", tags: "black satin babydoll, lace trim, satin ribbon, asymmetrical drape, lace-up front ribbons, thong panties", note: "出典：VIVID STYLE 型番101-2420／3,480円／https://vivid-style.net/?pid=190772580（2026-11-29追加）" },
+        { key: "flare-sleeve-babydoll", name: "フレアスリーブベビードール", cat: "lingerie", who: "彩花", jp: "シースルーのベビードールセット（ワインレッド）。大きく広がるフレアスリーブが特徴で、胸元と背中を大きく開けたデザイン。トップス＋スカート＋アームスリーブ×2＋Tバックショーツの4点セット", tags: "wine red sheer babydoll, flared bell sleeves, open chest design, open back, separate top and skirt set, arm sleeves, thong panties", note: "出典：VIVID STYLE 型番101-2427／2,480円／https://vivid-style.net/?pid=190411711（2026-11-29追加）" },
+        { key: "offshoulder-chain-babydoll", name: "オフショルチェーンベビードール", cat: "lingerie", who: "優子", jp: "オフショルダーのベビードール（ブラック×レッド）。バストオープンのデザインに、リボンとビジューチェーンの装飾、サイドスリット入りのシースルーワンピース。チェーン付き（ショーツ付属なし）", tags: "off-shoulder babydoll, black and red sheer dress, open bust design, ribbon bow, jeweled chain decoration, side slit", note: "出典：VIVID STYLE 型番101-2428／2,480円／https://vivid-style.net/?pid=190187861（2026-11-29追加）" },
+        { key: "butterfly-shirring-babydoll", name: "バタフライシャーリングベビードール", cat: "lingerie", who: "ミュウ", jp: "ピンクのベビードール。胸元に蝶々のモチーフをあしらい、シャーリング（ルーシング）で寄せたタイトなボディコンシルエット。シースルーのホルターネック風ワンピースとTバックショーツのセット", tags: "pink babydoll, butterfly ornament on chest, shirring, ruched bodycon silhouette, tight sheer dress, halter neck style, thong panties", note: "出典：VIVID STYLE 型番101-2418／2,980円／https://vivid-style.net/?pid=189751213（2026-11-29追加）" },
+        { key: "lace-frill-cami-babydoll", name: "レースフリルキャミベビードール", cat: "lingerie", who: "詩織", jp: "キャミソール型ベビードール（ベージュ）。レースフリルの肩紐と、シースルーメッシュにレースの透かし模様が入ったデザイン。キャミワンピースとショーツのセット", tags: "beige camisole babydoll, lace frill shoulder straps, sheer mesh fabric, lace pattern overlay, camisole dress, panties", note: "出典：VIVID STYLE 型番101-2413／1,980円／https://vivid-style.net/?pid=189651986（2026-11-29追加、代表色ベージュ）" },
+        { key: "lace-china-babydoll", name: "総レースチャイナベビードール", cat: "lingerie", who: "優子", jp: "総レースのチャイナ風ベビードール（パープル）。スタンドカラーとチャイナボタン風の前開きが特徴。ベビードール＋ショーツ＋ニーハイストッキングの3点セット", tags: "purple all-lace china babydoll, stand collar, chinese frog button front, front opening design, panties, knee-high stockings", note: "出典：VIVID STYLE 型番101-2358／3,980円／https://vivid-style.net/?pid=188768891（2026-11-29追加）" },
+        { key: "coarse-mesh-babydoll", name: "粗編みメッシュベビードール", cat: "lingerie", who: "ミュウ", jp: "ボディコンシルエットのベビードール（ブラック）。ざっくりした編み目のメッシュ生地で、スカート部分は花柄の編み模様。ホルターネック風のデザインで、グローブが付くセット", tags: "black bodycon babydoll, coarse open-knit mesh, crochet mesh fabric, floral pattern skirt part, halter neck style, gloves", note: "出典：VIVID STYLE 型番101-2356／1,980円／https://vivid-style.net/?pid=188619720（2026-11-29追加）" },
+        { key: "halter-babydoll", name: "ホルターネックベビードール", cat: "lingerie", who: "彩花", jp: "ホルターネックのシースルーベビードール（グリーン）。4本紐のシンプルなドレープシルエット。ベビードールとショーツのセット", tags: "green sheer babydoll, halter neck, four thin straps, simple draped silhouette, panties", note: "出典：VIVID STYLE 型番101-2332／1,480円／https://vivid-style.net/?pid=188055320（2026-11-29追加、グリーン）" },
+        /* VIVID STYLE：セクシーテディ（2026-11-29） */
+        { key: "pearl-strap-teddy", name: "パールストラップテディ", cat: "lingerie", who: "ミュウ", jp: "レースとドット＆格子メッシュを切り替えたテディ（ブラック）。フリルと、パールビーズの肩紐＋ゴールドメタルが特徴。背中はフルオープン", tags: "black lace teddy bodysuit, dot mesh and grid mesh panels, frill trim, pearl bead shoulder straps, gold metal straps, open back, high leg", note: "出典：VIVID STYLE 型番102-1753／2,480円／https://vivid-style.net/?pid=192751731（2026-11-29追加）" },
+        { key: "leopard-teddy-set", name: "レオパードテディセット", cat: "lingerie", who: "詩織", jp: "レオパード柄のテディ。クロッチにはパールの装飾。テディにカチューシャ、アームカバー、尻尾、網タイツが付いた5点セット", tags: "leopard print teddy bodysuit, pearl chain decoration, leopard ear headband, arm covers, leopard tail, fishnet stockings, lingerie set", note: "出典：VIVID STYLE 型番102-1742／2,980円／https://vivid-style.net/?pid=192306683（2026-11-29追加）" },
+        { key: "flower-lace-teddy", name: "フラワーレーステディ", cat: "lingerie", who: "優子", jp: "フラワーレースのフロントが映えるテディ（ブラック）。サイドにはリボン。ストッキング付き", tags: "black floral lace teddy bodysuit, flower lace front panel, side ribbon bows, high leg, stockings", note: "出典：VIVID STYLE 型番102-1734／1,780円／https://vivid-style.net/?pid=191464361（2026-11-29追加）" },
+        { key: "frill-skirt-teddy", name: "フリルスカートテディ", cat: "lingerie", who: "彩花", jp: "リボン装飾とティアラが可愛いテディ（ピンク）。シアーメッシュとハイレグ、フラワーレースのバストにフリルスカート。テディ＋スカート＋カチューシャのセット", tags: "pink teddy bodysuit, ribbon decorations, tiara headband, sheer mesh, floral lace cups, frilled mini skirt, high leg", note: "出典：VIVID STYLE 型番102-1744／2,980円／https://vivid-style.net/?pid=190844641（2026-11-29追加）" },
+        { key: "cross-strap-teddy", name: "クロスストラップテディ", cat: "lingerie", who: "ミュウ", jp: "極薄レースのテディ（ブラック）。クロスするフロントストラップと深いVラインで、砂時計シルエットを強調するデザイン", tags: "black sheer lace teddy bodysuit, cross front straps, deep v neckline, hourglass silhouette, high leg", note: "出典：VIVID STYLE 型番102-1736／1,480円／https://vivid-style.net/?pid=190313952（2026-11-29追加）" },
+        { key: "heart-back-teddy", name: "ハートバックテディ", cat: "lingerie", who: "詩織", jp: "背中にハートのアクセサリーを付けたテディ（ブラック）。大胆なカットアウトとストレッチレース。網タイツ付き", tags: "black stretch lace teddy bodysuit, heart accessory on back, bold cutout design, high leg, fishnet stockings", note: "出典：VIVID STYLE 型番102-1741／1,980円／https://vivid-style.net/?pid=189651987（2026-11-29追加）" },
+        { key: "harness-micro-teddy", name: "ハーネスマイクロテディ", cat: "lingerie", who: "優子", jp: "ハーネスストリングのマイクロテディ（ブラック）。エナメル調の光沢ストラップに、フリルレースのミニスカートとニーハイを合わせたデザイン", tags: "black harness string micro teddy, glossy enamel straps, frill lace mini skirt, thigh high stockings", note: "出典：VIVID STYLE 型番102-1642／1,980円／https://vivid-style.net/?pid=188916151（2026-11-29追加）" },
+        { key: "satin-ribbon-teddy", name: "サテンリボンテディ", cat: "lingerie", who: "ミュウ", jp: "透けレースのテディ（ブラック）。サテンリボンのアクセントと深い胸元が特徴", tags: "black sheer lace teddy bodysuit, satin ribbon bow, deep plunging neckline, high leg", note: "出典：VIVID STYLE 型番102-1628／2,480円／https://vivid-style.net/?pid=188349452（2026-11-29追加）" },
+        { key: "cat-bell-teddy", name: "猫耳鈴リボンテディ", cat: "lingerie", who: "詩織", jp: "猫耳カチューシャ付きのテディ（ホワイト）。サテンのピンクリボンと鈴付きの首元リボン、超ハイレグが特徴。カチューシャやニーハイ等が付く5点セット", tags: "white teddy bodysuit, cat ear headband, pink satin ribbon, bell choker ribbon, very high leg, thigh high stockings, lingerie set", note: "出典：VIVID STYLE 型番102-1652／2,980円／https://vivid-style.net/?pid=187346540（2026-11-29追加）" },
+        { key: "velvet-micro-bra-set", name: "ベロアマイクロブラセット", cat: "lingerie", who: "優子", jp: "極小ブラと、肩まで伸びたストリングの極小ショーツのセット（ブラック）。ベロア調の光沢生地", tags: "black velvet micro bra and panties set, tiny string bra, glossy velvet fabric, long string micro panties", note: "出典：VIVID STYLE 型番103-1113／1,980円／https://vivid-style.net/?pid=187656709（2026-11-29追加）" },
+        /* VIVID STYLE：ブラ・ショーツ（2026-11-29） */
+        { key: "flower-lace-bra-set", name: "フラワーレースブラセット", cat: "lingerie", who: "彩花", jp: "フラワーレースのブラ＆ショーツセット（ブラック）。シフォンの透け感と花の刺しゅうが特徴", tags: "black floral lace bra and panties set, sheer chiffon, flower embroidery lace", note: "出典：VIVID STYLE 型番103-1089／1,480円／https://vivid-style.net/?pid=186435640（2026-11-29追加）" },
+        { key: "satin-bondage-bra-set", name: "サテンボンテージブラセット", cat: "lingerie", who: "ミュウ", jp: "光沢サテンのブラ＆ショーツセット（ブラック）。サテンリボンとボンテージ風のデザインに、ガーターリングが付く", tags: "black satin bra and panties set, satin ribbon, bondage style straps, glossy satin, garter ring belt", note: "出典：VIVID STYLE 型番103-1081／1,980円／https://vivid-style.net/?pid=186435633（2026-11-29追加）" },
+        { key: "embroidery-tulle-bra-set", name: "刺繍チュールブラセット", cat: "lingerie", who: "詩織", jp: "刺しゅうチュールのブラ＆ショーツセット（ブラック）。透け感のある生地に花の刺しゅう", tags: "black embroidered tulle bra and panties set, sheer tulle fabric, floral embroidery", note: "出典：VIVID STYLE 型番103-1079／1,480円／https://vivid-style.net/?pid=186096438（2026-11-29追加）" },
+        { key: "butterfly-bra-set", name: "バタフライブラセット", cat: "lingerie", who: "優子", jp: "バストトップに蝶を2頭あしらったブラ＆ショーツセット（ブラック）。ワイヤー入りのブラと、リバーレースのショーツ", tags: "black lace bra and panties set, two butterfly decorations on bra cups, underwire bra, river lace panties", note: "出典：VIVID STYLE 型番103-1049／1,480円／https://vivid-style.net/?pid=184578536（2026-11-29追加）" },
+        { key: "stocking-fabric-bra-set", name: "ストッキング地ブラセット", cat: "lingerie", who: "彩花", jp: "繊細なストッキング生地で作ったブラ＆ショーツセット（ブラック）。薄く透ける質感が特徴", tags: "black sheer stocking fabric bra and panties set, delicate translucent fabric", note: "出典：VIVID STYLE 型番103-1031／1,980円／https://vivid-style.net/?pid=184448517（2026-11-29追加）" },
+        { key: "police-leather-bra-set", name: "ポリスレザーブラセット", cat: "lingerie", who: "ミュウ", jp: "アメリカンポリス風のブラ＆ショーツセット（ブラック）。PUレザーのボンデージ感あるデザインで、帽子とニーハイが付く", tags: "black pu leather police style bra and panties set, police cap, bondage style, thigh high stockings, costume lingerie set", note: "出典：VIVID STYLE 型番103-1052／3,980円／https://vivid-style.net/?pid=184448512（2026-11-29追加）" },
+        { key: "string-bra-set", name: "ストリングブラセット", cat: "lingerie", who: "詩織", jp: "幅1.2cmのストリングのみで構成されたブラ＆ショーツセット（ブラック）。エクスポージャーバストの大胆なデザイン", tags: "black string-only bra and panties set, thin strings lingerie, exposure style micro set", note: "出典：VIVID STYLE 型番103821／1,780円／https://vivid-style.net/?pid=184288239（2026-11-29追加）" },
+        { key: "cats-cradle-set", name: "キャッツクレイドルセット", cat: "lingerie", who: "優子", jp: "キャッツクレイドル（あやとり）状に張り巡らされた幅8mmストリングのセット（ブラック）", tags: "black cat's cradle string lingerie set, crisscross thin strings pattern", note: "出典：VIVID STYLE 型番103817／2,480円／https://vivid-style.net/?pid=184288237（2026-11-29追加）" },
+        { key: "butterfly-lace-bra-set", name: "蝶レースブラセット", cat: "lingerie", who: "彩花", jp: "蝶レースのブラ＆ショーツセット（ブラック）。3頭の蝶とフリルレース、透け感のあるデザイン", tags: "black butterfly lace bra and panties set, three butterfly decorations, frill lace trim, sheer lace", note: "出典：VIVID STYLE 型番103-1048／2,480円／https://vivid-style.net/?pid=184145941（2026-11-29追加）" },
+        { key: "botanical-garter-set", name: "ボタニカル刺繍ガーターセット", cat: "lingerie", who: "ミュウ", jp: "ボタニカル刺繍のガーターセット（ブラック）。ストレッチメッシュに花と葉の刺繍、大胆なストラップワーク。ビスチェ＋Tバック＋ガーターリング＋ストッキング", tags: "black botanical embroidery garter lingerie set, floral leaf embroidery on stretch mesh, strapwork, bustier, thong panties, garter belt, stockings", note: "出典：VIVID STYLE 型番106955／3,980円／https://vivid-style.net/?pid=194528021（2026-11-29追加）" },
+        /* VIVID STYLE：ガーターランジェリー（2026-11-29） */
+        { key: "pearl-rose-garter-set", name: "パールローズガーターセット", cat: "lingerie", who: "詩織", jp: "パールと薔薇をあしらったガーターセット（ブラック）。ハーネス風のデザインで、ブラ＋ショーツ＋ガーターベルト", tags: "black garter lingerie set, pearl chain and rose decorations, harness straps, bra and panties, garter belt", note: "出典：VIVID STYLE 型番106950／1,780円／https://vivid-style.net/?pid=194199088（2026-11-29追加）" },
+        { key: "sapphire-garter-set", name: "サファイアビジューガーターセット", cat: "lingerie", who: "優子", jp: "ロイヤルブルーとブラックのガーターセット。黒真珠とサファイアのビジュー、シースルーレース。チョーカー＋ガーター付きスカート＋ショーツ＋網タイツ", tags: "royal blue and black garter lingerie set, black pearl, sapphire blue jewel, sheer lace, choker, garter skirt, panties, fishnet stockings", note: "出典：VIVID STYLE 型番106957／3,980円／https://vivid-style.net/?pid=192582466（2026-11-29追加）" },
+        { key: "laceup-garter", name: "レースアップガーター", cat: "lingerie", who: "彩花", jp: "レースアップが特徴のガーターランジェリー（ブラック）。刺繍レースとメッシュの一体型で、ニーハイ付き", tags: "black lace-up garter lingerie, embroidery lace and mesh one-piece, lace-up front, thigh high stockings", note: "出典：VIVID STYLE 型番106939／2,980円／https://vivid-style.net/?pid=190411713（2026-11-29追加）" },
+        { key: "rose-embroidery-garter-set", name: "薔薇刺繍ガーターセット", cat: "lingerie", who: "ミュウ", jp: "チュールに薔薇の刺繍（ナイトブルーム）を施したガーターセット（ブルー）。ブラ＋ショーツ＋ガーターベルト＋ニーハイ網タイツ", tags: "blue rose embroidery garter lingerie set, tulle fabric, rose embroidery, bra and panties, garter belt, fishnet thigh high stockings", note: "出典：VIVID STYLE 型番106867／3,980円／https://vivid-style.net/?pid=188055323（2026-11-29追加）" },
+        { key: "rope-garter-set", name: "縄ガーターセット", cat: "lingerie", who: "詩織", jp: "ソフトSMの縄・緊縛の造形を取り入れたガーターセット（朱色）。ガーターランジェリーに縄と網タイツを合わせたデザイン", tags: "vermilion rope garter lingerie set, soft bondage rope design, rope harness, fishnet stockings", note: "出典：VIVID STYLE 型番106931／2,480円／https://vivid-style.net/?pid=187780886（2026-11-29追加）" },
+        { key: "leopard-garter-set", name: "レオパードガーターセット", cat: "lingerie", who: "優子", jp: "レオパード柄のガーターセット。ブラ＋ショーツ＋ガーターベルト＋ニーハイソックス", tags: "leopard print garter lingerie set, bra and panties, garter belt, knee high socks", note: "出典：VIVID STYLE 型番106932／3,980円／https://vivid-style.net/?pid=187656711（2026-11-29追加）" },
+        { key: "long-garter-lace-set", name: "ロングガーターレースセット", cat: "lingerie", who: "彩花", jp: "ロングガーターベルトと総レースのセット（ブラック）。ワイヤー入りのブラに、テディ＋ショーツ＋ニーハイ", tags: "black long garter belt lace lingerie set, full lace, underwire bra, teddy and panties, thigh high stockings", note: "出典：VIVID STYLE 型番106913／2,980円／https://vivid-style.net/?pid=187286411（2026-11-29追加）" },
+        { key: "cupless-garter-set", name: "カップレスガーターセット", cat: "lingerie", who: "ミュウ", jp: "ブラックレースのガーターセット。カップレスのワイヤー入りブラに、ショーツ＋ガーターベルト＋ニーハイ", tags: "black lace cupless garter lingerie set, cupless underwire bra, panties, garter belt, thigh high stockings", note: "出典：VIVID STYLE 型番106869／1,980円／https://vivid-style.net/?pid=186990314（2026-11-29追加）" },
+        { key: "cat-fur-garter-set", name: "猫耳ファーガーターセット", cat: "lingerie", who: "詩織", jp: "猫耳とファーのガーターセット（ブラック）。華奢なストリングのブラ＆ショーツに、ファーの尻尾。カチューシャ＋チョーカー＋ニーハイ網タイツ等が付く6点セット", tags: "black cat ear fur garter lingerie set, cat ear headband, fur tail, thin string bra and panties, choker, fishnet thigh high stockings, lingerie set", note: "出典：VIVID STYLE 型番106915／1,980円／https://vivid-style.net/?pid=186910711（2026-11-29追加）" },
+        { key: "highleg", name: "ハイレグ競泳", cat: "swim", jp: "ハイレグの競泳水着。レーシングタイプのスポーティーな水着コス。伸縮性のある光沢生地のワンピース型で、背中はレーサーバックデザイン。脚周りは高めのハイレグカット", tags: "competition swimsuit, highleg swimsuit, racing swimsuit, racerback, glossy fabric, high-cut leg" },
+        { key: "heartcut", name: "ハートカットアウト", cat: "daring", who: "詩織", jp: "胸元がハート型に開いたリブニットワンピース。タートルネック、ミニ丈、ヒール。ニットは縦リブ編みで体のラインに沿うフィット感があり、ワンピースは膝上丈。足元はストラップヒール", tags: "heart cutout, heart-shaped cutout, ribbed knit dress, turtleneck sweater dress, mini dress, high heels, ribbed knit fabric, fitted silhouette, strappy heels" },
+        { key: "deepchina", name: "深スリットチャイナ", cat: "asia", who: "詩織", jp: "ロングチャイナドレスに深いサイドスリット。花柄刺繍、マンダリンカラー、お団子ヘア。脚が大胆に見える中華コス。サテンの光沢生地に花柄刺繍で、スリットは腰近くまで入る深さ。襟はマンダリンカラーに結び目ボタンのデザイン", tags: "china dress, cheongsam, long dress, floral embroidery, deep side slit, mandarin collar, hair bun, satin fabric, frog button design, high side slit" },
+        { key: "leopard", name: "女豹ビキニセット", cat: "animal", who: "ミュウ", jp: "ヒョウ柄ビキニランジェリーの女豹コス。ブラはヒョウ柄に黒レースのカップ、黒のストラップが交差するハーネス風デザインで、背中で結ぶタイプ。ブラからボトムへ黒ストラップが縦に繋がるモノキニ風の連結構造。ボトムはヒョウ柄と黒レースのTバックでガーターストラップ付き、黒レーストップのストッキングを合わせる。小物はヒョウ柄の猫耳カチューシャ、ヒョウ柄チョーカー、ヒョウ柄の指なしロンググローブ、長く黒いしっぽ", tags: "leopard print bikini lingerie set, (one vertical black strap connecting the bra to the panties down the center of her stomach:1.35), long black tail, leopard print bra with black lace cups, crisscross black straps, harness-style bra, back-tie bra, leopard print thong with black lace, garter straps, black lace-top thigh-high stockings, leopard cat ears headband, leopard print choker, leopard print fingerless long gloves" },
+        { key: "minipolice", name: "ミニスカポリス", cat: "sexy", who: "詩織", jp: "ミニスカートの婦警コス。制帽と手錠で逮捕しちゃう系。ジャケットはフロントボタンデザインで、スカートはプリーツ入りのミニ丈。腰にはベルト付き", tags: "police uniform, miniskirt, policewoman, peaked cap, handcuffs, front button jacket, pleated miniskirt, belt" },
+        { key: "sexynurse", name: "セクシーナース", cat: "sexy", who: "詩織", jp: "ミニ丈ナース服。ナースキャップと聴診器の際どいユニフォーム。フロントボタンデザインのシャツワンピース型で、ウエストが絞られたフィットシルエット", tags: "nurse outfit, miniskirt, nurse cap, stethoscope, uniform, front button design, fitted shirt dress" },
+        { key: "subcul-strap-cos", name: "サブカルストラップコス", cat: "sexy", who: "ミュウ", jp: "ブラック×レッドのダークなサブカル系コス。黒レースと赤の配色でストラップとメッシュを重ねた7点セット。白リボン付きショート丈トップス、ハーネス一体型ガーターベルト、レースアップショートパンツ、ヘッドホン型アクセサリー、リード付きチョーカー、アームカバー、バックル付きガーター", tags: "black and red subculture costume, black lace, red accents, straps and mesh layers, short top with white ribbons, harness garter belt, lace-up shorts, headphone accessory, leash choker, arm covers, buckle garters", note: "出典：VIVID STYLE 型番104-4496／24,800円／https://vivid-style.net/?pid=194125420（2026-11-29追加）" },
+        { key: "cyber-bunny", name: "サイバーバニー", cat: "sexy", who: "優子", jp: "近未来的なサイバーバニー。網目状シアーとエナメル調の異種素材コンビボディスーツに、特大バイカラーリボンとバックル付きウエストベルト、うさみみカチューシャ、リストバンド、ニーハイを合わせた7点セット", tags: "cyber bunny costume, futuristic bunny girl, mesh sheer and enamel bodysuit, mixed materials, oversized two-tone ribbon, buckle waist belt, bunny ear headband, wristbands, thigh high stockings", note: "出典：VIVID STYLE 型番104-4492／11,800円／https://vivid-style.net/?pid=194125414（2026-11-29追加）" },
+        { key: "mesh-nurse", name: "メッシュナース", cat: "sexy", who: "彩花", jp: "ホワイトのナース風コス。両サイドの大胆なメッシュと赤十字が特徴の短丈ワンピース。カチューシャ、リボンブローチ、Tバックショーツ、ニーハイストッキングの5点セット", tags: "white nurse costume, side mesh panels, red cross emblem, short nurse dress, nurse headband, ribbon brooch, thigh high stockings", note: "出典：VIVID STYLE 型番104-4422／2,980円／https://vivid-style.net/?pid=192867105（2026-11-29追加）" },
+        { key: "dark-nurse", name: "ダークナース", cat: "sexy", who: "詩織", jp: "ダークナース。エナメル調の光沢がある黒一色の8点セット。トップス、紐付きスカート、ビキニセット、カチューシャ、グローブ、ストッキング、ガーターベルト、ウエストベルト", tags: "dark nurse costume, black enamel glossy fabric, nurse top and skirt, bikini set underneath, nurse headband, gloves, stockings, garter belt, waist belt", note: "出典：VIVID STYLE 型番104-4234／8,980円／https://vivid-style.net/?pid=192867103（2026-11-29追加）" },
+        { key: "fishbunny", name: "網タイツバニー", cat: "animal", jp: "網タイツ合わせのバニースーツ。うさ耳、蝶ネクタイ、カフス。レオタードは光沢のあるサテン生地のハイレグカットで、足元はハイヒール", tags: "bunny suit, fishnet stockings, bunny ears, bowtie, cuffs, satin leotard, high-cut leg, high heels" },
         /* 水着系 */
         { key: "microbikini", name: "マイクロビキニ", cat: "swim", jp: "マイクロビキニ。チェーンがアクセントの最小面積ビキニ。トップとボトムは細い紐でつながるストリングデザインで、チェーンは腰周りの装飾", tags: "micro bikini, tiny bikini, string bikini, chain bikini, chain, thin string ties, decorative waist chain" },
         { key: "whitebikini", name: "フリル白ビキニ", cat: "swim", jp: "フリルビキニ。リボン付きの甘めホルタービキニ。フリルは胸元とボトムの縁に沿った二段仕立てで、ホルターの紐は首元で結ぶデザイン", tags: "frill bikini, ribbon bikini, halter bikini, double frill trim, halter neck ties" },
         { key: "sukumizu", name: "スク水", cat: "swim", jp: "スクール水着。ジップ付きワンピースタイプ。前面はフロントジップデザインのワンピース型で、生地は光沢のあるストレッチ素材", tags: "school swimsuit, sukumizu, one-piece swimsuit, zipper swimsuit, racerback design, glossy stretch fabric" },
+        { key: "micro-sukumizu-garter", name: "マイクロスク水（ガーター付き）", cat: "swim", who: "優子", jp: "ブラックのスク水風マイクロカット水着。光沢のある滑らかな生地で、胸元が大胆に開き、ガーターストラップ付き", tags: "black school swimsuit style, micro cut swimsuit, glossy fabric, bold open chest, garter straps, one-piece swimsuit", note: "出典：VIVID STYLE 型番110205／1,980円／https://vivid-style.net/?pid=187592433（2026-11-29追加）" },
+        { key: "sheer-micro-bikini", name: "透けマイクロビキニ", cat: "swim", who: "ミュウ", jp: "白のマイクロビキニ。赤の縁取りと白の薄手で透け感のある生地が特徴の小面積ビキニ。ブラ＋ショーツの2点セット", tags: "white micro bikini, red trim edges, sheer thin fabric, tiny bikini top and bottoms, string bikini", note: "出典：VIVID STYLE 型番110189／1,980円／https://vivid-style.net/?pid=187286412（2026-11-29追加）" },
+        { key: "micro-bikini-black", name: "マイクロビキニ（ブラック）", cat: "swim", who: "彩花", jp: "ブラックの極小マイクロビキニ。際どいカットのマイクロブラとショーツの2点セット", tags: "black micro bikini, extreme micro bra, tiny shorts, minimal coverage bikini, string bikini", note: "出典：VIVID STYLE 型番110186／1,280円／https://vivid-style.net/?pid=186532648（2026-11-29追加）" },
+        { key: "sukumizu-curve", name: "スク水（曲線ライン）", cat: "swim", who: "りいな", jp: "ネイビーのスク水風水着。紺×白のコントラストとウエストの曲線ラインが特徴の薄手ストレッチ素材ワンピース", tags: "navy school swimsuit, sukumizu, white contrast trim, curved waist line design, thin stretch fabric, one-piece swimsuit", note: "出典：VIVID STYLE 型番110183／1,980円／https://vivid-style.net/?pid=185490885（2026-11-29追加）" },
+        { key: "zekken-sukumizu", name: "ゼッケン付きスク水", cat: "swim", who: "詩織", jp: "ネイビーのスク水風ハイレグ水着。濃紺と白のパイピングに、「セクシーゼッケン」（名札）付きの2点セット", tags: "navy high-leg school swimsuit, sukumizu, white piping, name bib zekken on chest, one-piece swimsuit", note: "出典：VIVID STYLE 型番110173／1,980円／https://vivid-style.net/?pid=182133243（2026-11-29追加）" },
+        { key: "sheer-sukumizu", name: "透けスク水", cat: "swim", who: "優子", jp: "ネイビーのスク水風水着。透け感のある薄素材で素肌が透けるシンプルなワンピース", tags: "navy sheer school swimsuit, sukumizu, see-through thin fabric, simple one-piece swimsuit", note: "出典：VIVID STYLE 型番110165／1,780円／https://vivid-style.net/?pid=172937166（2026-11-29追加）" },
+        { key: "sukumizu-realfit", name: "スク水（リアルフィット）", cat: "swim", who: "ミュウ", jp: "ネイビーのリアル感のあるスク水風水着。バストパッド付きでボディラインに強くフィットするワンピース", tags: "navy realistic school swimsuit, sukumizu, bust pads, tight fitting, one-piece swimsuit", note: "出典：VIVID STYLE 型番110143／2,480円／https://vivid-style.net/?pid=169025923（2026-11-29追加）" },
+        { key: "glossy-cut-sukumizu", name: "高光沢カットスク水", cat: "swim", who: "彩花", jp: "ブラックの高光沢スク水風水着。フロントカットが際どいワンピースで、高光沢生地が特徴", tags: "black glossy school swimsuit, sukumizu, daring front cut, high-shine fabric, one-piece swimsuit", note: "出典：VIVID STYLE 型番110132／1,980円／https://vivid-style.net/?pid=162498631（2026-11-29追加）" },
+        { key: "cross-sukumizu", name: "クロススク水", cat: "swim", who: "詩織", jp: "ネイビーの高光沢スク水風水着。バストが大きく開くクロスデザインとサイドカットが特徴のワンピース", tags: "navy glossy school swimsuit, sukumizu, cross design open bust, side cuts, high-shine fabric, one-piece swimsuit", note: "出典：VIVID STYLE 型番110136／1,980円／https://vivid-style.net/?pid=162368622（2026-11-29追加）" },
         { key: "monokini", name: "モノキニ（黒）", cat: "swim", jp: "モノキニ。カットアウトが映えるホルター型ワンピース水着。トップとボトムが前身頃でつながるワンピース構造で、ウエスト周りが大きくカットアウトされたデザイン", tags: "monokini, cutout swimsuit, halter swimsuit, one-piece swimsuit, connected front panel, waist cutout" },
         { key: "whitemonokini", name: "白モノキニ", cat: "swim", jp: "モノキニ。リング金具とカットアウトのワンピース水着。リング金具は胸元とウエストのつなぎ部分に配され、ホルターネックの紐デザイン", tags: "monokini, cutout swimsuit, ring detail swimsuit, one-piece swimsuit, ring connectors, halter neck straps" },
         /* 下着・ランジェリー系 */
@@ -934,35 +1008,36 @@
         { key: "camisoleset", name: "キャミソールセット（水色）", cat: "lingerie", jp: "キャミソールセット。レースキャミとリボン、ショーツのセットアップ。キャミは胸元にレースを重ねたデザインで、ショーツはサイドリボン付き。生地は薄手のサテン調", tags: "camisole set, lace camisole, ribbon, shorts set, layered lace top, side ribbon shorts, satin fabric" },
         { key: "robeset", name: "ローブ付きサテンセット", cat: "lingerie", jp: "サテンセット。キャミ＋ショーツ＋レース縁取りの透け感ローブの重ね着構成。キャミとショーツはサテンの光沢生地で、ローブは袖と裾にレースの縁取り", tags: "satin camisole set, sheer robe, satin shorts, lace trim robe, glossy satin fabric, lace-trimmed sleeves" },
         { key: "blacksatinset", name: "黒サテン＆ローブセット", cat: "lingerie", jp: "レース縁取りのサテンキャミセット。ローブとショーツの3点セット。キャミは胸元にレース装飾、ローブは七分袖デザインで、ショーツはサイドにリボン付き", tags: "satin camisole set, satin robe, satin shorts, lingerie, lace trim, three-quarter sleeve robe, side ribbon shorts" },
-        { key: "harness", name: "ハーネス", cat: "adult", jp: "ハイレグボディスーツにレザーハーネスを重ねた近未来風コスチューム。ハイネックで前面はフロントジップデザイン、胸元に縦長のキーホールカットアウト。袖は大きく広がるベルスリーブで、袖口と上腕にベルト。腰から両脇にチェーンが垂れ、腿にはベルト付きのレッグカバーが付属する。ボディスーツの生地は光沢のあるストレッチ素材で、ハーネスは幅広のレザーベルト仕様", tags: "bodysuit, highleg leotard, harness, leather harness, chest harness, high collar, front zipper, keyhole cutout, bell sleeves, wide sleeves, belt, chain, thigh belt, legwear, futuristic, cyber, glossy stretch bodysuit, wide leather belts" },
+        { key: "harness", name: "ハーネス", cat: "bondage", jp: "ハイレグボディスーツにレザーハーネスを重ねた近未来風コスチューム。ハイネックで前面はフロントジップデザイン、胸元に縦長のキーホールカットアウト。袖は大きく広がるベルスリーブで、袖口と上腕にベルト。腰から両脇にチェーンが垂れ、腿にはベルト付きのレッグカバーが付属する。ボディスーツの生地は光沢のあるストレッチ素材で、ハーネスは幅広のレザーベルト仕様", tags: "bodysuit, highleg leotard, harness, leather harness, chest harness, high collar, front zipper, keyhole cutout, bell sleeves, wide sleeves, belt, chain, thigh belt, legwear, futuristic, cyber, glossy stretch bodysuit, wide leather belts" },
+        { key: "harness-bondage-cos", name: "ハーネスボンテージコス", cat: "bondage", who: "優子", jp: "パープルのハーネスボンテージコス。幾重にも走るベルトを立体的に配置し、バストバンドとストラッピーショーツ、腕ベルト、リボン付きガーターリング、ギャグボールを組み合わせたセット", tags: "purple harness bondage costume, layered belt harness, bust band, strappy shorts, arm belts, garter rings with ribbons, ball gag", note: "出典：VIVID STYLE 型番104-4502／5,980円／https://vivid-style.net/?pid=194528020（2026-11-29追加）" },
         /* 和・中華系（追加 No.51-66） */
         { key: "new-furisode", name: "振袖", cat: "wa", who: "詩織", jp: "花柄の振袖（長袖の着物）。豪華な帯、簪の髪飾り、足元は草履、手には巾着バッグ。振袖の袖は長く垂れるデザインで、生地には花柄の織り模様。帯は後ろで大きく結ぶデザイン", tags: "furisode, long-sleeved kimono, floral pattern, obi, kanzashi, zori sandals, kinchaku bag, japanese clothes, long hanging sleeves, woven floral pattern, large obi bow" },
         { key: "new-hakama", name: "袴", cat: "wa", who: "ミュウ", jp: "着物に袴を合わせた袴スタイル。大きなリボンの髪飾り、足元は袴ブーツ。袴はプリーツ入りのロング丈で、着物は花柄の小紋生地。ブーツは厚底の編み上げデザイン", tags: "hakama, kimono top, hakama skirt, large ribbon hair accessory, hakama boots, japanese clothes, pleated hakama, komon pattern, cord tie waist" },
         { key: "kitsune-miko", name: "狐巫女", cat: "wa", who: "ミュウ", jp: "着物風トップスに袴の巫女装束。縁取りの装飾、離れ袖、狐耳と狐の尻尾、リボン。トップスは交差する前合わせデザインで、袴はプリーツ入り。離れ袖には紐のリボン装飾", tags: "miko outfit, kimono top, decorative trim, detached sleeves, hakama, fox ears, animal ears, fox tail, ribbon, cross-front top, pleated hakama, ribbon-tied detached sleeves" },
         { key: "taisho-kimono", name: "大正ロマン着物", cat: "wa", who: "ミュウ", img: "taisho-roman", jp: "大正ロマン風の着物。矢絣柄、袴、レース手袋、レザーブーツ、リボンの髪飾り。着物は矢絣柄の織り生地で、袴はロング丈。襟元にはレースの重ね着デザイン", tags: "taisho roman kimono, yagasuri pattern, hakama, lace gloves, leather boots, ribbon hair accessory, japanese clothes, woven yagasuri fabric, long hakama, layered lace collar" },
-        { key: "china-red", name: "チャイナドレス・赤", cat: "wa", who: "詩織", jp: "ロングチャイナドレス。マンダリンカラー、花柄刺繍、サイドスリット。お団子ヘアの髪飾り、足元はハイヒール。サテンの光沢生地に花柄刺繍で、スリットは太腿までの深さ。ハイヒールはストラップ付きのデザイン", tags: "china dress, cheongsam, mandarin collar, floral embroidery, side slit, long dress, high heels, hair bun ornament, chinese clothes, satin sheen fabric, thigh-high slit, ankle strap heels" },
-        { key: "china-blueporcelain", name: "チャイナドレス・青花瓷", cat: "wa", who: "ミュウ", img: "china-porcelain", jp: "青花瓷（青い陶器柄）風の花柄チャイナドレス。マンダリンカラー、サイドスリット、足元はハイヒール。磁器柄は生地全体に描かれた花唐草模様で、ドレスは体のラインに沿うロング丈のフィットシルエット", tags: "china dress, cheongsam, blue and white porcelain pattern, floral pattern, mandarin collar, side slit, high heels, chinese clothes, porcelain floral pattern, fitted silhouette" },
-        { key: "chinese-maid", name: "中華メイド", cat: "wa", who: "ミュウ", img: "china-maid", jp: "チャイナドレス風の中華メイド服。エプロン、メイドヘッドドレス、ダブルお団子カバー、パフスリーブ。チャイナドレス部分は錦織り風の花柄生地で、マンダリンカラーに結び目ボタンのデザイン。その上にフリルエプロンを重ねた構成", tags: "chinese maid outfit, cheongsam dress, apron, maid headdress, double bun covers, puff sleeves, brocade floral fabric, frog button design, frilled apron" },
-        { key: "hanfu", name: "漢服", cat: "wa", noImg: true, jp: "漢服。流れるような重ね着のローブ、広い袖、刺繍入りの腰サッシュ、透け感のある外ローブ、簪の髪飾り。重ね着は交差する前合わせデザインで、袖は広く長く垂れる仕様。外ローブは薄手で裾が長く流れるシルエット", tags: "hanfu, layered robe, wide sleeves, embroidered sash, sheer outer robe, hairpin, chinese clothes, cross-front layered design, long draped sleeves, flowing hem" },
-        { key: "hanfu-dress", name: "改良漢服ドレス", cat: "wa", noImg: true, jp: "改良漢服ドレス。ショート丈、広い袖、刺繍入りの襟、リボンサッシュ、足元はメリージェーンシューズ。ドレスはウエストで切り替わるフィット＆フレアのシルエットで、袖は広がりのある短めデザイン", tags: "modern hanfu dress, short dress, wide sleeves, embroidered collar, ribbon sash, mary janes, chinese clothes, fit and flare silhouette, flared short sleeves" },
-        { key: "yukata-asagao", name: "浴衣・朝顔柄", cat: "wa", noImg: true, jp: "朝顔柄の浴衣。帯、足元は下駄、髪飾り、手には扇子。浴衣は綿生地で朝顔柄が全面に描かれ、帯は半幅帯を結ぶデザイン。下駄は鼻緒付き", tags: "yukata, morning glory pattern, obi, geta, hair ornament, folding fan, japanese clothes, cotton fabric, all-over print, half-width obi" },
-        { key: "yukata-kingyo", name: "浴衣・金魚柄", cat: "wa", noImg: true, jp: "金魚柄の浴衣。帯、足元は下駄、簪の髪飾り。浴衣は綿生地に金魚柄の全面模様で、帯は文庫結び風のデザイン。髪飾りは簪タイプ", tags: "yukata, goldfish pattern, obi, geta, kanzashi hair ornament, japanese clothes, cotton fabric, all-over goldfish print, obi bow design" },
-        { key: "geisha-dress", name: "芸者風ドレス", cat: "wa", noImg: true, jp: "芸者風の着物ドレス。花柄、太い帯ベルト、長袖、簪、足元は厚底サンダル。着物ドレスは前合わせの交差デザインで、袖は長く広がる仕様。帯ベルトは幅広で、後ろに大きな結び目デザイン", tags: "kimono dress, wide obi belt, floral pattern, long sleeves, kanzashi, platform sandals, japanese clothes, cross-front design, wide flowing sleeves, large obi knot" },
-        { key: "kunoichi", name: "くノ一", cat: "wa", noImg: true, jp: "くノ一の忍者装束。ショート丈の着物風トップス、スカーフ、腕当て、脚の巻き布、ショートパンツ、手にはクナイ。トップスは動きやすい短丈で、袖に腕当てを重ねた構成。足元は地下足袋風ブーツ", tags: "kunoichi, ninja outfit, short kimono top, scarf, arm guards, leg wraps, shorts, kunai, cropped top, layered arm guards, tabi-style boots" },
-        { key: "onna-kenshi", name: "女剣士", cat: "wa", noImg: true, jp: "女剣士の装束。着物風トップスに袴、刀、帯ベルト、指なし手袋、ブーツ。袴はプリーツ入りのロング丈で、着物トップスは交差する前合わせデザイン。刀は帯に差す仕様の小道具", tags: "swordsman outfit, kimono top, hakama, katana, sash belt, fingerless gloves, boots, japanese clothes, pleated long hakama, cross-front top, katana at waist" },
-        { key: "oiran-dress", name: "花魁風ドレス", cat: "wa", noImg: true, jp: "花魁風の着物ドレス。豪華な花柄着物、太く華やかな帯、簪と長い髪飾り、足元は厚底サンダル。着物は錦織り風の豪華な花柄生地で、前合わせは深く交差するデザイン。帯は前面で結ぶ太い仕様", tags: "oiran style, kimono dress, floral kimono, wide obi, kanzashi, hair ornaments, platform sandals, japanese clothes, brocade floral fabric, deep cross-front, front-tied wide obi" },
-        { key: "tennyo-dress", name: "天女の羽衣ドレス", cat: "wa", noImg: true, jp: "天女の羽衣ドレス。羽衣ショール、流れる透け感スカーフ、装飾、長袖のドレス。ドレスは薄手の重ね生地で裾が長く流れ、羽衣は肩から腕へかける長い帯状のデザイン", tags: "celestial maiden, hagoromo shawl, sheer scarf, dress, ornaments, long sleeves, japanese clothes, layered sheer fabric, flowing long hem, long sash shawl" },
+        { key: "china-red", name: "チャイナドレス・赤", cat: "asia", who: "詩織", jp: "ロングチャイナドレス。マンダリンカラー、花柄刺繍、サイドスリット。お団子ヘアの髪飾り、足元はハイヒール。サテンの光沢生地に花柄刺繍で、スリットは太腿までの深さ。ハイヒールはストラップ付きのデザイン", tags: "china dress, cheongsam, mandarin collar, floral embroidery, side slit, long dress, high heels, hair bun ornament, chinese clothes, satin sheen fabric, thigh-high slit, ankle strap heels" },
+        { key: "china-blueporcelain", name: "チャイナドレス・青花瓷", cat: "asia", who: "ミュウ", img: "china-porcelain", jp: "青花瓷（青い陶器柄）風の花柄チャイナドレス。マンダリンカラー、サイドスリット、足元はハイヒール。磁器柄は生地全体に描かれた花唐草模様で、ドレスは体のラインに沿うロング丈のフィットシルエット", tags: "china dress, cheongsam, blue and white porcelain pattern, floral pattern, mandarin collar, side slit, high heels, chinese clothes, porcelain floral pattern, fitted silhouette" },
+        { key: "chinese-maid", name: "中華メイド", cat: "asia", who: "ミュウ", img: "china-maid", jp: "チャイナドレス風の中華メイド服。エプロン、メイドヘッドドレス、ダブルお団子カバー、パフスリーブ。チャイナドレス部分は錦織り風の花柄生地で、マンダリンカラーに結び目ボタンのデザイン。その上にフリルエプロンを重ねた構成", tags: "chinese maid outfit, cheongsam dress, apron, maid headdress, double bun covers, puff sleeves, brocade floral fabric, frog button design, frilled apron" },
+        { key: "hanfu", name: "漢服", cat: "asia", jp: "漢服。流れるような重ね着のローブ、広い袖、刺繍入りの腰サッシュ、透け感のある外ローブ、簪の髪飾り。重ね着は交差する前合わせデザインで、袖は広く長く垂れる仕様。外ローブは薄手で裾が長く流れるシルエット", tags: "hanfu, layered robe, wide sleeves, embroidered sash, sheer outer robe, hairpin, chinese clothes, cross-front layered design, long draped sleeves, flowing hem" },
+        { key: "hanfu-dress", name: "改良漢服ドレス", cat: "asia", jp: "改良漢服ドレス。ショート丈、広い袖、刺繍入りの襟、リボンサッシュ、足元はメリージェーンシューズ。ドレスはウエストで切り替わるフィット＆フレアのシルエットで、袖は広がりのある短めデザイン", tags: "modern hanfu dress, short dress, wide sleeves, embroidered collar, ribbon sash, mary janes, chinese clothes, fit and flare silhouette, flared short sleeves" },
+        { key: "yukata-asagao", name: "浴衣・朝顔柄", cat: "wa", jp: "朝顔柄の浴衣。帯、足元は下駄、髪飾り、手には扇子。浴衣は綿生地で朝顔柄が全面に描かれ、帯は半幅帯を結ぶデザイン。下駄は鼻緒付き", tags: "yukata, morning glory pattern, obi, geta, hair ornament, folding fan, japanese clothes, cotton fabric, all-over print, half-width obi" },
+        { key: "yukata-kingyo", name: "浴衣・金魚柄", cat: "wa", jp: "金魚柄の浴衣。帯、足元は下駄、簪の髪飾り。浴衣は綿生地に金魚柄の全面模様で、帯は文庫結び風のデザイン。髪飾りは簪タイプ", tags: "yukata, goldfish pattern, obi, geta, kanzashi hair ornament, japanese clothes, cotton fabric, all-over goldfish print, obi bow design" },
+        { key: "geisha-dress", name: "芸者風ドレス", cat: "wa", jp: "芸者風の着物ドレス。花柄、太い帯ベルト、長袖、簪、足元は厚底サンダル。着物ドレスは前合わせの交差デザインで、袖は長く広がる仕様。帯ベルトは幅広で、後ろに大きな結び目デザイン", tags: "kimono dress, wide obi belt, floral pattern, long sleeves, kanzashi, platform sandals, japanese clothes, cross-front design, wide flowing sleeves, large obi knot" },
+        { key: "kunoichi", name: "くノ一", cat: "wa", jp: "くノ一の忍者装束。ショート丈の着物風トップス、スカーフ、腕当て、脚の巻き布、ショートパンツ、手にはクナイ。トップスは動きやすい短丈で、袖に腕当てを重ねた構成。足元は地下足袋風ブーツ", tags: "kunoichi, ninja outfit, short kimono top, scarf, arm guards, leg wraps, shorts, kunai, cropped top, layered arm guards, tabi-style boots" },
+        { key: "onna-kenshi", name: "女剣士", cat: "wa", jp: "女剣士の装束。着物風トップスに袴、刀、帯ベルト、指なし手袋、ブーツ。袴はプリーツ入りのロング丈で、着物トップスは交差する前合わせデザイン。刀は帯に差す仕様の小道具", tags: "swordsman outfit, kimono top, hakama, katana, sash belt, fingerless gloves, boots, japanese clothes, pleated long hakama, cross-front top, katana at waist" },
+        { key: "oiran-dress", name: "花魁風ドレス", cat: "wa", jp: "花魁風の着物ドレス。豪華な花柄着物、太く華やかな帯、簪と長い髪飾り、足元は厚底サンダル。着物は錦織り風の豪華な花柄生地で、前合わせは深く交差するデザイン。帯は前面で結ぶ太い仕様", tags: "oiran style, kimono dress, floral kimono, wide obi, kanzashi, hair ornaments, platform sandals, japanese clothes, brocade floral fabric, deep cross-front, front-tied wide obi" },
+        { key: "tennyo-dress", name: "天女の羽衣ドレス", cat: "fantasy", jp: "天女の羽衣ドレス。羽衣ショール、流れる透け感スカーフ、装飾、長袖のドレス。ドレスは薄手の重ね生地で裾が長く流れ、羽衣は肩から腕へかける長い帯状のデザイン", tags: "celestial maiden, hagoromo shawl, sheer scarf, dress, ornaments, long sleeves, japanese clothes, layered sheer fabric, flowing long hem, long sash shawl" },
         /* アニメ・ゲーム（追加 No.67-76） */
-        { key: "magical-pink", name: "魔法少女（ピンク）", cat: "animegame", noImg: true, jp: "魔法少女のフリルドレス。大きなリボン、パフスリーブ、ハートのブローチ、魔法のステッキ、手袋、リボンブーツ。ドレスはサテンとチュールを重ねたスカートで、ウエストに大きなリボン", tags: "magical girl, frilled dress, large ribbon bow, puff sleeves, heart brooch, magic wand, gloves, ribbon boots, satin and tulle skirt, waist bow" },
-        { key: "magical-dark", name: "魔法少女・ダーク", cat: "animegame", noImg: true, jp: "ダークな魔法少女のフリルドレス。コウモリ羽のリボン、魔法の杖、レース手袋、チョーカー。フリルドレスは段重ねのティアードスカートで、袖はレースの長袖デザイン", tags: "magical girl, frilled dress, bat wing ribbon, magic staff, lace gloves, choker, tiered frill skirt, lace long sleeves" },
-        { key: "sailor-warrior", name: "セーラー戦士風", cat: "animegame", noImg: true, jp: "セーラー戦士風コスチューム。セーラーカラーの制服、プリーツミニスカート、大きな胸リボン、ティアラ、ロング手袋、ニーブーツ。トップスはセーラーカラーにライン装飾入りで、スカートは細プリーツのミニ丈。手袋は肘上までのロング丈", tags: "sailor warrior, sailor collar, pleated mini skirt, large chest bow, tiara, long gloves, knee boots, lined sailor collar, fine pleats, elbow-length gloves" },
-        { key: "mecha-pilot", name: "メカパイロットスーツ", cat: "animegame", noImg: true, jp: "近未来のパイロットスーツ。テックウェア風のフィットしたジャケット、ヘッドセット、手袋、ベルト、ブーツ。ジャケットは硬質なパネルライン入りのデザインで、スーツ全体は体のラインに沿うフィット仕様", tags: "pilot suit, futuristic suit, techwear, fitted jacket, headset, gloves, belt, boots, panel line details, fitted silhouette" },
-        { key: "rpg-hero", name: "RPG勇者", cat: "animegame", noImg: true, jp: "RPG勇者の装束。マント、軽鎧の胸当て、チュニック、剣と盾、ベルトポーチ、指なし手袋、ブーツ。チュニックはベルトでウエストマークするデザインで、マントは肩の装飾金具で留める仕様", tags: "hero outfit, cape, armor breastplate, tunic, sword, shield, belt pouch, fingerless gloves, boots, belted waist tunic, cape clasp" },
-        { key: "rpg-wizard", name: "RPG魔法使い", cat: "animegame", noImg: true, jp: "魔法使いのロングローブ。つば広のとんがり帽子、クリスタルの魔法杖、魔法書、ケープレット、ブーツ。ローブは裾まで届くロング丈で、袖は広く垂れるデザイン。帽子は柔らかいフェルト調の質感", tags: "wizard robe, long robe, pointed hat, crystal staff, spell book, capelet, boots, floor-length robe, wide draped sleeves, felt hat" },
-        { key: "idol-stage", name: "アイドルステージ衣装", cat: "animegame", noImg: true, jp: "アイドルのステージ衣装。キラキラのフリルドレス、チェック柄リボンのアクセント、ヘッドセットマイク、手首のリボン、ブーツ。ドレスはラメ入りの光沢生地で、スカートは多層フリルのミニ丈", tags: "idol stage outfit, sparkling dress, frilled dress, plaid ribbon, headset microphone, wrist ribbons, boots, glitter fabric, layered frill mini skirt" },
-        { key: "cyber-streamer", name: "サイバーストリーマー", cat: "animegame", noImg: true, jp: "サイバーストリーマーの衣装。ライン装飾入りのテックウェアジャケット、ゲーミングヘッドセット、指なし手袋、ベルトストラップ、厚底スニーカー。ジャケットはクロップド丈で、ライン装飾は袖と裾に配されたデザイン", tags: "cyber streamer, trimmed techwear jacket, gaming headset, fingerless gloves, belt straps, platform sneakers, cropped jacket, trim on sleeves" },
-        { key: "neko-gamer", name: "猫耳ゲーマー", cat: "animegame", noImg: true, jp: "ゲーマーコーデ。オーバーサイズのパーカー、猫耳ヘッドホン、ショートパンツ、ボーダー柄のニーハイソックス、手にはゲームコントローラー。パーカーはドロップショルダーのゆったりシルエットで、ショートパンツはデニム素材", tags: "gamer outfit, oversized hoodie, cat ear headphones, shorts, striped thigh-high socks, game controller, drop shoulder hoodie, denim shorts" },
-        { key: "vampire-lady", name: "ヴァンパイア令嬢", cat: "animegame", noImg: true, jp: "ヴァンパイア令嬢のゴシックドレス。宝石付きのレースチョーカー、コウモリの髪飾り、ロング手袋、ヒールブーツ。ドレスはベルベット調の生地で裾にレースの縁取りがあり、袖は長く広がるデザイン", tags: "vampire lady, gothic dress, lace choker, gemstone, bat hair ornament, long gloves, heeled boots, velvet fabric, lace-trimmed hem, flared long sleeves" },
+        { key: "magical-pink", name: "魔法少女（ピンク）", cat: "animegame", jp: "魔法少女のフリルドレス。大きなリボン、パフスリーブ、ハートのブローチ、魔法のステッキ、手袋、リボンブーツ。ドレスはサテンとチュールを重ねたスカートで、ウエストに大きなリボン", tags: "magical girl, frilled dress, large ribbon bow, puff sleeves, heart brooch, magic wand, gloves, ribbon boots, satin and tulle skirt, waist bow" },
+        { key: "magical-dark", name: "魔法少女・ダーク", cat: "animegame", jp: "ダークな魔法少女のフリルドレス。コウモリ羽のリボン、魔法の杖、レース手袋、チョーカー。フリルドレスは段重ねのティアードスカートで、袖はレースの長袖デザイン", tags: "magical girl, frilled dress, bat wing ribbon, magic staff, lace gloves, choker, tiered frill skirt, lace long sleeves" },
+        { key: "sailor-warrior", name: "セーラー戦士風", cat: "animegame", jp: "セーラー戦士風コスチューム。セーラーカラーの制服、プリーツミニスカート、大きな胸リボン、ティアラ、ロング手袋、ニーブーツ。トップスはセーラーカラーにライン装飾入りで、スカートは細プリーツのミニ丈。手袋は肘上までのロング丈", tags: "sailor warrior, sailor collar, pleated mini skirt, large chest bow, tiara, long gloves, knee boots, lined sailor collar, fine pleats, elbow-length gloves" },
+        { key: "mecha-pilot", name: "メカパイロットスーツ", cat: "animegame", jp: "近未来のパイロットスーツ。テックウェア風のフィットしたジャケット、ヘッドセット、手袋、ベルト、ブーツ。ジャケットは硬質なパネルライン入りのデザインで、スーツ全体は体のラインに沿うフィット仕様", tags: "pilot suit, futuristic suit, techwear, fitted jacket, headset, gloves, belt, boots, panel line details, fitted silhouette" },
+        { key: "rpg-hero", name: "RPG勇者", cat: "animegame", jp: "RPG勇者の装束。マント、軽鎧の胸当て、チュニック、剣と盾、ベルトポーチ、指なし手袋、ブーツ。チュニックはベルトでウエストマークするデザインで、マントは肩の装飾金具で留める仕様", tags: "hero outfit, cape, armor breastplate, tunic, sword, shield, belt pouch, fingerless gloves, boots, belted waist tunic, cape clasp" },
+        { key: "rpg-wizard", name: "RPG魔法使い", cat: "animegame", jp: "魔法使いのロングローブ。つば広のとんがり帽子、クリスタルの魔法杖、魔法書、ケープレット、ブーツ。ローブは裾まで届くロング丈で、袖は広く垂れるデザイン。帽子は柔らかいフェルト調の質感", tags: "wizard robe, long robe, pointed hat, crystal staff, spell book, capelet, boots, floor-length robe, wide draped sleeves, felt hat" },
+        { key: "idol-stage", name: "アイドルステージ衣装", cat: "animegame", jp: "アイドルのステージ衣装。キラキラのフリルドレス、チェック柄リボンのアクセント、ヘッドセットマイク、手首のリボン、ブーツ。ドレスはラメ入りの光沢生地で、スカートは多層フリルのミニ丈", tags: "idol stage outfit, sparkling dress, frilled dress, plaid ribbon, headset microphone, wrist ribbons, boots, glitter fabric, layered frill mini skirt" },
+        { key: "cyber-streamer", name: "サイバーストリーマー", cat: "animegame", jp: "サイバーストリーマーの衣装。ライン装飾入りのテックウェアジャケット、ゲーミングヘッドセット、指なし手袋、ベルトストラップ、厚底スニーカー。ジャケットはクロップド丈で、ライン装飾は袖と裾に配されたデザイン", tags: "cyber streamer, trimmed techwear jacket, gaming headset, fingerless gloves, belt straps, platform sneakers, cropped jacket, trim on sleeves" },
+        { key: "neko-gamer", name: "猫耳ゲーマー", cat: "animegame", jp: "ゲーマーコーデ。オーバーサイズのパーカー、猫耳ヘッドホン、ショートパンツ、ボーダー柄のニーハイソックス、手にはゲームコントローラー。パーカーはドロップショルダーのゆったりシルエットで、ショートパンツはデニム素材", tags: "gamer outfit, oversized hoodie, cat ear headphones, shorts, striped thigh-high socks, game controller, drop shoulder hoodie, denim shorts" },
+        { key: "vampire-lady", name: "ヴァンパイア令嬢", cat: "fantasy", jp: "ヴァンパイア令嬢のゴシックドレス。宝石付きのレースチョーカー、コウモリの髪飾り、ロング手袋、ヒールブーツ。ドレスはベルベット調の生地で裾にレースの縁取りがあり、袖は長く広がるデザイン", tags: "vampire lady, gothic dress, lace choker, gemstone, bat hair ornament, long gloves, heeled boots, velvet fabric, lace-trimmed hem, flared long sleeves" },
         /* 制服系（追加 No.77-78） */
         { key: "blazer-winter", name: "ブレザー制服・冬服", cat: "uniform", who: "詩織", jp: "ブレザー制服（冬服）。テーラードブレザーはフロントボタンデザインで、その下にシャツとリボンタイ。チェック柄のプリーツスカートは膝上丈、足元はローファー、手にはスクールバッグ", tags: "school uniform, blazer, shirt, ribbon tie, plaid skirt, loafers, school bag, tailored blazer, front button design, knee-length plaid skirt" },
         { key: "sailor-summer", name: "セーラー服・夏服", cat: "uniform", jp: "セーラー服（夏服）。半袖ブラウスにライン入りのセーラーカラーとネッカチーフ、プリーツスカートは膝上丈。足元はローファー", tags: "sailor school uniform, blouse, sailor collar, neckerchief, pleated skirt, loafers, short sleeves, lined sailor collar, knee-length skirt" },
@@ -973,31 +1048,407 @@
         { key: "pirate-captain", name: "海賊船長", cat: "fantasy", jp: "海賊船長の衣装。ロングコート、三角帽子、ブラウス、コルセットベルト、ブーツ、手にはカットラス。ロングコートはフロントボタンデザインで裾が広がるシルエット、ブラウスはフリル付きの襟元デザイン", tags: "pirate captain, long coat, tricorn hat, blouse, corset belt, boots, cutlass, front button long coat, frilled collar blouse" },
         /* オーナー提供・画像付き（追加 No.83-95） */
         { key: "cos-teacher", name: "教師", cat: "uniform", who: "詩織", jp: "教師のスカートスーツ。テーラードジャケット、ブラウス、ペンシルスカート、パンスト、ハイヒール、眼鏡、手には本。スーツはウール調のしっかりした生地で、ペンシルスカートは膝丈。ヒールは中太ヒールのパンプスデザイン", tags: "teacher outfit, skirt suit, tailored jacket, blouse, pencil skirt, pantyhose, high heels, glasses, holding book, structured suit fabric, knee-length skirt, block heel pumps" },
-        { key: "cos-racequeen", name: "レースクイーン", cat: "fantasy", jp: "レースクイーンのハイレグレーシングレオタード。クロップド丈のレーシングジャケット、チェッカー柄のチョーカー、リストカフス、ハイヒール。レオタードは光沢のあるストレッチ生地のハイレグカットで、ジャケットは短丈で袖にライン装飾入り", tags: "race queen, high-leg racing leotard, cropped racing jacket, checker pattern choker, wrist cuffs, high heels, glossy stretch fabric, high-cut leg, lined sleeves" },
-        { key: "cos-cheer", name: "チアリーダー", cat: "classic", who: "詩織", jp: "チアリーダーの衣装。ノースリーブのクロップトップ、プリーツミニスカート、ポンポン、クルーソックス、スニーカー。トップは短丈のデザインで、スカートは細かいプリーツ入り。スニーカーは厚底ソール仕様", tags: "cheerleader, sleeveless crop top, pleated mini skirt, pom-poms, crew socks, sneakers, cropped top design, fine pleats, thick sole sneakers" },
+        { key: "cos-racequeen", name: "レースクイーン", cat: "uniform", jp: "レースクイーンのハイレグレーシングレオタード。クロップド丈のレーシングジャケット、チェッカー柄のチョーカー、リストカフス、ハイヒール。レオタードは光沢のあるストレッチ生地のハイレグカットで、ジャケットは短丈で袖にライン装飾入り", tags: "race queen, high-leg racing leotard, cropped racing jacket, checker pattern choker, wrist cuffs, high heels, glossy stretch fabric, high-cut leg, lined sleeves" },
+        { key: "cos-cheer", name: "チアリーダー", cat: "uniform", who: "詩織", jp: "チアリーダーの衣装。ノースリーブのクロップトップ、プリーツミニスカート、ポンポン、クルーソックス、スニーカー。トップは短丈のデザインで、スカートは細かいプリーツ入り。スニーカーは厚底ソール仕様", tags: "cheerleader, sleeveless crop top, pleated mini skirt, pom-poms, crew socks, sneakers, cropped top design, fine pleats, thick sole sneakers" },
         { key: "cos-doctor", name: "女医", cat: "uniform", jp: "女医の白衣コス。白衣、スクラブ、聴診器、IDバッジ、手にはクリップボード、足元はスニーカー。白衣は膝丈のロングコート型でフロントボタンデザイン、その下にスクラブの上下セットを重ねた構成", tags: "doctor outfit, lab coat, scrubs, stethoscope, id badge, clipboard, sneakers, knee-length lab coat, front button design, scrub set" },
         { key: "cos-secretary", name: "秘書", cat: "uniform", who: "詩織", jp: "秘書のスカートスーツ。タートルネックセーター、ペンシルスカート、パンスト、ショートブーツ、眼鏡、手にはクリップボード。セーターはリブ編みのタートルネックで体のラインに沿うフィット感があり、スカートは膝丈のペンシルシルエット", tags: "secretary outfit, skirt suit, turtleneck sweater, pencil skirt, pantyhose, short boots, glasses, clipboard, office lady, ribbed knit turtleneck, fitted silhouette, knee-length skirt" },
-        { key: "cos-succubus", name: "サキュバス", cat: "spicy", jp: "サキュバスコス。ハートカットアウトのレオタード、コウモリ羽、角、先がハート型の尻尾、蝶ネクタイ、カフス、ガーター付き網タイツ、ハイヒール。レオタードは光沢のあるストレッチ生地で、羽は膜状のコウモリ羽デザイン", tags: "succubus, heart cutout leotard, bat wings, horns, heart tail, bow tie, cuffs, garter straps, fishnet stockings, high heels, glossy stretch leotard, membranous bat wings" },
-        { key: "cos-bikini-red", name: "ストリングビキニ（赤）", cat: "spicy", who: "詩織", jp: "ストリングビキニ。三角ビキニトップ、サイド結びのボトム、小さなネックレス。トップは三角カップのデザインで、ボトムのサイド結びはリボン状の紐仕様", tags: "string bikini, triangle bikini, side-tie bikini, necklace, swimsuit, triangle cups, ribbon side ties" },
-        { key: "cos-bikini-frill", name: "フリルビキニ", cat: "spicy", jp: "フリルビキニ。リボン、サイド結びのボトム、足元はウェッジサンダル。フリルはトップとボトムの縁に沿った仕立てで、サンダルはウェッジソールの厚底デザイン", tags: "frilled bikini, ribbon bows, side-tie bikini, wedge sandals, swimsuit, frill trim edges, wedge sole sandals" },
-        { key: "cos-bikini-leopard", name: "ヒョウ柄ビキニ", cat: "spicy", who: "詩織", jp: "ヒョウ柄ビキニ。三角ビキニトップ、サイド結びのボトム、ハイヒールサンダル。ビキニはヒョウ柄の全面プリント生地で、サンダルはアンクルストラップ付きのヒールデザイン", tags: "leopard print bikini, triangle bikini, side-tie bikini, high-heel sandals, animal print, swimsuit, all-over leopard print, ankle strap heels" },
+        { key: "cos-succubus", name: "サキュバス", cat: "sexy", jp: "サキュバスコス。ハートカットアウトのレオタード、コウモリ羽、角、先がハート型の尻尾、蝶ネクタイ、カフス、ガーター付き網タイツ、ハイヒール。レオタードは光沢のあるストレッチ生地で、羽は膜状のコウモリ羽デザイン", tags: "succubus, heart cutout leotard, bat wings, horns, heart tail, bow tie, cuffs, garter straps, fishnet stockings, high heels, glossy stretch leotard, membranous bat wings" },
+        { key: "cos-bikini-red", name: "ストリングビキニ（赤）", cat: "swim", who: "詩織", jp: "ストリングビキニ。三角ビキニトップ、サイド結びのボトム、小さなネックレス。トップは三角カップのデザインで、ボトムのサイド結びはリボン状の紐仕様", tags: "string bikini, triangle bikini, side-tie bikini, necklace, swimsuit, triangle cups, ribbon side ties" },
+        { key: "cos-bikini-frill", name: "フリルビキニ", cat: "swim", jp: "フリルビキニ。リボン、サイド結びのボトム、足元はウェッジサンダル。フリルはトップとボトムの縁に沿った仕立てで、サンダルはウェッジソールの厚底デザイン", tags: "frilled bikini, ribbon bows, side-tie bikini, wedge sandals, swimsuit, frill trim edges, wedge sole sandals" },
+        { key: "cos-bikini-leopard", name: "ヒョウ柄ビキニ", cat: "swim", who: "詩織", jp: "ヒョウ柄ビキニ。三角ビキニトップ、サイド結びのボトム、ハイヒールサンダル。ビキニはヒョウ柄の全面プリント生地で、サンダルはアンクルストラップ付きのヒールデザイン", tags: "leopard print bikini, triangle bikini, side-tie bikini, high-heel sandals, animal print, swimsuit, all-over leopard print, ankle strap heels" },
         { key: "cos-cafe", name: "カフェ店員", cat: "uniform", jp: "カフェ店員の制服。シャツ、ベスト、蝶ネクタイ、腰エプロン、ミニスカート、パンプス、手にはコーヒーのトレイ。ベストはフロントボタンデザインで、腰エプロンはポケット付きのハーフ丈。パンプスは中太ヒール", tags: "cafe uniform, shirt, vest, bow tie, waist apron, mini skirt, pumps, serving tray, waitress, front button vest, half apron with pocket, block heel pumps" },
-        { key: "cos-bikini-floral", name: "パレオ付き花柄ビキニ", cat: "spicy", jp: "ハイビスカスの花柄ビキニ。お揃いの透け感パレオ（巻きスカート）、ウェッジサンダル、アンクレット。ビキニはハイビスカス柄の全面プリントで、パレオは腰に巻く薄手の長方形布デザイン", tags: "floral bikini, hibiscus print, sheer pareo, wrap skirt, wedge sandals, anklet, swimsuit, all-over hibiscus print, rectangular wrap pareo" },
-        { key: "cos-camisole-set", name: "キャミソールセット", cat: "spicy", who: "詩織", jp: "サテンのキャミソールナイトドレス。レースの縁取り、リボン、ネックレス。サテンの光沢生地で裾は膝上丈、肩紐は細いストラップデザイン。胸元のレースは花柄モチーフ", tags: "satin camisole, nightdress, lace trim, ribbon bow, necklace, nightwear, glossy satin fabric, above-knee length, thin straps, floral lace" },
-        { key: "cos-corset", name: "コルセットランジェリー", cat: "adult", jp: "レースコルセットドレス。編み上げコルセット、フリルミニスカート、ガーターストラップ、レーストップの網タイツ、レースチョーカー、ハイヒールサンダル。コルセット部分はボーン入りの立体仕立てで、スカートはフリルの段重ねデザイン。網タイツはレース編みのトップ部分付き", tags: "lace corset dress, lace-up corset, frilled mini skirt, garter straps, fishnet stockings, lace choker, high-heel sandals, boned corset, tiered frill skirt, lace top stockings" },
+        { key: "cos-bikini-floral", name: "パレオ付き花柄ビキニ", cat: "swim", jp: "ハイビスカスの花柄ビキニ。お揃いの透け感パレオ（巻きスカート）、ウェッジサンダル、アンクレット。ビキニはハイビスカス柄の全面プリントで、パレオは腰に巻く薄手の長方形布デザイン", tags: "floral bikini, hibiscus print, sheer pareo, wrap skirt, wedge sandals, anklet, swimsuit, all-over hibiscus print, rectangular wrap pareo" },
+        { key: "cos-camisole-set", name: "キャミソールセット", cat: "lingerie", who: "詩織", jp: "サテンのキャミソールナイトドレス。レースの縁取り、リボン、ネックレス。サテンの光沢生地で裾は膝上丈、肩紐は細いストラップデザイン。胸元のレースは花柄モチーフ", tags: "satin camisole, nightdress, lace trim, ribbon bow, necklace, nightwear, glossy satin fabric, above-knee length, thin straps, floral lace" },
+        { key: "cos-corset", name: "コルセットランジェリー", cat: "sexy", jp: "レースコルセットドレス。編み上げコルセット、フリルミニスカート、ガーターストラップ、レーストップの網タイツ、レースチョーカー、ハイヒールサンダル。コルセット部分はボーン入りの立体仕立てで、スカートはフリルの段重ねデザイン。網タイツはレース編みのトップ部分付き", tags: "lace corset dress, lace-up corset, frilled mini skirt, garter straps, fishnet stockings, lace choker, high-heel sandals, boned corset, tiered frill skirt, lace top stockings" },
         /* 制服系（追加 No.96） */
         { key: "blazer-summer", name: "ブレザー制服・夏服", cat: "uniform", who: "詩織", jp: "ブレザー制服（夏服）。半袖シャツにベストを重ねた構成で、リボンタイとチェック柄のプリーツスカートは膝上丈。足元はローファー、手にはスクールバッグ", tags: "summer school uniform, short-sleeved shirt, vest, ribbon tie, plaid skirt, loafers, school bag, layered vest, knee-length plaid skirt" },
         /* ファンタジー・イベント（追加 No.97） */
-        { key: "aurora-tulle", name: "オーロラチュール", cat: "fantasy", jp: "光の角度でピンク、ラベンダー、ミントに色が移ろう偏光チュールのドレス。ノースリーブで、ストラップはパールビーズ。胸元は控えめなスイートハートカット、ウエストにはサテンのリボンベルト。スカートは3層のチュール重ねで裾は前が短く後ろが長いアシンメトリー。透けるオーガンジーのロングショールを両腕に掛け、細いシルバーチェーンに雫型の偏光クリスタルを下げたオーロラクリスタルのペンダント、星屑のようなラメのヘアピン、ラメ入りのクリアストラップサンダルを合わせる。", tags: "iridescent tulle dress, layered tulle skirt, asymmetrical hem, sleeveless dress, pearl bead straps, sweetheart neckline, satin ribbon belt, sheer organza shawl, translucent fabric, aurora gradient fabric, pastel gradient fabric, sparkly fabric, glitter details, aurora crystal pendant, teardrop pendant, silver chain necklace, star hairpins, clear strap high heel sandals, fairy dress" },
+        { key: "aurora-tulle", name: "オーロラチュール", cat: "dress", jp: "光の角度でピンク、ラベンダー、ミントに色が移ろう偏光チュールのドレス。ノースリーブで、ストラップはパールビーズ。胸元は控えめなスイートハートカット、ウエストにはサテンのリボンベルト。スカートは3層のチュール重ねで裾は前が短く後ろが長いアシンメトリー。透けるオーガンジーのロングショールを両腕に掛け、細いシルバーチェーンに雫型の偏光クリスタルを下げたオーロラクリスタルのペンダント、星屑のようなラメのヘアピン、ラメ入りのクリアストラップサンダルを合わせる。", tags: "iridescent tulle dress, layered tulle skirt, asymmetrical hem, sleeveless dress, pearl bead straps, sweetheart neckline, satin ribbon belt, sheer organza shawl, translucent fabric, aurora gradient fabric, pastel gradient fabric, sparkly fabric, glitter details, aurora crystal pendant, teardrop pendant, silver chain necklace, star hairpins, clear strap high heel sandals, fairy dress" },
         /* アダルト（追加 No.98-105） */
-        { key: "bondage-leather", name: "ボンテージ（レザー）", cat: "adult", noImg: true, jp: "レザーのボンテージ衣装。ストラップとバックルで締め上げる大人のコス", tags: "leather bondage outfit, leather straps, buckles, harness" },
-        { key: "bondage-latex", name: "ボンテージ（ラバー）", cat: "adult", noImg: true, jp: "ラバーのボンテージ衣装。光沢ラバーで全身を包む大人のコス", tags: "latex bondage outfit, shiny latex, straps, full body" },
-        { key: "bondage-suit", name: "ボンデージスーツ", cat: "adult", noImg: true, jp: "全身をストラップで覆うボンデージスーツ", tags: "bondage suit, full body straps, leather harness" },
-        { key: "kikkou", name: "緊縛（亀甲縛り）", cat: "adult", noImg: true, jp: "亀甲縛りの縄を衣装のようにまとう緊縛コス", tags: "kikkou shibari, rope harness, rope bondage" },
-        { key: "pet-dog", name: "ペットプレイ（犬）", cat: "adult", noImg: true, jp: "犬耳と犬のしっぽ（アナルプラグ）のペットプレイコス。首輪とリード付き", tags: "dog ears, dog tail butt plug, collar, leash, pet play" },
-        { key: "pet-cat", name: "ペットプレイ（猫）", cat: "adult", noImg: true, jp: "猫耳と猫のしっぽ（アナルプラグ）のペットプレイコス。鈴付き首輪", tags: "cat ears, cat tail butt plug, bell collar, pet play" },
-        { key: "naked-apron", name: "裸エプロン", cat: "adult", noImg: true, jp: "裸にエプロンだけのアダルトコス", tags: "naked apron, apron only" },
-        { key: "condom-belt-coat", name: "コンドームベルト×ロングコート", cat: "adult", noImg: true, jp: "乳首くり抜きトップス、黒のチョーカー、黒のハイレグTバック、黒のサイハイソックス、ガーターストラップ、茶色のロングコート、ピンクのコンドーム、コンドームベルト", tags: "nipple cutouts, black choker, black thong, high-leg thong, black thigh-high socks, black garter straps, brown coat, long coat, pink condom, condom belt" }
+        { key: "bondage-leather", name: "ボンテージ（レザー）", cat: "bondage", jp: "レザーのボンテージ衣装。ストラップとバックルで締め上げる大人のコス", tags: "leather bondage outfit, leather straps, buckles, harness" },
+        { key: "bondage-latex", name: "ボンテージ（ラバー）", cat: "bondage", jp: "ラバーのボンテージ衣装。光沢ラバーで全身を包む大人のコス", tags: "latex bondage outfit, shiny latex, straps, full body" },
+        { key: "bondage-suit", name: "ボンデージスーツ", cat: "bondage", jp: "全身をストラップで覆うボンデージスーツ", tags: "bondage suit, full body straps, leather harness" },
+        { key: "kikkou", name: "亀甲縛りテディ", cat: "bondage", who: "彩花", jp: "縄縛り・亀甲縛りの造形をそのまま衣装にしたテディ。股縄まで含めた緊縛デザインが特徴", tags: "kikkou shibari rope teddy, rope bondage pattern bodysuit, rope harness, crotch rope design", note: "出典：VIVID STYLE 型番102-1712／1,780円／https://vivid-style.net/?pid=188768892（2026-11-29詳細化）" },
+        { key: "pet-dog", name: "ペットプレイ（犬）", cat: "bondage", who: "優子", jp: "黒レザー／エナメルのペットプレイ（犬）一式。口枷・リングギャグ付きのフェイスハーネス、首輪とチェーンリード、垂れ耳の犬耳カチューシャ、尻尾プラグ（ふわふわの犬の尻尾）。前足は肉球ミトン＋バックル付きアームカバー、後ろ足はヒール付きの黒エナメルサイハイレッグカバー。乳首リング付き（鈴付きチェーンのバリエーションあり）", tags: "pet play, dog ears, tail butt plug, face harness, ring gag, head harness, collar, chain leash, paw mittens, buckle arm covers, heeled thigh-high leg covers, nipple rings, black enamel", note: "デザイン出典：クレイ提示の参考イラスト3枚（2026-11-29詳細化）" },
+        { key: "pet-dog2", name: "ペットプレイ（犬）2", cat: "bondage", who: "彩花", jp: "金属の首輪＋南京錠＋チェーンリードのペットプレイ（犬）一式。立ち耳の犬耳カチューシャ（薄茶）、尻尾はアナルプラグの尻尾（ふわふわの犬の尻尾）。手は茶色の肉球ミトン（片手は裏側の黒い肉球が見える）、腕・脚は南京錠付きの黒レザーカバー（脚カバーは編み上げ付き）。お座りで前足を上げる「わんっ」のおねだりポーズ、舌出し・よだれのトロ顔。背景は檻のような格子のある暗い室内", tags: "pet play, metal collar, padlock, chain leash, dog ears headband, light brown dog ears, anal tail plug, fluffy dog tail anal plug, brown paw mittens, black paw pads, black leather arm covers, black leather leg covers, padlocks, lace-up leg covers, sitting, begging pose, tongue out, drooling, heart-shaped pupils", note: "デザイン出典：クレイ提示の参考イラスト" },
+        { key: "pet-cat", name: "ペットプレイ（猫）", cat: "bondage", who: "詩織", jp: "黒エナメルのペットプレイ（猫）一式。前面が深く開いたハイレグ型のスリングボディスーツ、猫耳カチューシャ、白ファーの首輪＋金の鈴、黒い目隠し。赤縄の緊縛、黒エナメルのロンググローブ、黒ストッキング、黒ブーツ。尻尾は赤リボン付きのアナルプラグ", tags: "pet play, cat ears headband, black enamel sling bodysuit, open front bodysuit, white fur collar, gold bell, blindfold, red rope bondage, shibari, black enamel long gloves, black thigh-high stockings, black boots, anal tail plug, black cat tail anal plug, red ribbon", note: "デザイン出典：クレイ提示の参考イラスト3枚（2026-11-29詳細化）" },
+        /* ペットプレイ（猫）2・3（2026-11-29） */
+        { key: "pet-cat2", name: "ペットプレイ（猫）2", cat: "bondage", who: "ミュウ", jp: "黒×ピンクの猫ランジェリーのペットプレイ（猫）一式。猫型に谷間が開いたフリルブラ、ピンクの肉球プリント付きサイド結びパンツ、黒の肉球グローブ（ピンクの肉球）、鈴付き首輪、猫耳カチューシャ。長い黒い尻尾はピンクリボン＋鈴付きのアナルプラグ。猫耳付きサイハイ（ピンクリボン）", tags: "pet play, cat ears headband, cat keyhole bra, frilled bra, cat-shaped cleavage cutout, side-tie panties, pink paw print, paw gloves, pink paw pads, bell collar, anal tail plug, long black cat tail anal plug, pink ribbon, bell, cat-ear thigh-high stockings", note: "デザイン出典：クレイ提示の参考イラスト2枚（2026-11-29追加）" },
+        { key: "pet-cat3", name: "ペットプレイ（猫）3", cat: "bondage", who: "彩花", jp: "大きな金の鈴付き首輪が主役のペットプレイ（猫）一式。バックルで締める黒レザーの腕カバー＋脚カバー（拘束系）、黒ソックス、猫耳（内耳ピンク）。短い薄色の尻尾はアナルプラグ", tags: "pet play, cat ears, pink inner ears, collar with large gold bell, black leather arm covers, buckle straps, black leather leg covers, black socks, anal tail plug, short light-colored cat tail anal plug, all fours", note: "デザイン出典：クレイ提示の参考イラスト（2026-11-29追加）" },
+        /* sexymaker-jp：ボディハーネス（2026-11-29） */
+        { key: "stud-collar-harness", name: "スタッズ首輪オープンバストハーネス", cat: "bondage", who: "ミュウ", jp: "ヴィーガンレザーのオープンバストハーネス（ブラック）。スタッズ付きの太い首輪にOリング、バックル付きストラップ。首輪とハーネスが一体型", tags: "black vegan leather open bust harness, studded thick collar, o-ring, buckle straps, integrated collar harness, silver hardware", note: "出典：sexymaker-jp 商品番号HA1013BK／3,280円（税込）／https://www.sexymaker-jp.com/product-p29544958.html（2026-11-29追加）" },
+        { key: "metal-chain-harness", name: "メタルチェーンハーネスセット", cat: "bondage", who: "詩織", jp: "PUレザー＋メタルチェーンの完全オープンバストハーネス3点セット（ブラック）。金属のOリングとチェーンが走り、ニップレス付き（ハーネストップス＋ショート＋ニップレス）", tags: "black pu leather harness set, metal chain harness, open bust, o-ring, pasties, harness top and shorts set", note: "出典：sexymaker-jp 商品番号HA1012BK／3,280円（税込）／https://www.sexymaker-jp.com/product-p29044572.html（2026-11-29追加）" },
+        { key: "body-harness-cuffs-pink", name: "ボディハーネスセット手枷付き（ピンク）", cat: "bondage", who: "彩花", jp: "ピンクの合成皮革ボディーハーネスセット。胸元から脚までストラップが走る立体的なデザインで、バックルとリング付き。取り外し可能な手枷付き（ハーネス上下＋手枷）", tags: "pink leather body harness set, full body straps, buckles, rings, detachable handcuffs, harness set", note: "出典：sexymaker-jp 商品番号HA1011PK／3,680円（税込）／https://www.sexymaker-jp.com/product-p28879168.html（2026-11-29追加）" },
+        { key: "body-harness-cuffs-black", name: "ボディハーネスセット手枷付き（ブラック）", cat: "bondage", who: "優子", jp: "ブラックの合成皮革ボディーハーネスセット。胸元から脚までストラップが走る立体的なデザインで、バックルとリング付き。取り外し可能な手枷付き（ハーネス上下＋手枷）", tags: "black leather body harness set, full body straps, buckles, rings, detachable handcuffs, harness set", note: "出典：sexymaker-jp 商品番号HA1011BK／3,680円（税込）／https://www.sexymaker-jp.com/product-p28879167.html（2026-11-29追加）" },
+        { key: "body-harness-cuffs-blue", name: "ボディハーネスセット手枷付き（ブルー）", cat: "bondage", who: "ミュウ", jp: "ブルーの合成皮革ボディーハーネスセット。胸元から脚までストラップが走る立体的なデザインで、バックルとリング付き。取り外し可能な手枷付き（ハーネス上下＋手枷）", tags: "blue leather body harness set, full body straps, buckles, rings, detachable handcuffs, harness set", note: "出典：sexymaker-jp 商品番号HA1011BL／3,680円（税込）／https://www.sexymaker-jp.com/product-p28879147.html（2026-11-29追加）" },
+        { key: "lavender-harness", name: "ラベンダーボディハーネス", cat: "bondage", who: "詩織", jp: "淡いラベンダーの細ストラップが体のラインに沿うボディーハーネス。ハーネストップス＋ショート＋アームベルト×4＋レースの太ももリングのセット", tags: "lavender thin strap body harness, body line straps, arm belts, lace thigh ring, harness top and shorts set", note: "出典：sexymaker-jp 商品番号CS141PP／3,980円（税込）／https://www.sexymaker-jp.com/product-p28753735.html（2026-11-29追加）" },
+        { key: "kikkou-strap-harness", name: "亀甲縛り風ストラップハーネス", cat: "bondage", who: "優子", jp: "ナイロン製の亀甲縛り風・上半身ストラップハーネス（ブラック）。ゴールド金具とOリング、バックルで結ぶ束縛ストラップ。縄でできた「亀甲縛りテディ」とは別デザイン", tags: "black nylon kikkou shibari style strap harness, upper body restraint straps, gold hardware, o-ring, buckles", note: "出典：sexymaker-jp 商品番号HA1009BK／5,980円（税込）／https://www.sexymaker-jp.com/product-p28200983.html（2026-11-29追加）" },
+        { key: "ribbon-pearl-harness", name: "リボンパールチェーンハーネス", cat: "bondage", who: "彩花", jp: "ワインレッドのPUレザーハーネス。胸元と腰にリボン、バスト下には揺れるパールチェーンが付いた可愛い系ボディーハーネス", tags: "wine red pu leather harness, ribbon bows, pearl chain under bust, body harness", note: "出典：sexymaker-jp 商品番号HA1008WR／3,980円（税込）／https://www.sexymaker-jp.com/product-p27721175.html（2026-11-29追加）" },
+        { key: "hip-harness-set", name: "ヒップハーネス＋手枷セット", cat: "bondage", who: "ミュウ", jp: "ブラックのPUレザー・ヒップハーネスベルトと手枷の2点セット。腰回りをホールドしてヒップラインを際立たせるボンデージベルト", tags: "black leather hip harness belt, handcuffs set, waist harness, hip accent straps", note: "出典：sexymaker-jp 商品番号HA1007BK／3,480円（税込）／https://www.sexymaker-jp.com/product-p27652100.html（2026-11-29追加）" },
+        { key: "ring-gag-harness", name: "リングギャグ付き拘束ハーネス", cat: "bondage", who: "優子", jp: "ブラックのフェイクレザー拘束2点セット。オープンバストハーネスと、乳首クリップ付きのリングギャグがチェーンで連動する", tags: "black leather restraint harness set, open bust harness, ring gag, nipple clips, connecting chain", note: "出典：sexymaker-jp 商品番号HA1006BK／2,680円（税込）／https://www.sexymaker-jp.com/product-p25936924.html（2026-11-29追加）" },
+        { key: "pink-openbust-harness", name: "ピンクオープンバストハーネス4点セット", cat: "bondage", who: "彩花", jp: "ピンクの合成皮革・完全オープンバストハーネス4点セット。胸元にニップルクリップ、前面バックル。バストハーネス＋リード＋手枷×2＋チェーン", tags: "pink leather open bust harness set, nipple clips, front buckle, collar with leash, handcuffs, chain, 4-piece set", note: "出典：sexymaker-jp 商品番号HA1005PK／5,480円（税込）／https://www.sexymaker-jp.com/product-p23245570.html（2026-11-29追加）" },
+        { key: "leather-harness-belt-blue", name: "レザーボディハーネスベルト（ブルー）", cat: "bondage", who: "詩織", jp: "ブルーの合成皮革ボディハーネスベルト。胸・腰・太ももを結ぶストラップにOリングとバックル、太ももカフ付き", tags: "blue leather body harness belt, chest waist and thigh straps, o-ring, buckles, thigh cuffs", note: "出典：sexymaker-jp 商品番号HA1001BL／2,980円（税込）／https://www.sexymaker-jp.com/product-p22716655.html（2026-11-29追加）" },
+        { key: "leather-harness-belt-pink", name: "レザーボディハーネスベルト（ピンク）", cat: "bondage", who: "ミュウ", jp: "ピンクの合成皮革ボディハーネスベルト。胸・腰・太ももを結ぶストラップにOリングとバックル、太ももカフ付き", tags: "pink leather body harness belt, chest waist and thigh straps, o-ring, buckles, thigh cuffs", note: "出典：sexymaker-jp 商品番号HA1004PK／2,980円（税込）／https://www.sexymaker-jp.com/product-p22716648.html（2026-11-29追加）" },
+        { key: "leather-harness-belt-red", name: "レザーボディハーネスベルト（レッド）", cat: "bondage", who: "優子", jp: "レッドの合成皮革ボディハーネスベルト。胸・腰・太ももを結ぶストラップにOリングとバックル、太ももカフ付き", tags: "red leather body harness belt, chest waist and thigh straps, o-ring, buckles, thigh cuffs", note: "出典：sexymaker-jp 商品番号HA1003RD／2,980円（税込）／https://www.sexymaker-jp.com/product-p22716611.html（2026-11-29追加）" },
+        { key: "leather-harness-belt-black", name: "レザーボディハーネスベルト（ブラック）", cat: "bondage", who: "彩花", jp: "ブラックの合成皮革ボディハーネスベルト。胸・腰・太ももを結ぶストラップにOリングとバックル、太ももカフ付き", tags: "black leather body harness belt, chest waist and thigh straps, o-ring, buckles, thigh cuffs", note: "出典：sexymaker-jp 商品番号HA1002BK／2,980円（税込）／https://www.sexymaker-jp.com/product-p22716583.html（2026-11-29追加）" },
+        { key: "fullbody-restraint-harness", name: "全身拘束ボディハーネス", cat: "bondage", who: "詩織", jp: "ブラックの光沢PUレザー・全身拘束ボディハーネス。全身を締めつけるストラップと手枷が一体型で、バックルで調節する", tags: "black glossy pu leather full body restraint harness, integrated handcuffs, buckle straps, bondage harness", note: "出典：sexymaker-jp 商品番号BD1005BK／3,280円（税込）／https://www.sexymaker-jp.com/product-p15092427.html（2026-11-29追加）" },
+        { key: "naked-apron", name: "裸エプロン", cat: "ecchi", who: "彩花", jp: "裸に白いフリルエプロンを1枚だけ着けた王道の裸エプロン。胸当て付きの白エプロンで、横からは素肌が覗く。背中は素肌がむき出しで、腰の後ろに大きなリボン結び", tags: "naked apron, white apron, frilled apron, apron only, nude, bare back, big ribbon bow at the back, kitchen" },
+        { key: "condom-belt-coat", name: "コンドームベルト×ロングコート", cat: "ecchi", who: "優子", jp: "乳首くり抜きトップス、黒のチョーカー、黒のハイレグTバック、黒のサイハイソックス、ガーターストラップ、茶色のロングコート、ピンクのコンドーム、コンドームベルト", tags: "nipple cutouts, black choker, black thong, high-leg thong, black thigh-high socks, black garter straps, brown coat, long coat, pink condom, condom belt" },
+        /* 新規：普通 */
+        { key: "jirai-kei", name: "地雷系ファッション", cat: "casual", jp: "地雷系ファッション", tags: "jirai-kei fashion, pink and black outfit, ribbon, lace, platform shoes, mini skirt" },
+        { key: "ryousan-gata", name: "量産型ファッション", cat: "casual", jp: "量産型ファッション", tags: "ryousangata fashion, pastel cardigan, frill skirt, ribbon, mary janes" },
+        { key: "knit-onepiece", name: "ニットワンピース", cat: "casual", jp: "ニットワンピース", tags: "knit dress, turtleneck sweater dress, long sleeves, beige dress" },
+        { key: "hotpants-tube", name: "ホットパンツとチューブトップ", cat: "casual", jp: "ホットパンツとチューブトップ", tags: "tube top, hot pants, denim shorts, bare shoulders, midriff" },
+        { key: "girly-dress", name: "女児服風ドレス", cat: "casual", jp: "女児服風ドレス", tags: "girly dress, frills, lace, pastel pink, ribbon, puff sleeves" },
+        { key: "offshoulder-knit", name: "オフショルニット", cat: "casual", jp: "オフショルニット", tags: "off-shoulder knit sweater, skinny jeans, casual" },
+        { key: "cropped-hoodie", name: "クロップドパーカーとミニスカ", cat: "casual", jp: "クロップドパーカーとミニスカ", tags: "cropped hoodie, mini skirt, midriff, sneakers" },
+        { key: "salopette", name: "サロペット", cat: "casual", jp: "サロペット", tags: "overalls, t-shirt, sneakers, casual" },
+        { key: "check-shirt", name: "チェックシャツとスキニー", cat: "casual", jp: "チェックシャツとスキニー", tags: "plaid shirt, skinny pants, casual outfit" },
+        { key: "floral-onepiece", name: "花柄ワンピース", cat: "casual", jp: "花柄ワンピース", tags: "floral dress, summer dress, straw hat" },
+        { key: "denim-jacket", name: "デニムジャケット", cat: "casual", jp: "デニムジャケット", tags: "denim jacket, white t-shirt, mini skirt" },
+        { key: "leather-jacket", name: "ライダースジャケット", cat: "casual", jp: "ライダースジャケット", tags: "leather jacket, black mini skirt, boots" },
+        { key: "oversized-sweat", name: "オーバーサイズスウェット", cat: "casual", jp: "オーバーサイズスウェット", tags: "oversized sweatshirt, bare legs, thigh-high socks" },
+        { key: "moko-pajama", name: "もこもこパジャマ", cat: "casual", jp: "もこもこパジャマ", tags: "fluffy pajama, room wear, animal ear hood" },
+        { key: "sheer-ribbon-room-onepiece", name: "シアーリボンルームワンピース", cat: "casual", who: "りいな", jp: "ピンクのシアーメッシュワンピース。フロッキーリボンの立体感がポイントの2点セット。V字の胸元とフリル付きノースリーブ、Tバックショーツ付き", tags: "pink sheer mesh nightdress, flocked ribbon pattern, v-neckline, frill sleeveless, roomwear one-piece, thong panties", note: "出典：VIVID STYLE 型番118140／2,480円／https://vivid-style.net/?pid=190676647（2026-11-29追加）" },
+        { key: "heart-satin-pajama", name: "ハート柄サテンパジャマ", cat: "casual", who: "詩織", jp: "ピンクのハート柄サテンパジャマ。サテンキャミソールとショートパンツのセットで、胸元ゴムとパステルリボンがポイント", tags: "pink heart pattern satin pajamas, satin camisole, short pants, pastel ribbon, roomwear set", note: "出典：VIVID STYLE 型番118125／2,480円／https://vivid-style.net/?pid=182747383（2026-11-29追加）" },
+        { key: "hibiscus-pajama", name: "ハイビスカスパジャマ", cat: "casual", who: "りいな", jp: "白地に黒のハイビスカス柄サテンのパジャマ。キャミソールとショートパンツの2点セット", tags: "white satin pajamas, black hibiscus floral print, satin camisole, short pants, roomwear set", note: "出典：VIVID STYLE 型番118124／2,480円／https://vivid-style.net/?pid=182634423（2026-11-29追加）" },
+        { key: "floral-satin-pajama", name: "花柄サテンパジャマ", cat: "casual", who: "ミュウ", jp: "ブラックのサテン花柄パジャマ。ショート丈でゆったりしたシルエットのキャミソールとショートパンツの2点セット", tags: "black floral satin pajamas, loose short camisole, short pants, floral pattern, roomwear set", note: "出典：VIVID STYLE 型番118129／2,480円／https://vivid-style.net/?pid=182523363（2026-11-29追加）" },
+        { key: "lace-roomwear-set", name: "レースルームウェアセット", cat: "casual", who: "彩花", jp: "ブラックのレースルームウェア3点セット。レースのクロップドトップスとカットアウトのミニスカート、フレアスリーブの構成", tags: "black lace roomwear set, lace crop top, cutout mini skirt, flare sleeves, three-piece set", note: "出典：VIVID STYLE 型番118119／1,980円／https://vivid-style.net/?pid=180409883（2026-11-29追加）" },
+        { key: "kare-shirt-blouse", name: "彼シャツブラウス", cat: "casual", who: "優子", jp: "彼シャツ風のゆるいシルエットのブラウス（ブラック）。ビジューストラップと肩落としデザインがポイント。Tバックショーツ付き", tags: "black boyfriend shirt blouse, loose silhouette, jeweled straps, off-shoulder dropped shoulders, roomwear", note: "出典：VIVID STYLE 型番118106／2,480円／https://vivid-style.net/?pid=173068384（2026-11-29追加）" },
+        { key: "botanical-pajama", name: "ボタニカルパジャマ", cat: "casual", who: "りいな", jp: "ピンクのボタニカル柄パジャマ。シルキータッチのキャミソールとショートパンツの2点セット", tags: "pink botanical print pajamas, silky camisole, short pants, leaf pattern, roomwear set", note: "出典：VIVID STYLE 型番118105／1,780円／https://vivid-style.net/?pid=172804267（2026-11-29追加）" },
+        { key: "smallfloral-lace-pajama", name: "小花レースパジャマ", cat: "casual", who: "ミュウ", jp: "ピンクの小花レースパジャマ。サテンに小花レースを合わせたショートキャミソールとショートパンツの2点セット", tags: "pink satin pajamas, small floral lace trim, short camisole, short pants, roomwear set", note: "出典：VIVID STYLE 型番118099／1,780円／https://vivid-style.net/?pid=170731226（2026-11-29追加）" },
+        { key: "cardigan-preppy", name: "カーディガンとプリーツスカート", cat: "casual", jp: "カーディガンとプリーツスカート", tags: "cardigan, pleated skirt, loafers" },
+        { key: "sailor-collar-casual", name: "セーラーカラーブラウス", cat: "casual", jp: "セーラーカラーブラウス", tags: "sailor collar blouse, ribbon, casual skirt" },
+        { key: "sporty-casual", name: "スポーティカジュアル", cat: "casual", jp: "スポーティカジュアル", tags: "track jacket, shorts, leggings, sneakers" },
+        { key: "korean-casual", name: "韓国風カジュアル", cat: "casual", jp: "韓国風カジュアル", tags: "cropped cardigan, high-waist jeans, korean fashion" },
+        { key: "subculture", name: "サブカル系ファッション", cat: "casual", jp: "サブカル系ファッション", tags: "graphic t-shirt, plaid skirt, choker, subculture fashion" },
+        { key: "white-shirt-skinny", name: "白シャツと黒スキニー", cat: "casual", jp: "白シャツと黒スキニー", tags: "white shirt, black skinny pants, simple outfit" },
+        { key: "camisole-onepiece", name: "キャミワンピース", cat: "casual", jp: "キャミワンピース", tags: "camisole dress, floral print, summer dress" },
+        { key: "duffle-coat", name: "ダッフルコートとニット帽", cat: "casual", jp: "ダッフルコートとニット帽", tags: "duffle coat, knit hat, muffler, winter outfit" },
+        { key: "setup-casual", name: "セットアップ", cat: "casual", jp: "セットアップ", tags: "matching set outfit, jacket and skirt set, coordinated outfit" },
+        /* 新規：ドレス */
+        { key: "evening-dress", name: "イブニングドレス", cat: "dress", jp: "イブニングドレス", tags: "evening gown, long dress, elegant, opera gloves" },
+        { key: "mermaid-dress", name: "マーメイドドレス", cat: "dress", jp: "マーメイドドレス", tags: "mermaid dress, fishtail skirt, elegant gown" },
+        { key: "tight-dress", name: "タイトドレス", cat: "dress", jp: "タイトドレス", tags: "tight dress, bodycon dress, pencil dress" },
+        { key: "dongtan-dress", name: "Dongtanドレス", cat: "dress", jp: "Dongtanドレス", tags: "dongtan dress, tight mini dress, long sleeves, korean style" },
+        { key: "princess-dress", name: "プリンセスドレス", cat: "dress", jp: "プリンセスドレス", tags: "princess dress, ball gown, tiara, puffy skirt" },
+        { key: "aline-dress", name: "Aラインドレス", cat: "dress", jp: "Aラインドレス", tags: "a-line dress, flare skirt, elegant" },
+        { key: "cocktail-dress", name: "カクテルドレス", cat: "dress", jp: "カクテルドレス", tags: "cocktail dress, short party dress" },
+        { key: "party-dress", name: "パーティドレス", cat: "dress", jp: "パーティドレス", tags: "party dress, sequins, mini dress" },
+        { key: "backless-dress", name: "バックレスドレス", cat: "dress", jp: "バックレスドレス", tags: "backless dress, open back, evening dress" },
+        { key: "slit-dress", name: "スリットドレス", cat: "dress", jp: "スリットドレス", tags: "slit dress, high slit, long dress" },
+        { key: "lace-dress", name: "レースドレス", cat: "dress", jp: "レースドレス", tags: "lace dress, white lace, elegant" },
+        { key: "satin-dress", name: "サテンドレス", cat: "dress", jp: "サテンドレス", tags: "satin dress, glossy fabric, elegant slip dress" },
+        { key: "velvet-dress", name: "ベルベットドレス", cat: "dress", jp: "ベルベットドレス", tags: "velvet dress, dark red, elegant" },
+        { key: "offshoulder-dress", name: "オフショルドレス", cat: "dress", jp: "オフショルドレス", tags: "off-shoulder dress, frill, party dress" },
+        { key: "halter-dress", name: "ホルターネックドレス", cat: "dress", jp: "ホルターネックドレス", tags: "halterneck dress, elegant" },
+        { key: "empire-dress", name: "エンパイアドレス", cat: "dress", jp: "エンパイアドレス", tags: "empire waist dress, flowing skirt" },
+        { key: "wrap-dress", name: "ラップドレス", cat: "dress", jp: "ラップドレス", tags: "wrap dress, v-neck, ribbon belt" },
+        { key: "knit-tight-dress", name: "ニットタイトドレス", cat: "dress", jp: "ニットタイトドレス", tags: "knit tight dress, sweater dress, mini dress" },
+        { key: "black-dress", name: "黒の小悪魔ドレス", cat: "dress", jp: "黒の小悪魔ドレス", tags: "little black dress, elegant, black dress" },
+        { key: "white-dress", name: "白の清楚ドレス", cat: "dress", jp: "白の清楚ドレス", tags: "white dress, pure style, lace trim" },
+        { key: "shirt-dress", name: "シャツドレス", cat: "dress", jp: "シャツドレス", tags: "shirt dress, waist belt, casual elegant" },
+        /* 新規：アニメ・漫画・ゲーム */
+        { key: "mahou-tsukai", name: "魔法使いローブ", cat: "animegame", jp: "魔法使いローブ", tags: "wizard robe, pointed hat, magic staff, fantasy mage" },
+        { key: "seijo", name: "聖女", cat: "animegame", jp: "聖女", tags: "saintess outfit, white robe, gold trim, veil" },
+        { key: "maou", name: "魔王", cat: "animegame", jp: "魔王", tags: "demon lord outfit, cape, horns, dark royalty" },
+        { key: "priest-healer", name: "僧侶（ヒーラー）", cat: "animegame", jp: "僧侶（ヒーラー）", tags: "priestess robe, healing staff, white and gold outfit" },
+        { key: "thief", name: "盗賊", cat: "animegame", jp: "盗賊", tags: "thief outfit, hood, dagger, belt pouch" },
+        { key: "gunner", name: "ガンナー", cat: "animegame", jp: "ガンナー", tags: "gunner outfit, holster, goggles, steampunk" },
+        { key: "cyborg-idol", name: "サイボーグアイドル", cat: "animegame", jp: "サイボーグアイドル", tags: "cyborg idol costume, mechanical parts, futuristic idol" },
+        { key: "virtual-singer", name: "バーチャルシンガー", cat: "animegame", jp: "バーチャルシンガー", tags: "virtual singer costume, headset, detached sleeves, futuristic" },
+        { key: "butler", name: "男装執事", cat: "animegame", jp: "男装執事", tags: "butler outfit, tailcoat, crossdressing, white gloves" },
+        { key: "prince", name: "男装王子", cat: "animegame", jp: "男装王子", tags: "prince outfit, military-style jacket, crossdressing, cape" },
+        { key: "vampire-hunter", name: "吸血鬼ハンター", cat: "animegame", jp: "吸血鬼ハンター", tags: "vampire hunter outfit, long coat, cross necklace" },
+        { key: "cyberpunk-girl", name: "サイバーパンク少女", cat: "animegame", jp: "サイバーパンク少女", tags: "cyberpunk outfit, neon jacket, goggles" },
+        { key: "gakuen-mahou", name: "魔法学園生", cat: "animegame", jp: "魔法学園生", tags: "magic academy uniform, robe, wand, school satchel" },
+        /* 新規：制服・職業 */
+        { key: "bookstore-clerk", name: "書店員", cat: "uniform", jp: "書店員", tags: "bookstore clerk uniform, apron, bookshop" },
+        { key: "barista", name: "バリスタ", cat: "uniform", jp: "バリスタ", tags: "barista uniform, cafe apron, cap, coffee shop" },
+        { key: "convenience-clerk", name: "コンビニ店員", cat: "uniform", jp: "コンビニ店員", tags: "convenience store uniform, polo shirt, name tag" },
+        { key: "pharmacist", name: "薬剤師", cat: "uniform", jp: "薬剤師", tags: "pharmacist, white coat, pharmacy uniform" },
+        { key: "researcher", name: "研究者", cat: "uniform", jp: "研究者", tags: "researcher, white lab coat, id card holder" },
+        /* 新規：シーズン・イベント */
+        { key: "reindeer", name: "トナカイコス", cat: "season", jp: "トナカイコス", tags: "reindeer costume, antlers, brown dress, christmas" },
+        { key: "christmas-elf", name: "クリスマスエルフ", cat: "season", jp: "クリスマスエルフ", tags: "christmas elf costume, green dress, pointy hat" },
+        { key: "santa-dress", name: "サンタドレス", cat: "season", jp: "サンタドレス", tags: "santa dress, fur trim, christmas costume" },
+        { key: "snow-fairy", name: "雪の妖精", cat: "season", jp: "雪の妖精", tags: "snow fairy dress, white and silver, winter" },
+        { key: "zombie-nurse", name: "ゾンビナース", cat: "season", jp: "ゾンビナース", tags: "zombie nurse costume, torn nurse uniform, halloween, fake blood" },
+        { key: "zombie-bride", name: "ゾンビ花嫁", cat: "season", jp: "ゾンビ花嫁", tags: "zombie bride costume, torn wedding dress, halloween" },
+        { key: "pumpkin-dress", name: "かぼちゃドレス", cat: "season", jp: "かぼちゃドレス", tags: "pumpkin dress, orange dress, halloween" },
+        { key: "ghost", name: "ゴースト", cat: "season", jp: "ゴースト", tags: "ghost costume, white dress, halloween" },
+        { key: "mummy", name: "ミイラ娘", cat: "season", jp: "ミイラ娘", tags: "mummy costume, bandage wraps, halloween" },
+        { key: "franken", name: "フランケン娘", cat: "season", jp: "フランケン娘", tags: "frankenstein girl costume, neck bolts, stitches, halloween" },
+        { key: "wolf-girl-halloween", name: "ハロウィン狼女", cat: "season", jp: "ハロウィン狼女", tags: "wolf girl costume, fur ears and tail, halloween" },
+        { key: "devil-halloween", name: "ハロウィン小悪魔", cat: "season", jp: "ハロウィン小悪魔", tags: "little devil costume, horns and tail, halloween" },
+        { key: "cat-halloween", name: "ハロウィン黒猫", cat: "season", jp: "ハロウィン黒猫", tags: "black cat costume, cat ears, halloween" },
+        { key: "valentine-apron", name: "バレンタインエプロン", cat: "season", jp: "バレンタインエプロン", tags: "valentine apron, heart pattern, chocolate, pink" },
+        { key: "valentine-maid", name: "バレンタインメイド", cat: "season", jp: "バレンタインメイド", tags: "valentine maid outfit, chocolate brown, heart apron" },
+        { key: "easter-bunny", name: "イースターバニー", cat: "season", jp: "イースターバニー", tags: "easter bunny costume, pastel colors, bunny ears, easter egg" },
+        { key: "halloween-pirate", name: "ハロウィンパイレーツ", cat: "season", jp: "ハロウィンパイレーツ", tags: "halloween pirate costume, pirate hat, eyepatch" },
+        { key: "halloween-witch-mini", name: "ミニ魔女", cat: "season", jp: "ミニ魔女", tags: "mini witch costume, short dress, halloween" },
+        { key: "countdown-dress", name: "カウントダウンドレス", cat: "season", jp: "カウントダウンドレス", tags: "new year party dress, gold sequins, glamorous" },
+        { key: "happi-festival", name: "祭り法被ガール", cat: "season", jp: "祭り法被ガール", tags: "festival happi coat, hachimaki, summer festival outfit" },
+        /* 新規：アニマル（2026-11-29 実在商品デザインで作り直し） */
+        { key: "usagi-mominks", name: "垂れ耳うさぎランジェリー", cat: "animal", who: "詩織", jp: "白ファーとピンクリボンの垂れ耳うさぎランジェリー。白いファーの垂れ耳フード（ボンネット型で縁にレース、顎下でピンクのリボンを結ぶ）に、白ファーのビキニブラと白レース縁取りのビキニパンツを合わせたセット。後ろには大きなピンクのリボンと、雲のようにボリュームのある白くふわふわのしっぽ。手首にはピンクリボン付きの白ファーのリストカフ。白ファー×白レース×ピンクリボンの甘い配色が特徴", tags: "white fluffy bunny lingerie set, white fur bunny ear bonnet hood with long droopy lop ears, white lace trim on the hood, pink satin ribbon tied in a bow under her chin, white fur bikini bra with white lace trim, white bikini panties with white lace trim, large pink ribbon bow on the back of her panties, big fluffy white bunny tail, white fur wrist cuffs with small pink ribbons" },
+        { key: "neko-pu", name: "PUレザー猫（ナイトクラブ）", cat: "animal", who: "優子", jp: "黒のPUレザー（パテント）のツヤが全体の特徴の猫コス。猫耳カチューシャにホルダーネックのバンドゥトップスを合わせ、アンダーバストにはカットアウトとバックル付きベルトストラップが巻く。首元はチョーカーと一体で、鈴風の丸いペンダントとチェーンリードが付く。手は黒のシアー（透け）ロンググローブ、ボトムはサイド編み上げ（レースアップ）のショーツで、前には透明なシアーパネルが垂れる。背中が大きく開いた、ナイトクラブ風の過激なデザイン", tags: "cat costume, glossy black patent leather, shiny PU leather, black cat ears headband, halter neck bandeau top, underbust cutout, (underbust belt strap with buckle:1.2), choker with bell pendant, chain leash, (sheer black long gloves:1.15), bare legs, (side lace-up shorts:1.2), (transparent PVC front panel hanging from the waistband like a loincloth:1.35), open back" },
+        { key: "neko-bikini", name: "猫耳フードシュラグ×ブルービキニ", cat: "animal", who: "彩花", jp: "白×水色の猫ビキニセット。核は白い猫耳フード付きシュラグ（クロップド丈のボレロ）で、肩の開いたコールドショルダー型、袖は非常に長く広いベルスリーブ。縁は水色のパイピングで袖口に水色リボン、胸元と袖先には白いポンポンが紐で垂れ、胸元は水色リボンで留める。中は水色リブ素材の三角ビキニ（トップは後ろ結び、ボトムはサイドにリング金具）で、背中は大きく開く。着用写真では白のサイハイストッキングを合わせている", tags: "cat costume, white cat ears hood, (white cropped shrug bolero:1.2), cold shoulder, (very long wide bell sleeves:1.25), light blue piping trim, light blue ribbons on sleeves, (white pom-poms hanging from cords:1.2), light blue ribbed bikini, triangle bikini top, tie-back bikini top, ring connector bikini bottom, open back, white thighhigh stockings" },
+        { key: "neko-lingerie", name: "猫ランジェリー（黒レース×ファー）", cat: "animal", who: "ミュウ", jp: "黒一色の猫ランジェリーセット。猫耳カチューシャと鈴付きの首輪（チョーカー）、黒レースにファーの縁取りが入ったブラ（中央に大きな黒リボン）、黒くふわふわの猫しっぽが一体になったTバック、ガーターベルトと網タイツ（太もも上部にレースとファーの縁取り）、手首のファー付きカフ（ブレスレット）まで揃った構成。レースとファーの黒づくしが特徴", tags: "black cat lingerie set, black cat ears headband, bell collar choker, black lace bra with fur trim, (large black satin ribbon bow at the center of the bra:1.2), black lace thong, (fluffy black cat tail attached to the back of her thong:1.25), garter belt, black fishnet stockings with lace and fur trim at the top, fur-trimmed wrist cuffs" },
+        { key: "kitsune-cos", name: "狐フード×ふわふわビキニ", cat: "animal", who: "優子", jp: "オレンジのふわふわ素材の狐コス。狐耳付きのフード帽（フライト帽型）は白いファーの縁取りで、長い耳当てが両脇に垂れ下がり、先端に白いポンポンが付く。トップスはオレンジのふわふわビキニブラで細ストラップ仕様、背中にはストラップが2本横に渡る。ボトムはオレンジのふわふわTバックで、オレンジのガーターストラップが白のサイハイストッキングに繋がる。オレンジ×白の配色が特徴", tags: "fox costume, (orange fox ears hood hat with long dangling ear flaps:1.3), white fur trim around the hood, (white pom-poms at the tips of the ear flaps:1.25), orange fluffy bikini bra, thin straps, two horizontal straps across her bare back, orange fluffy thong, (orange garter straps:1.2), white thigh-high stockings" },
+        { key: "wolf-cos", name: "もこもこ狼コス（グレーファー×肉球カバー）", cat: "animal", who: "りいな", jp: "ラベンダーグレーのふわふわファーで仕上げた狼コス（Malymoon製）。内耳が黒い狼耳カチューシャ、黒リボン付きのファーチョーカー、グレーファーのクロップドトップス（胸元は黒ファーのパネル、サイドは黒のレースアップ編み上げ、黒いウエストストラップ）、サイドレースアップのファーミニスカート、先端が白い長いグレーファーのしっぽ、手のひら側に黒い肉球プリントが入ったファーのアームカバー（黒リボン付き）、黒リボン付きのファーレッグウォーマーのセット", tags: "wolf costume, (lavender grey faux fur:1.2), wolf ears headband, black inner ears, fur choker with black ribbon, (grey fur cropped top:1.15), black fur chest panel, black lace-up sides, black waist strap, grey fur mini skirt, (long grey wolf tail with white tip:1.25), (fur arm covers with black paw print on palms:1.3), black ribbons, fur leg warmers, paw pose, palms facing viewer" },
+        { key: "kuma-cos", name: "ふわふわ熊コス（フードシュラグ×ガーター）", cat: "animal", who: "彩花", jp: "キャメルブラウンのふわふわファーで仕上げた熊コスセット。熊耳フード付きのクロップドシュラグは肩にカットアウトのある長袖で、前は開いて首元に白い大きなリボンを結ぶ。下は胸元に細ストラップが交差するカットアウトデザインの三角ビキニに、ウエストベルトからガーターストラップ（金属クリップ）で太もものファーバンドへ繋がるビキニパンツ、ふわふわのレッグウォーマーを合わせる。背中が大きく開いた構造も特徴", tags: "camel brown fluffy faux fur, bear ear hood, cropped shrug, cold shoulder cutouts, long sleeves, large white ribbon bow at neck, fluffy triangle bikini top, crisscross straps, chest cutout, fluffy bikini bottom, garter belt, garter straps with metal clips, fluffy thigh bands, small ribbon on hip, fluffy leg warmers, bare back" },
+        { key: "shika-cos", name: "鹿ランジェリー（黒×タンファー）", cat: "animal", who: "優子", jp: "黒×タンの鹿（トナカイ風）ランジェリーセット。角カチューシャは黒い小さな角で、付け根にタン色のポンポンが付く。ブラは黒地でアンダーバストの帯がタン色のふわふわファー、カップにはタン色のリボン、中央からタン色のポンポンが2つ垂れる。腰にはタン色ファーのミニスカート状バンドを黒いボトムの上に巻き、後ろには小さなタン色ポンポンのしっぽ。ガーターストラップと黒レーストップの網タイツを合わせた構成", tags: "reindeer lingerie costume, (small black antlers headband with tan pom-poms at the base of the antlers:1.3), black bra, (tan fur trim band under the bust:1.25), tan ribbon bows on the bra cups, (two tan pom-poms hanging from the center of the bra:1.2), (tan fur mini skirt band around her waist:1.25), black panties, small tan pom-pom tail on her back, garter straps, black fishnet stockings with lace tops" },
+        { key: "hitsuji-cos", name: "羊ボンネット×フリースバンドゥ", cat: "animal", who: "りいな", jp: "白×グレーの羊コスセット。もこもこフリース素材の羊耳ボンネットは、顔まわりにレースフリルが付き、顎下で白いリボンを結ぶ。トップスは白フリースのストラップレスバンドゥ（背中は編み上げレースアップ）。ボトムはグレーのローライズショーツに白フリースの太いバンドを巻いたデザインで、手首のふわふわカフと、フリルレーストップ付きの白い網タイツを合わせる", tags: "white fleece sheep bonnet, small droopy sheep ears, lace frill trim around face, white ribbon tied under chin, white fleece bandeau top, strapless tube top, grey low-rise shorts, thick white fleece band around hips, white fluffy wrist cuffs, white fishnet thigh-high stockings, frilly lace top stockings, white and grey outfit" },
+        { key: "inu-bondage", name: "エナメルドッグビキニ", cat: "animal", who: "ミュウ", jp: "黒の光沢エナメル（PVC）マイクロビキニの犬コスセット。三角ホルタートップとサイド結びボトムの黒エナメルビキニに、茶色（タン）のふわふわ垂れ耳カチューシャ、赤いチョーカー（首輪）、茶色のふわふわリストカフ、ボトムの後ろに付けた茶色のふわふわの長い犬のしっぽ、黒エナメルの光沢サイハイを合わせた構成。黒×茶に赤が差し色に入るのが特徴", tags: "dog costume, (floppy tan dog ears headband:1.3), (red choker collar:1.25), (glossy black enamel PVC micro bikini:1.25), triangle halter bikini top, side-tie bikini bottom, (fluffy tan wrist cuffs:1.2), (long fluffy tan dog tail attached to the back of her bikini bottom:1.3), glossy black enamel thigh-high boots, paw pose" },
+        { key: "inu-bikini", name: "犬ハーネスコス", cat: "animal", who: "彩花", jp: "黒一色のストラップハーネス型犬コス（漫画『犬になったら好きな人に拾われた。』作中の犬コスがモチーフ）。黒ビキニの上に細ストラップのハーネスを重ね、胸元でストラップが交差して中央にリング金具が付き、首のリング付きチョーカーと一体につながって、ストラップが胴体にも巻く構造。黒い犬耳、先端が明るい色の黒い犬のしっぽ、黒いロングの肉球手袋、黒のサイハイストッキングを合わせた構成", tags: "black strap harness lingerie, chest harness, crossing straps over chest, o-ring at center of chest, ring choker connected to harness, torso straps, black bikini, black dog ears, dog tail with light-colored tip, long black paw gloves, paw gloves, black thigh-high stockings" },
+        { key: "lion-cos", name: "ライオンボディスーツ（編み上げ×ファー）", cat: "animal", who: "詩織", jp: "茶（タン）のベルベット製ホルターボディスーツになったライオンコス。前面は胸元から腰まで深いレースアップ（編み上げ）で、下端はリボン結びになる。バスト上縁には厚い茶ファーの縁取り、脚ぐり・腰まわりにもファーのV字トリムが入る。ライオン耳のファーフード、大きな銀の鈴が付いた革チョーカー、タン色のロンググローブ（手首にファーカフ）、先端にファーの房がある細長いしっぽ、網タイツの上部の太いファーバンドがセット。背中はホルターの首結びで無地のベルベット", tags: "lion costume, tan velvet halter bodysuit, (deep lace-up front from chest to waist:1.3), crisscross lacing, ribbon tie at the bottom of the lacing, thick brown fur trim along the top of the bust, fur trim around the hips in a V shape, lion ears fur hood, round lion ears, brown leather choker with a large silver bell, tan long gloves with fur cuffs, long thin lion tail with a fur tuft at the tip, fishnet stockings with thick fur bands at the top" },
+        { key: "ushi-babydoll", name: "牛柄マイクロビキニ", cat: "animal", who: "詩織", jp: "牛柄のマイクロビキニコス。白地に黒の牛柄の斑点が入った三角ビキニ（ホルタートップと紐結びボトム）に、牛耳カチューシャ、牛柄の蝶ネクタイ、黒いリストバンド、牛柄のサイハイストッキングを合わせた構成。ボトムの後ろに小さな牛のしっぽが付く", tags: "cow print micro bikini, cow print, triangle bikini, halter top, side-tie bikini bottom, cow ears headband, small cow horns, cow print bowtie, black wristband, cow print thighhighs, cow tail" },
+        { key: "ushi-highleg", name: "牛柄スリングレオタード", cat: "animal", who: "ミュウ", jp: "牛柄のスリング型ワンピース水着コス。白地に黒い斑点（模様はランダム）の牛柄で、バンドゥ型のブラトップとハイレグのTフロントボトムが、腹部の真ん中を走る細い縦ストラップ1本で繋がったモノキニ構造。首と背中は紐結びでサイズ調整するタイプで、伸縮性のある素材が体のラインに沿う。ピンクの内耳が付いた牛耳カチューシャと、牛柄のオーバーニーストッキングを合わせた構成", tags: "cow print sling monokini, (cow print bandeau top connected to a high-cut thong bottom by a single thin vertical strap down the center of her stomach:1.35), slingshot swimsuit, high-cut leg, white strings tied at her neck and back, stretch fabric, cow ears headband, pink inner ears, (cow print over-knee stockings:1.2), cow print" },
+        { key: "ushi-lingerie", name: "牛柄ホルタービブセット", cat: "animal", who: "彩花", jp: "牛柄ランジェリーセット。ホルターネックのビブ型クロップトップ（幅広のエプロン型トップでアンダーバストが見える丈、首元は鈴付きチョーカーと一体、背中は開く）に、牛柄のロンググローブ、サイドがリボン結びでガーター風ストラップが付いた牛柄Tバック、後ろの白くふわふわした牛のしっぽ、ピンクの内耳と小さな角が付いた牛耳カチューシャを合わせた構成", tags: "cow print, (cow print halter neck bib top:1.3), short cropped top ending at her underbust, bare midriff, bare navel, open back, bell choker collar, cow print long gloves, arm sleeves, cow print thong, side-tie ribbons, fluffy white cow tail, cow ears headband, pink inner ears, small cow horns, bare legs" },
+        /* 新規：ファンタジー・童話 */
+        { key: "snow-white", name: "白雪姫", cat: "fantasy", jp: "白雪姫", tags: "snow white costume, blue and yellow dress, red ribbon" },
+        { key: "cinderella", name: "シンデレラ", cat: "fantasy", jp: "シンデレラ", tags: "cinderella dress, blue ball gown, glass slippers" },
+        { key: "jasmine", name: "アラジン（王女風）", cat: "fantasy", jp: "アラジン（王女風）", tags: "arabian princess outfit, harem pants, turquoise costume" },
+        { key: "red-riding-hood", name: "赤ずきん", cat: "fantasy", jp: "赤ずきん", tags: "red riding hood costume, red hood, wicker basket" },
+        { key: "sleeping-beauty", name: "眠れる森の美女", cat: "fantasy", jp: "眠れる森の美女", tags: "sleeping beauty dress, pink gown, crown" },
+        { key: "mermaid-princess", name: "人魚姫ドレス", cat: "fantasy", jp: "人魚姫ドレス", tags: "mermaid princess dress, seashell motif, aqua gown" },
+        { key: "rapunzel", name: "ラプンツェル", cat: "fantasy", jp: "ラプンツェル", tags: "rapunzel dress, purple dress, flower hair ornaments" },
+        { key: "alice", name: "アリス", cat: "fantasy", jp: "アリス", tags: "alice costume, blue dress, white apron, black ribbon" },
+        { key: "queen-of-hearts", name: "ハートの女王", cat: "fantasy", jp: "ハートの女王", tags: "queen of hearts dress, red and black, crown" },
+        { key: "fairy", name: "妖精", cat: "fantasy", jp: "妖精", tags: "fairy costume, translucent wings, flower dress" },
+        { key: "dragon-girl", name: "ドラゴン娘", cat: "fantasy", who: "優子", jp: "ドラゴン娘（モンスター娘）のコスチューム。核は溶岩のように光るひび割れ模様の入った黒いドラゴンの鱗。頭の左右に小さなオレンジ色の角、首元は黒ファーの襟とバックル付きチョーカー。バストは鱗のカップ（黒い鱗にオレンジの溶岩のひび割れが発光）で覆い、腹部は素肌。腕は鱗模様のロングアームカバー（手袋一体、肘上まで）。片脚は鱗の節のある太いドラゴンの脚そのものに部分変身し、先端がオレンジに発光する。もう片脚は素肌で太ももにベルト、足首に鱗が這い上がる。ボトムは黒", tags: "dragon girl costume, monster girl, (small orange dragon horns:1.2), black fur collar, buckle choker, (bust cups of black dragon scales with glowing orange lava cracks:1.3), bare midriff, bare navel, (long arm covers of black dragon scales with glowing orange lava cracks, gloves:1.25), black bikini bottom, (one leg transformed into a thick segmented dragon leg of black scales with glowing lava cracks, tapering to a glowing orange tail-like tip:1.2), bare leg, black thigh belt with buckle, black scales creeping up her ankle, dark volcanic rock background" },
+        { key: "jiangshi-cos", name: "キョンシーコス", cat: "fantasy", who: "彩花", jp: "キョンシー風コス。ブロケード風の光沢生地にパイピングを施し、「封印」プリントの札風ショーツがポイントの6点セット。眼帯ブラ、付け袖、ミニスカート、チョーカー、タッセル付き", tags: "jiangshi costume, chinese hopping vampire cosplay, brocade fabric, piping trim, talisman print shorts, eyepatch bra top, detached sleeves, mini skirt, choker, tassels", note: "出典：VIVID STYLE 型番104-4250／2,980円／https://vivid-style.net/?pid=194125415（2026-11-29追加）" },
+        { key: "jiangshi-uniform-cos", name: "キョンシー官服コス", cat: "fantasy", who: "ミュウ", jp: "グリーン×ブラックの妖しいキョンシー風コス。清朝官服風パーツにフリルと金のライン、呪符を合わせた6点セット。チューブトップス、アームカバー、キョンシー帽カチューシャ、Tバックショーツ", tags: "green and black jiangshi costume, qing dynasty official outfit style, frills, gold trim lines, paper talismans, jiangshi hat headband, tube top, arm covers", note: "出典：VIVID STYLE 型番104-4393／6,980円／https://vivid-style.net/?pid=194125413（2026-11-29追加）" },
+        { key: "unicorn", name: "ユニコーン", cat: "fantasy", jp: "ユニコーン", tags: "unicorn costume, unicorn horn, pastel dress, wings" },
+        { key: "tentacle-bodysuit", name: "触手服", cat: "fantasy", who: "彩花", jp: "触手そのものが服になった『生きている衣装』。本体は黒の光沢（ラテックス風）コルセット型ボディスーツだが、布ではなく触手の肉と融合した質感で、バストまわりや襟ぐり・袖口などの縁からピンク〜紫の触手の肉がめくれ、這い出している。紫がかったピンクの太い触手が腕・脚・胴に巻き付くのも衣装の一部。帽子やアクセサリー等の小物は付けない、ボディスーツ本体だけのデザイン。背景は暗い森", tags: "living tentacle outfit, (glossy black latex corset bodysuit made of living tentacle flesh:1.3), wet fleshy texture on the bodysuit surface, (pinkish-purple tentacle flesh merging into the bodysuit at its edges, creeping out around the bust and neckline:1.25), (thick pink-purple tentacles coiling around her arms, legs and torso as part of the outfit:1.25), dark forest background" },
+        { key: "spirit", name: "精霊", cat: "fantasy", jp: "精霊", tags: "spirit costume, translucent veil, glowing accents" },
+        { key: "slime-dress", name: "スライムドレス", cat: "fantasy", jp: "スライムドレス", tags: "slime dress, translucent blue, fantasy costume" },
+        /* 新規：和風・和装 */
+        { key: "kimono-dress", name: "着物ドレス", cat: "wa", jp: "着物ドレス", tags: "kimono dress, modern kimono style, short kimono" },
+        { key: "matsuri-happi", name: "祭り法被", cat: "wa", jp: "祭り法被", tags: "festival happi coat, hachimaki headband" },
+        { key: "koikuchi", name: "祭り鯉口シャツ", cat: "wa", jp: "祭り鯉口シャツ", tags: "koikuchi shirt, festival outfit, momohiki pants" },
+        { key: "jinbei", name: "甚平（女性用）", cat: "wa", jp: "甚平（女性用）", tags: "jinbei, summer japanese outfit" },
+        { key: "samue", name: "作務衣", cat: "wa", jp: "作務衣", tags: "samue, japanese work clothing" },
+        { key: "onsen-yukata", name: "温泉浴衣", cat: "wa", jp: "温泉浴衣", tags: "onsen yukata, inn yukata, obi sash" },
+        { key: "juunihitoe", name: "十二単風", cat: "wa", jp: "十二単風", tags: "juunihitoe style, layered kimono, heian era" },
+        { key: "shosei-hakama", name: "書生風袴", cat: "wa", jp: "書生風袴", tags: "student hakama, meiji era style, hair ribbon" },
+        /* 新規：民族衣装（アジアン） */
+        { key: "ao-dai", name: "アオザイ", cat: "asia", jp: "アオザイ", tags: "ao dai, vietnamese dress, long tunic, white pants" },
+        { key: "ao-dai-modern", name: "モダンアオザイ", cat: "asia", jp: "モダンアオザイ", tags: "modern ao dai, floral pattern, vietnamese dress" },
+        { key: "hanbok", name: "ハンボク", cat: "asia", jp: "ハンボク", tags: "hanbok, korean traditional dress, jeogori and chima" },
+        { key: "hanbok-dress", name: "ハンボク風ドレス", cat: "asia", jp: "ハンボク風ドレス", tags: "hanbok dress, modern korean traditional style" },
+        { key: "sari", name: "サリー", cat: "asia", jp: "サリー", tags: "sari, indian traditional dress, gold embroidery" },
+        { key: "lehenga", name: "レヘンガ", cat: "asia", jp: "レヘンガ", tags: "lehenga, indian skirt set, rich embroidery" },
+        { key: "kurta", name: "クルタセット", cat: "asia", jp: "クルタセット", tags: "kurta set, indian tunic outfit" },
+        { key: "thai-dress", name: "タイ伝統衣装", cat: "asia", jp: "タイ伝統衣装", tags: "thai traditional dress, chut thai, golden sash" },
+        { key: "kebaya", name: "ケバヤ", cat: "asia", jp: "ケバヤ", tags: "kebaya, indonesian dress, lace blouse, batik skirt" },
+        { key: "terno", name: "テルノ", cat: "asia", jp: "テルノ", tags: "terno dress, filipino gown, butterfly sleeves" },
+        { key: "mongol-deel", name: "モンゴル デール", cat: "asia", jp: "モンゴル デール", tags: "mongolian deel, traditional robe, wide belt" },
+        { key: "tibet-dress", name: "チベット衣装", cat: "asia", jp: "チベット衣装", tags: "tibetan dress, striped apron, colorful outfit" },
+        { key: "miao-dress", name: "ミャオ族衣装", cat: "asia", jp: "ミャオ族衣装", tags: "miao costume, silver ornaments, embroidery" },
+        { key: "qipao-long", name: "ロングチャイナドレス", cat: "asia", jp: "ロングチャイナドレス", tags: "long qipao, cheongsam, high slit" },
+        { key: "qipao-mini", name: "ミニチャイナドレス", cat: "asia", jp: "ミニチャイナドレス", tags: "mini qipao, short cheongsam dress" },
+        { key: "hanfu-ruqun", name: "漢服（襦裙）", cat: "asia", jp: "漢服（襦裙）", tags: "hanfu ruqun, chinese traditional dress" },
+        { key: "uyghur-dress", name: "ウイグル衣装", cat: "asia", jp: "ウイグル衣装", tags: "uyghur dress, colorful vest, dance costume" },
+        /* 新規：民族衣装（西欧） */
+        { key: "dirndl", name: "ディアンドル（ドイツ）", cat: "west", jp: "ディアンドル（ドイツ）", tags: "dirndl, german traditional dress, apron, blouse" },
+        { key: "swedish-dress", name: "スウェーデン民族衣装", cat: "west", jp: "スウェーデン民族衣装", tags: "swedish folk costume, blue and yellow, apron dress" },
+        { key: "dutch-dress", name: "オランダ民族衣装", cat: "west", jp: "オランダ民族衣装", tags: "dutch folk costume, lace cap, striped apron" },
+        { key: "breton-dress", name: "ブルターニュ衣装（フランス）", cat: "west", jp: "ブルターニュ衣装（フランス）", tags: "breton costume, lace headdress, french folk dress" },
+        { key: "flamenco", name: "フラメンコドレス（スペイン）", cat: "west", jp: "フラメンコドレス（スペイン）", tags: "flamenco dress, red dress, ruffled skirt" },
+        { key: "italian-folk", name: "イタリア民族衣装", cat: "west", jp: "イタリア民族衣装", tags: "italian folk costume, tarantella dress, apron" },
+        { key: "greek-toga", name: "ギリシャ風トーガ", cat: "west", jp: "ギリシャ風トーガ", tags: "greek toga dress, white and gold, laurel wreath" },
+        { key: "irish-dress", name: "アイルランド衣装", cat: "west", jp: "アイルランド衣装", tags: "irish folk costume, green dress, embroidery" },
+        { key: "scottish-kilt", name: "スコットランド風キルト", cat: "west", jp: "スコットランド風キルト", tags: "scottish outfit, tartan kilt skirt, sash" },
+        { key: "norwegian-bunad", name: "ノルウェー ブーナッド", cat: "west", jp: "ノルウェー ブーナッド", tags: "norwegian bunad, embroidered folk dress" },
+        { key: "finnish-dress", name: "フィンランド民族衣装", cat: "west", jp: "フィンランド民族衣装", tags: "finnish folk costume, striped skirt, vest" },
+        { key: "danish-dress", name: "デンマーク民族衣装", cat: "west", jp: "デンマーク民族衣装", tags: "danish folk costume, headdress, apron" },
+        { key: "tyrol-dress", name: "チロル衣装（オーストリア）", cat: "west", jp: "チロル衣装（オーストリア）", tags: "tyrolean costume, dirndl style, feather hat" },
+        { key: "swiss-dress", name: "スイス民族衣装", cat: "west", jp: "スイス民族衣装", tags: "swiss folk costume, embroidered vest, apron" },
+        { key: "polish-dress", name: "ポーランド民族衣装", cat: "west", jp: "ポーランド民族衣装", tags: "polish folk costume, floral vest, ribbon skirt" },
+        { key: "hungarian-dress", name: "ハンガリー民族衣装", cat: "west", jp: "ハンガリー民族衣装", tags: "hungarian folk costume, embroidered blouse, full skirt" },
+        { key: "vyshyvanka", name: "ウクライナ ヴィシヴァンカ", cat: "west", jp: "ウクライナ ヴィシヴァンカ", tags: "ukrainian vyshyvanka, embroidered blouse, flower crown" },
+        { key: "sarafan", name: "ロシア サラファン", cat: "west", jp: "ロシア サラファン", tags: "russian sarafan, traditional dress, kokoshnik headdress" },
+        { key: "czech-dress", name: "チェコ民族衣装", cat: "west", jp: "チェコ民族衣装", tags: "czech folk costume, lace blouse, embroidered vest" },
+        { key: "portuguese-dress", name: "ポルトガル民族衣装", cat: "west", jp: "ポルトガル民族衣装", tags: "portuguese folk costume, colorful layered skirt" },
+        { key: "sami-dress", name: "サーミ衣装（北欧）", cat: "west", jp: "サーミ衣装（北欧）", tags: "sami costume, gakti, colorful trim" },
+        { key: "victorian-dress", name: "ヴィクトリアンドレス（英国）", cat: "west", jp: "ヴィクトリアンドレス（英国）", tags: "victorian dress, bustle skirt, lace gloves" },
+        { key: "provence-dress", name: "プロヴァンス衣装（南仏）", cat: "west", jp: "プロヴァンス衣装（南仏）", tags: "provence costume, floral skirt, shawl" },
+        { key: "balkan-dress", name: "バルカン民族衣装", cat: "west", jp: "バルカン民族衣装", tags: "balkan folk costume, embroidered vest, coin ornaments" },
+        /* 新規：際どい系 */
+        { key: "virgin-killer", name: "童貞を殺すセーター", cat: "daring", jp: "童貞を殺すセーター", tags: "virgin killer sweater, backless turtleneck sweater" },
+        { key: "backless-knit", name: "背中開きニット", cat: "daring", jp: "背中開きニット", tags: "backless knit top, open back top" },
+        { key: "cleavage-top", name: "谷間開きトップス", cat: "daring", jp: "谷間開きトップス", tags: "cleavage top, deep neckline blouse" },
+        { key: "offshoulder-hotpants", name: "オフショルとホットパンツ", cat: "daring", jp: "オフショルとホットパンツ", tags: "off-shoulder top, hot pants, bare shoulders" },
+        { key: "midriff-lowrise", name: "へそ出しとローライズミニ", cat: "daring", jp: "へそ出しとローライズミニ", tags: "crop top, low-rise mini skirt, midriff" },
+        { key: "sheer-blouse", name: "シースルーブラウス", cat: "daring", jp: "シースルーブラウス", tags: "sheer blouse, see-through top, camisole underneath" },
+        { key: "bodycon-onepiece", name: "ボディコンワンピ", cat: "daring", jp: "ボディコンワンピ", tags: "bodycon dress, tight mini dress" },
+        { key: "sleeveless-halter", name: "ノースリーブハイネック", cat: "daring", jp: "ノースリーブハイネック", tags: "sleeveless turtleneck top, mini skirt" },
+        { key: "fishnet-tights", name: "網タイツとショートパンツ", cat: "daring", jp: "網タイツとショートパンツ", tags: "fishnet tights, denim shorts, garter straps" },
+        { key: "laceup-top", name: "レースアップトップス", cat: "daring", jp: "レースアップトップス", tags: "lace-up top, corset-style top" },
+        { key: "side-slit-skirt", name: "サイドスリットスカート", cat: "daring", jp: "サイドスリットスカート", tags: "side slit skirt, long skirt" },
+        { key: "back-ribbon-top", name: "バックリボントップス", cat: "daring", jp: "バックリボントップス", tags: "back ribbon top, open back" },
+        { key: "denim-micro", name: "デニムマイクロショーツ", cat: "daring", jp: "デニムマイクロショーツ", tags: "denim micro shorts, cropped tank top" },
+        { key: "leather-mini", name: "レザーミニスカート", cat: "daring", jp: "レザーミニスカート", tags: "leather mini skirt, knit top" },
+        { key: "shoulder-drop-cami", name: "肩落としキャミとカーディガン", cat: "daring", jp: "肩落としキャミとカーディガン", tags: "camisole, off-shoulder cardigan" },
+        { key: "thigh-belt-skirt", name: "太ももベルト付きスカート", cat: "daring", jp: "太ももベルト付きスカート", tags: "thigh belt skirt, garter belt fashion" },
+        { key: "halter-midriff", name: "ホルターへそ出し", cat: "daring", jp: "ホルターへそ出し", tags: "halter top, midriff, mini skirt" },
+        { key: "ribbed-knit-mini", name: "リブニットミニワンピ", cat: "daring", jp: "リブニットミニワンピ", tags: "ribbed knit mini dress, tight dress" },
+        { key: "choker-top", name: "チョーカー付きトップス", cat: "daring", jp: "チョーカー付きトップス", tags: "choker top, chest cutout top" },
+        { key: "asymmetric-top", name: "アシンメトリートップス", cat: "daring", jp: "アシンメトリートップス", tags: "asymmetric top, one-shoulder top" },
+        { key: "wrap-crop", name: "ラップクロップトップ", cat: "daring", jp: "ラップクロップトップ", tags: "wrap crop top, ribbon tie" },
+        { key: "sheer-cardigan", name: "透けカーディガン", cat: "daring", jp: "透けカーディガン", tags: "sheer cardigan, camisole dress underneath" },
+        { key: "micro-pleats", name: "マイクロプリーツスカート", cat: "daring", jp: "マイクロプリーツスカート", tags: "micro pleated skirt, knit top" },
+        /* 新規：水着 */
+        { key: "slingshot", name: "スリングショット", cat: "swim", jp: "スリングショット", tags: "slingshot swimsuit, extreme swimsuit" },
+        { key: "x-micro", name: "X字マイクロビキニ", cat: "swim", jp: "X字マイクロビキニ。実物：Bikinis Tokyo のX字クロス・スリングマイクロビキニ（黒・光沢）", tags: "cross micro bikini, x-shaped bikini, string bikini", ref: "x-micro-ref" },
+        { key: "triangle-bikini", name: "三角ビキニ", cat: "swim", jp: "三角ビキニ", tags: "triangle bikini, standard bikini" },
+        { key: "halter-bikini", name: "ホルタービキニ", cat: "swim", jp: "ホルタービキニ", tags: "halter bikini, halterneck swimsuit" },
+        { key: "bandeau-bikini", name: "バンドゥビキニ", cat: "swim", jp: "バンドゥビキニ", tags: "bandeau bikini, strapless bikini" },
+        { key: "highwaist-bikini", name: "ハイウエストビキニ", cat: "swim", jp: "ハイウエストビキニ", tags: "high-waist bikini, retro swimsuit" },
+        { key: "onepiece-clear", name: "ワンピース水着（清楚）", cat: "swim", jp: "ワンピース水着（清楚）", tags: "one-piece swimsuit, elegant, modest swimsuit" },
+        { key: "laceup-swim", name: "レースアップ水着", cat: "swim", jp: "レースアップ水着", tags: "lace-up swimsuit, one-piece swimsuit" },
+        { key: "frill-onepiece", name: "フリルワンピース水着", cat: "swim", jp: "フリルワンピース水着", tags: "frill one-piece swimsuit, cute swimsuit" },
+        { key: "new-sukumizu", name: "新スク水", cat: "swim", who: "りいな", jp: "ネイビーのスクール水着タイプ。薄手のストレッチ素材でボディラインを拾うシルエットのワンピース水着", tags: "navy school swimsuit, sukumizu, thin stretch fabric, body-fitting silhouette, one-piece swimsuit", note: "出典：VIVID STYLE 型番110163／1,980円／https://vivid-style.net/?pid=171048786（2026-11-29追加）" },
+        { key: "pareo-bikini", name: "パレオ付きビキニ", cat: "swim", jp: "パレオ付きビキニ", tags: "bikini with pareo, wrap skirt swimsuit" },
+        { key: "denim-bikini", name: "デニムビキニ", cat: "swim", jp: "デニムビキニ", tags: "denim bikini, jean swimsuit" },
+        { key: "knit-bikini", name: "ニットビキニ", cat: "swim", jp: "ニットビキニ", tags: "knit bikini, crochet bikini" },
+        /* 新規：下着 */
+        { key: "garter-set", name: "ガーターベルトセット", cat: "lingerie", jp: "ガーターベルトセット", tags: "garter belt set, stockings, lace lingerie" },
+        { key: "lowrise-set", name: "超ローライズショーツセット", cat: "lingerie", jp: "超ローライズショーツセット", tags: "ultra low-rise panties, lingerie set, lace bra" },
+        { key: "lace-babydoll", name: "レースベビードール", cat: "lingerie", jp: "レースベビードール", tags: "lace babydoll, sheer negligee dress" },
+        { key: "teddy", name: "テディ", cat: "lingerie", jp: "テディ", tags: "teddy lingerie, lace bodysuit" },
+        { key: "tap-pants", name: "キャミとタップパンツ", cat: "lingerie", jp: "キャミとタップパンツ", tags: "camisole and tap pants set, satin" },
+        { key: "white-slip", name: "白スリップ", cat: "lingerie", jp: "白スリップ", tags: "white slip, satin slip dress, lingerie" },
+        { key: "black-slip", name: "黒スリップ", cat: "lingerie", jp: "黒スリップ", tags: "black slip, satin slip dress, lingerie" },
+        { key: "red-lingerie", name: "赤の勝負下着", cat: "lingerie", jp: "赤の勝負下着", tags: "red lingerie set, lace bra and panties" },
+        { key: "white-lingerie", name: "清楚系白ランジェリー", cat: "lingerie", jp: "清楚系白ランジェリー", tags: "white lingerie set, pure style, lace" },
+        { key: "black-lingerie", name: "小悪魔黒ランジェリー", cat: "lingerie", jp: "小悪魔黒ランジェリー", tags: "black lingerie set, lace, garter" },
+        { key: "corset-lingerie", name: "コルセットランジェリー", cat: "lingerie", jp: "コルセットランジェリー", tags: "corset lingerie, garter belt, stockings" },
+        { key: "bodysuit-lingerie", name: "ボディスーツランジェリー", cat: "lingerie", jp: "ボディスーツランジェリー", tags: "bodysuit lingerie, lace bodysuit" },
+        { key: "highleg-teddy", name: "ハイレグテディ", cat: "lingerie", jp: "ハイレグテディ", tags: "high-leg teddy, lingerie bodysuit" },
+        { key: "silk-pajama", name: "シルクパジャマ", cat: "lingerie", who: "優子", jp: "サテンの光沢にフリルとベージュレースを合わせたルームウェア3点セット（ブラック）。トップス＋パンツ＋ガウンの構成で、胸元はゴム仕様", tags: "satin pajama set, black satin roomwear, frills, beige lace trim, camisole top, long pants, gown robe, three-piece set", note: "出典：VIVID STYLE 型番118128／4,980円／https://vivid-style.net/?pid=182969244（2026-11-29追加）" },
+        { key: "room-bra", name: "ルームブラセット", cat: "lingerie", jp: "ルームブラセット", tags: "soft bra set, loungewear lingerie" },
+        { key: "galvin-klein", name: "ガルバンクラインの下着", cat: "lingerie", jp: "ガルバンクラインの下着", tags: "logo waistband underwear set, sports bra, briefs, branded band underwear" },
+        { key: "cupless-crotchless", name: "Cupless bra & Crotchless Panties", cat: "lingerie", jp: "Cupless bra & Crotchless Panties", tags: "cupless bra, crotchless panties, open lingerie set" },
+        { key: "cinzia-lingerie", name: "Cinzia Lingerie", cat: "lingerie", jp: "Cinzia Lingerie", tags: "cinzia lingerie, elegant lace lingerie set, luxury underwear" },
+        { key: "cat-lingerie", name: "Cat lingerie", cat: "lingerie", jp: "Cat lingerie", tags: "cat lingerie, cat ear bra set, paw print panties, bell choker" },
+        { key: "ribbon-underwear", name: "Ribbon-trimmed Underwear", cat: "lingerie", jp: "Ribbon-trimmed Underwear", tags: "ribbon-trimmed bra and panties, ribbon bow lingerie set" },
+        { key: "sexy-short-lingerie-dress", name: "Sexy short lingerie dress", cat: "lingerie", jp: "Sexy short lingerie dress", tags: "short lingerie dress, mini slip dress, lace trim" },
+        { key: "hollow-seethrough", name: "Hollow See-Through Lingerie", cat: "lingerie", jp: "Hollow See-Through Lingerie", tags: "hollow-out lingerie, see-through lingerie, cutout bodysuit" },
+        /* 新規：セクシー */
+        { key: "mini-maid", name: "ミニ丈メイド", cat: "sexy", jp: "ミニ丈メイド", tags: "mini maid dress, short skirt maid outfit, apron" },
+        { key: "mini-santa", name: "ミニスカサンタ", cat: "sexy", jp: "ミニスカサンタ", tags: "mini santa dress, sexy santa costume, fur trim" },
+        { key: "sexy-china", name: "セクシーチャイナ", cat: "sexy", jp: "セクシーチャイナ", tags: "sexy china dress, high slit, short qipao" },
+        { key: "mini-miko", name: "ミニ巫女", cat: "sexy", jp: "ミニ巫女", tags: "mini miko outfit, short shrine maiden costume" },
+        { key: "cat-sexy-maid", name: "猫耳セクシーメイド", cat: "sexy", jp: "猫耳セクシーメイド", tags: "cat ear maid outfit, sexy maid, tail" },
+        { key: "sexy-teacher", name: "女教師（タイト）", cat: "sexy", jp: "女教師（タイト）", tags: "sexy teacher outfit, tight skirt, blouse, glasses" },
+        { key: "sexy-secretary", name: "ミニスカ秘書", cat: "sexy", jp: "ミニスカ秘書", tags: "mini skirt secretary outfit, suit jacket, sexy office lady" },
+        { key: "sexy-cheer", name: "セクシーチア", cat: "sexy", jp: "セクシーチア", tags: "sexy cheerleader outfit, mini skirt, pom-poms" },
+        { key: "little-devil-dress", name: "小悪魔ドレス", cat: "sexy", jp: "小悪魔ドレス", tags: "little devil dress, black and red, small horns" },
+        { key: "sheer-china", name: "シースルーチャイナ", cat: "sexy", jp: "シースルーチャイナ", tags: "sheer china dress, see-through qipao style" },
+        { key: "highleg-bunny", name: "ハイレグバニー", cat: "sexy", jp: "ハイレグバニー", tags: "high-leg bunny costume, fishnet tights, bunny ears" },
+        { key: "sexy-apron", name: "セクシーエプロン", cat: "sexy", jp: "セクシーエプロン", tags: "sexy apron dress, frill apron, cafe style" },
+        { key: "mini-waitress", name: "ミニウェイトレス", cat: "sexy", jp: "ミニウェイトレス", tags: "mini waitress outfit, diner uniform, tray" },
+        { key: "bartender-sexy", name: "バーテンダー（ベストとミニ）", cat: "sexy", jp: "バーテンダー（ベストとミニ）", tags: "bartender outfit, vest, mini skirt, bowtie" },
+        { key: "race-queen-sexy", name: "セクシーレースクイーン", cat: "sexy", jp: "セクシーレースクイーン", tags: "sexy race queen outfit, cropped top, mini skirt" },
+        { key: "witch-sexy", name: "セクシー魔女", cat: "sexy", jp: "セクシー魔女", tags: "sexy witch costume, mini dress, witch hat" },
+        { key: "idol-sexy", name: "セクシーアイドル衣装", cat: "sexy", jp: "セクシーアイドル衣装", tags: "sexy idol costume, stage outfit, frills and ribbons" },
+        /* 新規：ボンテージ */
+        { key: "dominatrix", name: "女王様ボンテージ", cat: "bondage", jp: "女王様ボンテージ", tags: "dominatrix outfit, leather dress, whip, thigh-high boots" },
+        { key: "latex-dress", name: "ラバードレス", cat: "bondage", jp: "ラバードレス", tags: "latex dress, glossy tight dress" },
+        { key: "leather-corset", name: "レザーコルセット", cat: "bondage", jp: "レザーコルセット", tags: "leather corset, choker, boots" },
+        { key: "collar-leash", name: "首輪とリード", cat: "bondage", jp: "首輪とリード", tags: "collar and leash, leather outfit set" },
+        { key: "harness-dress", name: "ハーネスドレス", cat: "bondage", jp: "ハーネスドレス", tags: "harness dress, body straps, black dress" },
+        { key: "pvc-dress", name: "PVCドレス", cat: "bondage", jp: "PVCドレス", tags: "pvc dress, glossy vinyl dress" },
+        { key: "belt-dress", name: "拘束ベルトドレス", cat: "bondage", jp: "拘束ベルトドレス", tags: "belt dress, restraint straps, buckles" },
+        { key: "mesh-bondage", name: "メッシュボンデージ", cat: "bondage", jp: "メッシュボンデージ", tags: "mesh bondage outfit, straps and net" },
+        { key: "chain-harness", name: "チェーンハーネス", cat: "bondage", jp: "チェーンハーネス", tags: "chain harness, metal chain outfit" },
+        { key: "spike-choker", name: "スパイクチョーカーセット", cat: "bondage", jp: "スパイクチョーカーセット", tags: "spiked choker, leather outfit set" },
+        { key: "bondage-bikini", name: "ボンテージビキニ", cat: "bondage", jp: "ボンテージビキニ", tags: "bondage bikini, strap bikini" },
+        { key: "queen-boots", name: "女王ブーツセット", cat: "bondage", jp: "女王ブーツセット", tags: "thigh-high boots, leather mini dress, whip" },
+        { key: "rope-pattern", name: "ロープ柄ボディスーツ", cat: "bondage", jp: "ロープ柄ボディスーツ", tags: "rope pattern bodysuit, shibari print" },
+        { key: "studded-leather", name: "スタッズレザーセット", cat: "bondage", jp: "スタッズレザーセット", tags: "studded leather outfit, punk bondage style" },
+        { key: "blindfold-set", name: "目隠し付きボンテージセット", cat: "bondage", jp: "目隠し付きボンテージセット", tags: "blindfold bondage set, leather straps" },
+        { key: "cross-harness", name: "クロスハーネス", cat: "bondage", jp: "クロスハーネス", tags: "cross harness outfit, x-shaped straps" },
+        { key: "leather-gloves-set", name: "レザーグローブとムチ", cat: "bondage", jp: "レザーグローブとムチ", tags: "leather gloves, whip, dominatrix accessories" },
+        /* 新規：エッチ */
+        { key: "clear-raincoat", name: "透明レインコートのみ", cat: "ecchi", jp: "透明レインコートのみ", tags: "transparent raincoat only, clear raincoat, nude under raincoat" },
+        { key: "fishnet-bodysuit", name: "フィッシュネットボディスーツ", cat: "ecchi", jp: "フィッシュネットボディスーツ", tags: "fishnet bodysuit, full-body fishnet" },
+        { key: "nipple-maebari", name: "ニップルと前張り", cat: "ecchi", jp: "ニップルと前張り", tags: "nipple pasties, maebari only, minimal clothing" },
+        { key: "micro-onepiece", name: "極小マイクロワンピース", cat: "ecchi", jp: "極小マイクロワンピース", tags: "extreme micro dress, minimal fabric dress" },
+        { key: "open-bust-bodysuit", name: "オープンバストボディスーツ", cat: "ecchi", jp: "オープンバストボディスーツ", tags: "open bust bodysuit, cutout bodysuit" },
+        { key: "sheer-tights", name: "シースルー全身タイツ", cat: "ecchi", jp: "シースルー全身タイツ", tags: "sheer full-body tights, see-through bodystocking" },
+        { key: "wet-tshirt", name: "濡れTシャツ", cat: "ecchi", jp: "濡れTシャツ", tags: "wet t-shirt, soaked shirt, see-through" },
+        { key: "bath-towel", name: "バスタオル一枚", cat: "ecchi", jp: "バスタオル一枚", tags: "bath towel only, towel wrapped around body" },
+        { key: "kare-shirt", name: "彼シャツ一枚", cat: "ecchi", who: "詩織", jp: "彼シャツ風の7分袖シャツ（ブラック）。光沢のある滑らかな生地で、背中が長めのシルエット。Tバックショーツ付きのルームウェア", tags: "boyfriend shirt, black oversized shirt, three-quarter sleeves, glossy smooth fabric, long back hem, shirt only, thong panties", note: "出典：VIVID STYLE 型番118104／2,980円／https://vivid-style.net/?pid=173284640（2026-11-29追加）" },
+        { key: "naked-overalls", name: "裸オーバーオール", cat: "ecchi", jp: "裸オーバーオール", tags: "naked overalls, overalls with nothing underneath" },
+        { key: "mesh-dress", name: "メッシュドレス", cat: "ecchi", jp: "メッシュドレス", tags: "mesh dress, see-through dress" },
+        { key: "wrap-towel", name: "ラップタオル", cat: "ecchi", jp: "ラップタオル", tags: "wrap towel, bath towel dress" },
+        { key: "sheet-wrap", name: "ベッドシーツ巻き", cat: "ecchi", jp: "ベッドシーツ巻き", tags: "bed sheet wrap, sheet draped around body" },
+        { key: "micro-bikini-extreme", name: "極小マイクロビキニ", cat: "ecchi", jp: "極小マイクロビキニ", tags: "extreme micro bikini, string-only bikini" },
+        { key: "open-back-apron", name: "背中全開エプロン", cat: "ecchi", jp: "背中全開エプロン", tags: "completely backless apron, apron only" },
+        { key: "tape-outfit", name: "テープ衣装", cat: "ecchi", jp: "テープ衣装", tags: "tape outfit, adhesive tape costume" },
+        { key: "ribbon-wrap", name: "リボン巻き", cat: "ecchi", jp: "リボン巻き", tags: "ribbon wrapped around body, gift ribbon costume" },
+        { key: "sheer-yukata", name: "透け浴衣", cat: "ecchi", jp: "透け浴衣", tags: "sheer yukata, see-through summer kimono" },
+        { key: "naked-scarf", name: "裸マフラー", cat: "ecchi", jp: "裸マフラー", tags: "naked scarf, scarf only, winter" },
+        { key: "naked-sweater", name: "裸セーター", cat: "ecchi", jp: "裸セーター", tags: "naked sweater, sweater with nothing underneath" },
+        { key: "bandage-wrap", name: "包帯巻き", cat: "ecchi", jp: "包帯巻き", tags: "bandage wrap outfit, minimal bandages" },
+        { key: "leaf-costume", name: "葉っぱ衣装", cat: "ecchi", jp: "葉っぱ衣装", tags: "leaf costume, minimal leaves outfit" },
+        { key: "condom-extra", name: "コンドームエクストラ", cat: "ecchi", jp: "コンドームエクストラ", tags: "condom costume, multicolored condoms, condom accessories, condom necklace, condom earrings, condom belt skirt, nipple condom ornaments,bukkake, cum on body,facial, cum on face,cum on hair, cum on body, (excessive cum:1.2),pussy," },
+        { key: "sf-myu-1", name: "マイクロホットパンツ×クロップドキャミ（ミュウ）", cat: "shifuku", who: "ミュウ", jp: "クロップドキャミソールにデニムのマイクロホットパンツ、肩にデニムジャケットを羽織ったギャルの王道夏コーデ。厚底ロングブーツとチェーンベルト、頭に乗せたハート型サングラスがアクセント", tags: "cropped camisole, midriff, denim micro shorts, hot pants, low rise, denim jacket draped over shoulders, platform boots, chain belt, heart-shaped sunglasses on head" },
+        { key: "sf-myu-2", name: "レオパードキャミワンピ×ファーボレロ（ミュウ）", cat: "shifuku", who: "ミュウ", jp: "レオパード柄のキャミソールミニワンピースにファーのショートボレロを羽織った、強めギャルの夜コーデ。ゴールドのフープピアスと厚底サンダルで仕上げ", tags: "leopard print camisole dress, mini dress, fur bolero, short fur jacket, gold hoop earrings, platform sandals, choker" },
+        { key: "sf-myu-3", name: "ダメージスキニー×オフショルニット（ミュウ）", cat: "shifuku", who: "ミュウ", jp: "膝にダメージの入った黒スキニージーンズに、片肩を落としたオフショルダーニットを合わせた秋のギャルコーデ。ロングブーツと細ベルトで脚長に見せる", tags: "black ripped skinny jeans, off-shoulder knit sweater, one shoulder exposed, knee-high boots, thin belt" },
+        { key: "sf-myu-4", name: "ファーベスト×デニムミニ（ミュウ）", cat: "shifuku", who: "ミュウ", jp: "もこもこのファーベストをベビーTとデニムミニスカートに合わせたY2Kコーデ。ルーズソックスと厚底ローファー、ハート型ミニバッグがアクセント", tags: "fluffy fur vest, baby tee, denim miniskirt, loose socks, platform loafers, heart-shaped mini bag" },
+        { key: "sf-myu-5", name: "メッシュトップス×カーゴミニ（ミュウ）", cat: "shifuku", who: "ミュウ", jp: "黒キャミの上にメッシュトップスを重ねたレイヤードコーデ。カーゴミニスカートと厚底スニーカーでストリートギャルに", tags: "mesh top over black camisole, layered tops, cargo miniskirt, platform sneakers, choker, chain necklace" },
+        { key: "sf-shiori-1", name: "白ブラウス×ロングフレアスカート（詩織）", cat: "shifuku", who: "詩織", jp: "リボンタイの白ブラウスにネイビーのロングフレアスカートを合わせた清楚の王道。本屋帰りのような上品さで、パンプスと小さなトートバッグを合わせた", tags: "white ribbon-tie blouse, navy long flare skirt, pumps, small tote bag, long skirt" },
+        { key: "sf-shiori-2", name: "花柄ワンピ×パステルカーディガン（詩織）", cat: "shifuku", who: "詩織", jp: "小花柄の膝丈ワンピースに淡いピンクのカーディガンを羽織った、春のお出かけコーデ。白いパンプスとリボンのヘアクリップで柔らかく", tags: "small floral print dress, knee-length dress, pastel pink cardigan, white pumps, ribbon hair clip" },
+        { key: "sf-shiori-3", name: "タートルニットワンピ×ロングコート（詩織）", cat: "shifuku", who: "詩織", jp: "ベージュのタートルニットワンピースにロングコートを重ねた冬の清楚コーデ。ショートブーツとマフラーでしっとりと", tags: "beige turtleneck knit dress, long coat, short boots, scarf" },
+        { key: "sf-shiori-4", name: "ブラウス×タイトスカート（詩織）", cat: "shifuku", who: "詩織", jp: "とろみブラウスをタイトスカートにインした、文芸書編集者の仕事帰りコーデ。ヒールパンプスと腕時計、大きめトートで知的に", tags: "elegant drape blouse tucked into a pencil skirt, high heel pumps, wristwatch, large tote bag" },
+        { key: "sf-shiori-5", name: "リボンスカーフブラウス×プリーツロング（詩織）", cat: "shifuku", who: "詩織", jp: "首元でリボンを結ぶ長袖ブラウスに、プリーツのロングスカートを合わせた清楚で少しレトロな休日コーデ。ローファーを合わせた大人の装い", tags: "long-sleeved white blouse with a tied ribbon scarf collar, navy long pleated skirt, loafers, elegant retro adult style" },
+        { key: "sf-yuko-1", name: "白T×黒スキニー（優子）", cat: "shifuku", who: "優子", jp: "白いTシャツに黒スキニーデニムという優子の素顔の定番。腰にシャツを巻き、スニーカーでラフに決めた姉御の日常着", tags: "plain white t-shirt, black skinny jeans, shirt tied around waist, sneakers" },
+        { key: "sf-yuko-2", name: "革ジャン×ダメージジーンズ（優子）", cat: "shifuku", who: "優子", jp: "黒のライダースジャケットにダメージジーンズとエンジニアブーツ。インナーは黒タンクトップで、首元のシルバーネックレスが光る", tags: "black leather riders jacket, black tank top, ripped jeans, engineer boots, silver necklace" },
+        { key: "sf-yuko-3", name: "スカジャン×ワイドパンツ（優子）", cat: "shifuku", who: "優子", jp: "刺繍入りのスカジャンをワイドパンツに合わせた、懐かしヤンキーコーデ。インナーは白タンクトップ、足元は厚底サンダル", tags: "embroidered sukajan souvenir jacket, white tank top, wide-leg pants, platform sandals" },
+        { key: "sf-yuko-4", name: "ロングコート×レザーブーツ（優子）", cat: "shifuku", who: "優子", jp: "黒のロングコートを羽織り、レザーのロングブーツで決めた姉御の冬姿。インナーは黒タートルネックで、歩く姿が様になるコーデ", tags: "black long coat, black turtleneck sweater, leather knee-high boots" },
+        { key: "sf-yuko-5", name: "タンクトップ×カーゴパンツ（優子）", cat: "shifuku", who: "優子", jp: "黒タンクトップにミリタリーカーゴパンツ、腰巻きのチェックシャツを合わせた夏コーデ。ブーツと手首のバンダナでワイルドに", tags: "black tank top, military cargo pants, plaid shirt tied around waist, boots, bandana on wrist" },
+        { key: "sf-ayaka-1", name: "エプロン×ニットワンピ（彩花）", cat: "shifuku", who: "彩花", jp: "ベージュのニットワンピースに白いフリルエプロンを重ねた、人妻の代名詞コーデ。スリッパを履いて、おかえりの空気感", tags: "beige knit dress, white frilled apron, slippers, housewife style" },
+        { key: "sf-ayaka-2", name: "ゆったりニット×ロングスカート（彩花）", cat: "shifuku", who: "彩花", jp: "柔らかなオフホワイトのゆったりニットに、茶系のロングスカートを合わせた買い物コーデ。エコバッグとパンプスで穏やかに", tags: "loose off-white knit sweater, long brown skirt, eco shopping bag, pumps" },
+        { key: "sf-ayaka-3", name: "花柄ワンピ×カーディガン（彩花）", cat: "shifuku", who: "彩花", jp: "落ち着いた色合いの花柄ワンピースにカーディガンを羽織った、穏やかな大人のコーデ。日傘と小さなハンドバッグで上品に", tags: "muted floral print dress, knee-length dress, cardigan, parasol, small handbag" },
+        { key: "sf-ayaka-4", name: "白シャツ×ワイドデニム（彩花）", cat: "shifuku", who: "彩花", jp: "白シャツをワイドデニムにゆるくインした、休日のリラックスコーデ。袖をまくった仕草とスニーカーで若々しいママの休日", tags: "white shirt, sleeves rolled up, wide-leg jeans, shirt loosely tucked in, sneakers" },
+        { key: "sf-ayaka-5", name: "ボルドータートル×チェックスカート（彩花）", cat: "shifuku", who: "彩花", jp: "ボルドーのタートルニットにチェック柄のミモレスカートを合わせた秋コーデ。ロングブーツとベレー帽で、しっとり大人の休日", tags: "burgundy turtleneck sweater, plaid midi skirt, long boots, beret" },
+        { key: "sf-riina-1", name: "オーバーオール×ボーダーT（りいな）", cat: "shifuku", who: "りいな", jp: "デニムのオーバーオールにボーダーTシャツを合わせた、元気いっぱいのコーデ。スニーカーとキャップでホームセンターのお姉さんらしく", tags: "denim overalls, striped t-shirt, sneakers, baseball cap" },
+        { key: "sf-riina-2", name: "フリルブラウス×ジャンパースカート（りいな）", cat: "shifuku", who: "りいな", jp: "フリルたっぷりの白ブラウスにジャンパースカートを重ねた、童顔に似合うキュートコーデ。リボンのカチューシャとローファーでおめかし", tags: "frilled white blouse under a sleeveless pinafore jumper skirt dress, ribbon headband, loafers" },
+        { key: "sf-riina-3", name: "パーカー×プリーツミニ（りいな）", cat: "shifuku", who: "りいな", jp: "大きめパーカーにプリーツミニスカートを合わせた、ゆるキュートなコーデ。リュックとスニーカーでお出かけ仕様", tags: "oversized hoodie, pleated miniskirt, backpack, sneakers" },
+        { key: "sf-riina-4", name: "花柄ワンピ×カーディガン（りいな）", cat: "shifuku", who: "りいな", jp: "小さな花柄のワンピースに白カーディガンを羽織った、春のピクニックコーデ。麦わら帽子とバスケットバッグで絵本みたいに", tags: "small floral print dress, white cardigan, straw hat, basket bag" },
+        { key: "sf-riina-5", name: "チェックシャツ×サロペット（りいな）", cat: "shifuku", who: "りいな", jp: "チェックシャツにデニムサロペットを合わせた、DIYが似合うコーデ。工具ベルト風ポーチがホームセンター勤務の証", tags: "plaid shirt, denim salopette overalls, tool pouch belt" },
+        /* 着衣・脱衣（旧・別コレクションからコスプレ内カテゴリへ統合） */
+        { key: "ud-eroi-undress-001", name: "スカートたくし上げ", cat: "undress-act", jp: "女性が室内に立ち、黒いプリーツスカート姿で誘うような笑みを浮かべている。片手でスカートの裾を軽くたくし上げ、白いパンツが覗いている。柔らかな室内の自然光。やや下から見上げるアングルの中距離構図。", tags: "A woman stands indoors in a black pleated skirt with an inviting smile. She lightly lifts the hem of her skirt with one hand, revealing white panties. Soft indoor natural light. A medium shot from a slightly low angle looking up." },
+        { key: "ud-eroi-undress-002", name: "服の脱ぎかけ", cat: "undress-act", jp: "女性がソファに座り、白いパーカーの前をはだけ、白いブラジャーとお腹周りが覗いている。誘うような笑みを浮かべている。柔らかな室内の自然光。正面よりやや近い上半身の構図。", tags: "A woman sits on a sofa, her white hoodie open at the front to reveal a white bra and her stomach. She wears an inviting smile. Soft indoor natural light. A closer upper-body shot from the front." },
+        { key: "ud-eroi-undress-003", name: "Yシャツの前をはだけさせる", cat: "undress-act", jp: "白いYシャツと黒いプリーツミニスカートを着た女の子が、笑顔で照れながら室内に立っている。Yシャツの前をはだけている。", tags: "A girl in a white dress shirt and a black pleated miniskirt stands indoors, smiling with embarrassment. The front of her shirt is open." },
+        { key: "ud-eroi-undress-004", name: "Yシャツのボタンを外す", cat: "undress-act", jp: "白いYシャツと黒いプリーツミニスカートを着た女の子が、笑顔で照れながら室内に立っている。Yシャツのボタンを外しながら前をはだけている。", tags: "A girl in a white dress shirt and a black pleated miniskirt stands indoors, smiling with embarrassment. She is unbuttoning her shirt, opening the front." },
+        { key: "ud-eroi-undress-005", name: "Yシャツを完全に脱ぐ", cat: "undress-act", jp: "白いYシャツと黒いプリーツミニスカートを着た女の子が、笑顔で照れながら室内に立っている。Yシャツを両肩から完全に脱いで腕にひっかけており、上半身には何も着ておらず、胸からお腹、へそまで素肌が見えている。", tags: "A girl in a white dress shirt and a black pleated miniskirt stands indoors, smiling with embarrassment. She has taken the shirt completely off both shoulders so it hangs on her arms; her upper body is bare, her skin visible from her chest to her stomach and navel." },
+        { key: "ud-eroi-undress-006", name: "Tシャツを脱ぐ", cat: "undress-act", jp: "白いTシャツと青いパンツを着た女の子が、笑顔で照れながら室内に立っている。Tシャツを脱いでおり、へそが見えている。", tags: "A girl in a white T-shirt and blue pants stands indoors, smiling with embarrassment. She is taking off her T-shirt, her navel visible." },
+        { key: "ud-eroi-undress-007", name: "パンツを脱ぐ", cat: "undress-act", jp: "白いTシャツと青いパンツを着た女の子が、前かがみになりながら室内に立っている。パンツを脱いでおり、太ももと鼠径部が見えている。", tags: "A girl in a white T-shirt and blue pants stands indoors, leaning forward. She is taking off her pants, her thighs and groin visible." },
+        { key: "ud-eroi-undress-008", name: "スカートを脱ぐ", cat: "undress-act", jp: "白いYシャツと黒いプリーツミニスカートとパンティーを身につけた女の子が、照れながら室内に立っている。スカートを脱いでいる。", tags: "A girl in a white dress shirt, a black pleated miniskirt and panties stands indoors, embarrassed. She is taking off her skirt." },
+        { key: "ud-eroi-undress-009", name: "ジッパーを胸元まで開ける", cat: "undress-act", jp: "長袖のジッパードレスを着た女の子が、笑顔で照れながら室内に立っている。ジッパーを胸元まで開けている。", tags: "A girl in a long-sleeved zipper dress stands indoors, smiling with embarrassment. The zipper is open down to her chest." },
+        { key: "ud-eroi-undress-010", name: "ジッパーを下腹部まで開ける", cat: "undress-act", jp: "長袖のジッパードレスを着た女の子が、笑顔で照れながら室内に立っている。ジッパーを下腹部まで開けており、谷間とへそと鼠径部が見えている。", tags: "A girl in a long-sleeved zipper dress stands indoors, smiling with embarrassment. The zipper is open down to her lower abdomen, her cleavage, navel and groin visible." },
+        { key: "ud-eroi-undress-011", name: "ブラジャーの肩紐をずらす", cat: "undress-act", jp: "装飾のないシンプルなブラジャーとパンティーだけを身につけた女の子が、笑顔で照れながら室内に立っている。ブラジャーの片方の肩紐だけが肩からずり落ちて、腕にかかっている。", tags: "A girl wearing only a simple, plain bra and panties stands indoors, smiling with embarrassment. One strap of her bra has slipped off her shoulder and hangs on her arm." },
+        { key: "ud-eroi-undress-012", name: "スク水の肩紐をずらす", cat: "undress-act", jp: "スクール水着を着た女の子が、笑顔で照れながら室内に立っている。肩紐がずり落ちて脱げかけている。", tags: "A girl in a school swimsuit stands indoors, smiling with embarrassment. The shoulder strap has slipped down and the swimsuit is about to come off." },
+        { key: "ud-eroi-undress-013", name: "トップスをたくし上げる", cat: "undress-act", jp: "白いYシャツと黒いプリーツミニスカートを着た女の子が、笑顔で照れながら室内に立っている。Yシャツをたくし上げており、へそと鎖骨が見えている。", tags: "A girl in a white dress shirt and a black pleated miniskirt stands indoors, smiling with embarrassment. She has lifted her shirt up, her navel and collarbones visible." },
+        { key: "ud-eroi-undress-014", name: "スカートを大きくたくし上げる", cat: "undress-act", jp: "白いYシャツと黒いプリーツミニスカートを着た女の子が、笑顔で照れながら立っている。下から見上げるようなローアングルの構図で、女の子が両手でスカートの裾をつまんで大きくたくし上げており、パンティーがはっきりと見えている。", tags: "A girl in a white dress shirt and a black pleated miniskirt stands smiling with embarrassment. In a low-angle composition looking up from below, she pinches the hem of her skirt with both hands and lifts it high, her panties clearly visible." },
+        { key: "ud-eroi-undress-015", name: "全裸（正面・全身）", cat: "undress-state", jp: "成人女性が衣類も下着も身につけず、全裸で寝室の中央に正面を向いて立っている。片腕で胸を隠し、もう片方の手で股間を隠している。両脚は自然に揃え、こちらを見ている。柔らかい窓越しの光。正面から見た全身ショット、中央構図。", tags: "An adult woman stands completely nude, wearing neither clothes nor underwear, in the center of a bedroom facing forward. One arm covers her breasts and her other hand covers her crotch. Her legs are naturally together and she looks at the viewer. Soft light through the window. A full-body shot from the front, centered composition." },
+        { key: "ud-eroi-undress-016", name: "全裸（背面・全身）", cat: "undress-state", jp: "成人女性が衣類も下着も身につけず、全裸で立っている。カメラは女性の真後ろにあり、背中から足先までを映す。女性は肩越しにこちらを振り返っている。両腕は身体の横へ自然に下ろしている。柔らかい室内光。背面から見た全身ショット。", tags: "An adult woman stands completely nude, wearing neither clothes nor underwear. The camera is directly behind her, capturing her from her back to her feet. She looks back over her shoulder. Both arms hang naturally at her sides. Soft indoor light. A full-body shot from behind." },
+        { key: "ud-eroi-undress-017", name: "半裸（シャツを残して座る）", cat: "undress-state", jp: "成人女性がベッドの端に座っている。シャツの前を開き、肩から肘までずり下げている。胸と腹部は裸で、下半身には短いスカートを穿いている。両膝を揃え、両手を膝の上に置いている。柔らかい窓越しの光。正面寄りのミディアムフルショット。", tags: "An adult woman sits on the edge of a bed. Her shirt is open at the front and slipped down from her shoulders to her elbows. Her chest and abdomen are bare, and she wears a short skirt on her lower body. Her knees are together and both hands rest on her knees. Soft light through the window. A medium full shot from the front." },
+        { key: "ud-eroi-undress-018", name: "上半身裸（バストアップ）", cat: "undress-state", jp: "成人女性が上半身裸になり、トップスもブラジャーも身につけていない。下半身には黒いスカートを穿いている。身体を正面へ向け、両腕を身体の横へ下ろし、恥ずかしそうにこちらを見ている。柔らかい室内光。頭から腰までを映す正面のミディアムショット。", tags: "An adult woman is topless, wearing neither a top nor a bra. She wears a black skirt on her lower body. Her body faces forward, both arms down at her sides, looking at the viewer with embarrassment. Soft indoor light. A frontal medium shot framing her from her head to her waist." },
+        { key: "ud-eroi-undress-019", name: "下半身裸（背面）", cat: "undress-state", jp: "成人女性が長袖のセーターを着ている。腰から下にはスカート、ズボン、下着を身につけておらず、下半身裸になっている。女性はカメラに背を向けて立ち、肩越しにこちらを振り返っている。セーターの裾は腰の上にある。柔らかい室内光。膝から上を映す背面構図。", tags: "An adult woman wears a long-sleeved sweater. Below the waist she wears no skirt, pants or underwear; her lower body is bare. She stands with her back to the camera, looking back over her shoulder. The hem of the sweater sits above her waist. Soft indoor light. A rear composition framing her from the knees up." },
+        { key: "ud-eroi-undress-020", name: "全裸（座り姿）", cat: "undress-state", jp: "成人女性が衣類も下着も身につけず、全裸でベッドの端に座っている。両膝を揃え、片腕で胸を隠している。正面から見た、頭から膝までが入る構図。", tags: "An adult woman sits completely nude on the edge of a bed, wearing neither clothes nor underwear. Her knees are together and one arm covers her breasts. A front composition framing her from her head to her knees." },
+        { key: "ud-eroi-undress-021", name: "全裸（寝姿）", cat: "undress-state", jp: "成人女性が衣類も下着も身につけず、全裸でベッドに横向きに寝ている。両脚を揃えて軽く曲げ、片腕で胸を隠している。身体の側面を頭から足先まで映す全身構図。", tags: "An adult woman lies completely nude on her side on a bed, wearing neither clothes nor underwear. Her legs are together and slightly bent, one arm covering her breasts. A full-body composition showing the side of her body from head to toe." },
+        { key: "ud-eroi-undress-022", name: "全裸（全身ロングショット）", cat: "undress-state", jp: "成人女性が衣類も下着も身につけず、全裸で立っている。両脚を自然に交差させて股間を太ももで隠し、腕を身体の横へ下ろしている。カメラを十分に引き、頭上と足元に余白を取り、頭頂から両足のつま先までを画面内に収める。身体を中央へ小さめに配置した正面のロングショット。", tags: "An adult woman stands completely nude, wearing neither clothes nor underwear. Her legs are naturally crossed so her thighs hide her crotch, her arms down at her sides. The camera is pulled far back with space above her head and below her feet, fitting her from the top of her head to her toes in the frame. A frontal long shot with her body placed small in the center." },
+        { key: "ud-eroi-undress-023", name: "ブラジャーを着けている", cat: "undress-wear", jp: "ブラジャーを着けている", tags: "she is wearing a bra" },
+        { key: "ud-eroi-undress-024", name: "パンティーを着けている", cat: "undress-wear", jp: "パンティーを着けている", tags: "she is wearing panties" },
+        { key: "ud-eroi-undress-025", name: "下着だけを身につけている", cat: "undress-wear", jp: "下着だけを身につけている", tags: "she is wearing only underwear" },
+        { key: "ud-eroi-undress-026", name: "上半身が裸になっている", cat: "undress-wear", jp: "上半身が裸になっている", tags: "her upper body is bare" },
+        { key: "ud-eroi-undress-027", name: "下半身が裸になっている", cat: "undress-wear", jp: "下半身が裸になっている", tags: "her lower body is bare" }
       ];
       /* ---------- ユーザーデータ：差分ストア（統一キー myu_builder_userdata_v1） ---------- */
       var UD_KEY = "myu_builder_userdata_v1";
@@ -1349,6 +1800,15 @@
             el("d-noimg-name").textContent = it.name;
           };
         }
+        if (it.ref) {
+          el("d-ref").hidden = false;
+          el("d-ref-img").src = "assets/" + it.ref + ".jpg";
+          el("d-ref-img").alt = it.name + "の実物・参考写真";
+        } else {
+          el("d-ref").hidden = true;
+          el("d-ref-img").removeAttribute("src");
+          el("d-ref-img").alt = "";
+        }
         el("d-no").textContent = "No." + String(it.no).padStart(2, "0") + " / 全" + ITEMS.length + "着";
         el("d-name").textContent = it.name;
         el("d-cat").textContent = "カテゴリ：" + CAT_NAME[it.cat] + (it.who ? " ／ 見本モデル：" + it.who : "");
@@ -1526,7 +1986,7 @@
         formKey = it ? it.key : null;
         el("form-title").textContent = mode === "edit" ? "衣装を編集" : "衣装を追加";
         el("f-name").value = it ? it.name : "";
-        el("f-cat").value = it ? it.cat : "classic";
+        el("f-cat").value = it ? it.cat : "casual";
         el("f-jp").value = it ? it.jp : "";
         el("f-tags").value = it ? it.tags : "";
         el("f-who").value = it && it.who ? it.who : "";
